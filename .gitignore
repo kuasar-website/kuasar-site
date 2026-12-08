@@ -63,3 +63,7 @@ Thumbs.db
 .github/agents/
 .github/hooks/
 .github/skills/
+
+# local source material and generated screenshots (media stays out of git, ADR 0002)
+/assets/
+docs/redesign/screenshots/
