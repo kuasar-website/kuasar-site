@@ -208,6 +208,26 @@ keeps the still. Reduced motion is the still image, not a shorter animation.
 **Phones.** The same shader at a lower internal resolution and with fewer steps per pixel.
 If a frame takes too long the canvas is removed and the still stays.
 
+**Measured on the prototype** (2026-12-09, production build, branch `redesign/direction`):
+
+| What | Measured | Limit |
+| --- | --- | --- |
+| Hero code, downloaded only when motion will play | 3.9 KB gzipped (8.7 KB raw) | 45 KB |
+| First-load JavaScript of the preview route | 138.9 KB | 160 KB on home (home today: 143.6 KB) |
+| Still image, black hole alone (1920 × 1200 WebP) | 7.2 KB | |
+| Still image, finished quasar (1920 × 1200 WebP) | 15.8 KB | |
+| One mission patch (480 px WebP) | 20 to 33 KB | |
+| Frame rate, 1280 × 800 internal resolution | 120 frames a second on the development Mac | |
+
+Checked: with reduced motion requested the canvas never starts and the finished still is
+shown; with WebGL unavailable the page falls back to the same still; typecheck, lint,
+stylelint, the reduced-motion and locale checks, the build and the budget check pass.
+
+Not checked yet: a real phone, a throttled connection, Lighthouse. The frame-rate guard in
+the engine (lower the resolution once, then give up and show the still) is written but has
+only been exercised on a fast machine. The prototype's fallback still is one size and is
+framed slightly differently from the live canvas; Phase 2 renders one per breakpoint.
+
 ### Level 2: sections
 
 One reveal as a section enters the view: fade in and rise about 24 px, 600 ms, the existing

@@ -17,9 +17,16 @@ Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) s
   [AUDIT.md, section 6](AUDIT.md#6-unfinished-work-triage).
 - [AUDIT.md](AUDIT.md) and [DIRECTION.md](DIRECTION.md) written.
 
+- Hero prototype built at `/en/redesign-preview` and `/tr/redesign-preview` on the branch
+  `redesign/direction`: the quasar shader with its two static images, the proposed header,
+  one section in the new pattern, three mission rows with the real patches, and a specimen
+  of type, colour and the three actions. Measurements are in
+  [DIRECTION.md](DIRECTION.md#motion).
+- Both commits are local. Nothing has been pushed and no pull request is open.
+
 ## In progress
 
-- Hero prototype on the branch `redesign/direction`.
+- Nothing. Waiting at Checkpoint 1.
 
 ## Decisions made so far
 
@@ -36,9 +43,9 @@ All are proposals until Checkpoint 1.
 
 ## Next
 
-1. Finish the hero prototype; record its weight and frame time in DIRECTION.md.
-2. Checkpoint 1: summary, screenshots, triage table. Stop and wait.
-3. Phase 2 as listed in [DIRECTION.md](DIRECTION.md#plan).
+1. Owner answers Checkpoint 1: the direction, each triage row, and the open decisions in
+   [DIRECTION.md](DIRECTION.md#open-decisions).
+2. Phase 2 as listed in [DIRECTION.md](DIRECTION.md#plan).
 
 ## How to reproduce things
 
@@ -47,3 +54,11 @@ All are proposals until Checkpoint 1.
 - **Branch:** `redesign/direction`, created from `chore/ignore-agent-tooling`.
 - **Screenshots:** headless Chrome, one PNG per page and width. Chrome will not open a window
   narrower than 500 px, so the 375 px shots load the page in a 375 px frame and crop.
+  `--disable-gpu` turns WebGL off, which is how the no-WebGL fallback was checked.
+- **One frame of the hero:** add `?still=0` to `?still=1` to the preview address to draw a
+  single moment of the formation. `&bare` hides the text. The two static images in
+  `apps/web/public/redesign-preview/` are screenshots of `?still=0&bare` and `?still=1&bare`.
+- **Prototype files:** everything is in `apps/web/app/[locale]/redesign-preview/` and
+  `apps/web/public/redesign-preview/`. Delete both folders to remove it.
+- **Not loaded:** the organisation's prevention rules (the Zoe server refused the
+  connection). The owner approved working without them for this session.
