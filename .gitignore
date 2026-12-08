@@ -57,3 +57,9 @@ Thumbs.db
 *.swp
 .vscode/*
 !.vscode/extensions.json
+
+# agent tooling written by skills/impeccable installers
+.codex/
+.github/agents/
+.github/hooks/
+.github/skills/
