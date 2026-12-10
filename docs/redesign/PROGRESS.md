@@ -3,9 +3,10 @@
 Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) says why and
 [DIRECTION.md](DIRECTION.md) says what.
 
-- **Last updated:** 2026-12-09
+- **Last updated:** 2026-12-11
 - **Phase:** 1 of 3 (audit and direction)
-- **Waiting on:** Checkpoint 1, the owner's approval of the direction and of each triage row
+- **Waiting on:** Checkpoint 1. The owner answered the open questions on 2026-12-11; approval
+  of the direction (including the type pairing) and a mark on each triage row are still owed
 
 ## Done
 
@@ -30,7 +31,8 @@ Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) s
 
 ## Decisions made so far
 
-All are proposals until Checkpoint 1.
+The first block is proposed and waits for approval. The second was decided by the owner on
+2026-12-11; details in [DIRECTION.md](DIRECTION.md#decisions).
 
 | Decision | Reason, in one line |
 | --- | --- |
@@ -41,10 +43,20 @@ All are proposals until Checkpoint 1.
 | Screenshots and `assets/` are ignored by git | Media stays out of git (ADR 0002) |
 | Work is planned in `docs/redesign/`, not OpenSpec | Owner's instruction |
 
+| Decided | |
+| --- | --- |
+| Missions stay in git; each mission page is individually designed | They rarely change, and the team wants them to differ |
+| Patches are committed as site artwork | Follows from the above |
+| "Since 2022" | Founded 2022, first competition 2023 |
+| Koçbaşı mark is `kocbası-sticker3.png`; Summit logo is `galactic-summit-logo.png` | Owner |
+| `docs/brief/` and `assets/` stay out of git | Owner |
+| About text is written during the redesign; sponsor logos are placeholders | Owner |
+| Social links supplied | In DIRECTION.md |
+
 ## Next
 
-1. Owner answers Checkpoint 1: the direction, each triage row, and the open decisions in
-   [DIRECTION.md](DIRECTION.md#open-decisions).
+1. Owner approves the direction and marks each triage row
+   ([AUDIT.md, section 6](AUDIT.md#6-unfinished-work-triage)).
 2. Phase 2 as listed in [DIRECTION.md](DIRECTION.md#plan).
 
 ## How to reproduce things

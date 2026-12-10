@@ -1,8 +1,8 @@
 # Redesign direction
 
 - **Date:** 2026-12-09
-- **Status:** proposed. Nothing here is decided until the project owner approves it at
-  Checkpoint 1.
+- **Status:** proposed. The owner answered the open questions on 2026-12-11 (see
+  [Decisions](#decisions)); the direction itself and the triage still wait for approval.
 - **Read first:** [AUDIT.md](AUDIT.md) for what exists today and why it falls short.
 
 ## The idea in one paragraph
@@ -167,7 +167,7 @@ fixed part of the Summit sub-brand, not as an editor choice.
   page. Phones: wordmark, TR / EN and a menu button; the menu opens as a full-screen sheet.
   The header on a phone goes from about 460 px tall to 56 px.
 - **Footer.** Large: the wordmark, the subtitle, contact, social links (YouTube, Instagram,
-  LinkedIn, Spotify), the full page list, the Koç ram mark.
+  LinkedIn, Spotify), the full page list, the Koçbaşı mark.
 - **Background.** A static starfield, generated once as a small SVG tile (a few kilobytes),
   fixed behind the page at low opacity. Stars do not twinkle or move.
 
@@ -175,7 +175,14 @@ fixed part of the Summit sub-brand, not as an editor choice.
 designation in the headline face (`ORIJIN-3C273`), then a line of facts in the label face
 (`2025 · SPACEPORT AMERICA CUP · FLOWN · 3,365 M`), then "Mission details →". Rows are
 separated by hairlines and ordered newest first. The patches are the only colour on the page.
-A fifth mission is one more row; nothing in the layout changes.
+A fifth mission is one more row; nothing in the archive layout changes.
+
+**Mission pages are individual.** The archive row is data. The page behind it is built for that
+mission: its own colours taken from its patch and its rocket's wrap, its own layout where the
+story needs one. All mission pages share the header, the facts table, the type and the
+gallery, so they read as one archive. A new mission each year is expected to take some
+development; that is the team's choice, and it is the one place where "content is data" is
+relaxed on purpose.
 
 **Galactic Summit as a sub-brand.** Same grid, type and buttons, but its sections sit on the
 Summit's own deep blue with the gold accent and the Summit emblem. It should feel like a
@@ -280,7 +287,7 @@ place; none is rewritten.
 | Reduced-motion path required; GSAP cleanup required | Unchanged. A matching check is added for the canvas hero: it must not start under reduced motion | |
 | Display face Orbitron, with an Inter fallback rule for Turkish | Anton and Michroma; fallback rule deleted | Above |
 | Palette marked `ASSUMPTION:` | Real values; the `ASSUMPTION:` line is removed | Above |
-| Media never in git | Unchanged for content. A named exception for **site artwork**: files that are part of the design, not of the content, each under 150 KB, in `apps/web/public/`. Today that is the wordmark; it adds the hero still, the starfield tile, the Summit lockup, the ram mark, the social icons | They ship with the code and change only when the design changes |
+| Media never in git | Unchanged for CMS content and photographs. A named exception for **site artwork**: files that are part of the design, each under 150 KB, in `apps/web/public/`. Today that is the wordmark; it adds the hero still, the starfield tile, the Summit lockup, the Koçbaşı mark, the social icons, and one patch per mission | They ship with the code and change only when the design changes |
 | Home section order locked by `tests/home/composition.test.mjs` | Test updated to the new order | |
 | ADR 0004 lists Lighthouse and axe-core as checks | Add both as real Tier B jobs on home and one detail page | They were specified and never built |
 
@@ -329,8 +336,8 @@ OpenSpec is no longer used. Proposal for how the docs should say so:
 
 1. **Foundation pull request.** New ADRs (motion and budgets; design system and site
    artwork), `design/` updated to match, workflow docs, tokens, fonts, the container and
-   section header, buttons, the header with its phone menu, the footer with placeholder social
-   links, the starfield. Includes the `chore/ignore-agent-tooling` commit.
+   section header, buttons, the header with its phone menu, the footer with the social links, the
+   starfield. Includes the `chore/ignore-agent-tooling` commit.
 2. **Triage rows**, as marked by the owner.
 3. **Home pull request.** The signature hero and every home section in the brief's order:
    Mission and Vision; Schedule (the next few events); the Galactic Summit banner; Missions
@@ -341,44 +348,53 @@ OpenSpec is no longer used. Proposal for how the docs should say so:
 
 | # | Page | Includes | Why this position |
 | --- | --- | --- | --- |
-| 1 | Missions | Archive rows, mission detail, the assembly animation, first mission content from the posters | The patches are the strongest material; proves the archive pattern |
+| 1 | Missions | Archive rows, the assembly animation, and an individually designed page for each of ORIJIN-3C48, ORIJIN-3C273 and TANK, with content from the posters | The patches are the strongest material; proves the archive pattern |
 | 2 | Galactic Summit | Index of all summits with emblem and summary, a page per year, the sub-brand (fix 10) | Sponsors land here |
 | 3 | Events | Stellar Talks as portraits, Nebula Nights, optional hover video | Most real content today |
 | 4 | Schedule | Calendar with the legend at its right, restyled agenda | |
 | 5 | News | List, detail pages (fixes 1 and 2) | |
-| 6 | About and Join | Mission and Vision, how the team works, sub-teams; placeholder copy clearly marked (fix 5) | Waits on a teammate's text |
+| 6 | About and Join | Mission and Vision, the team's story since 2022, how it works, sub-teams. The text is written here in both languages for the team to edit (fix 5) | |
 | 7 | Projects and Resources | Restyle of PR #56; the new Resources page (fixes 7 and 8) | |
 | 8 | Timeline | First entries from the all-missions poster; the scroll version built on PR #37 | Needs content first |
 | 9 | Alumni | Directory, set apart from the other pages | Empty today |
 | 10 | Closing | Error and notice pages, sponsors strip (built, hidden until logos are cleared), accessibility and speed pass, final doc update | |
 
-## Open decisions
+## Decisions
 
-For the owner. Each has a recommendation; none blocks Phase 1.
+Answered by the owner on 2026-12-11.
 
-1. **Type pairing.** Anton, Michroma, Inter as proposed, or one of the alternatives on the
-   specimen page.
-2. **Where mission patch images live.** Missions are stored in git, but their images are
-   required to come from the media host, which means uploading each patch through the CMS and
-   pasting its address into a file in git. Nobody has done this yet; there are no missions.
-   Options: (a) treat patches as site artwork and commit one small optimized file per mission
-   next to its data; (b) move missions into the CMS entirely, so a new mission is a CMS entry.
-   **Recommendation: (a) now**, because it needs no CMS change and three or four patches a
-   year is not a storage problem; **(b) is worth doing later** if the team wants to add
-   missions without touching git. (b) changes the content model, so it waits for a yes.
-3. **Founding year.** The brief says "since 2022"; the ORIJIN-3C48 poster says the team was
-   established in October 2023. Which goes on the site?
-4. **Official marks.** Which of the three Koçbaşı marks, and which of the four Summit emblem
-   variants, is the current one?
-5. **The brief PDFs.** Keep `docs/brief/` out of git (recommended: the repository is public
-   and permanent, and the fix list names a teammate), or commit the design brief only?
-6. **`assets/random.pdf`.** Assumed to be a reference for how the black hole should look.
-   Where its image comes from is unknown, so it will not be shipped. Confirm.
-7. **Galactic Summit 2026 has passed** (7 November 2026). The home banner and the Summit page
-   will show the past state for 2026 until a 2027 entry exists in the CMS. Is a 2027 date
-   known?
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | Type pairing | **Open.** See the note below |
+| 2 | Where missions and their patches live | **In git.** Missions do not change often, and each one should look a little different, so a new mission is expected to need some development each year. Patches are committed as site artwork next to the mission's data |
+| 3 | Founding year | **2022.** The first year was research, preparation, forming the team and gathering materials; the first competition was in 2023. The site says "Since 2022" |
+| 4 | Official marks | Koçbaşı: `kocbası-sticker3.png` (the angular ram with the flame). Galactic Summit: `galactic-summit-logo.png` (the KU Galactic Summit '26 lockup) |
+| 5 | The brief PDFs | Stay out of git |
+| 6 | `assets/random.pdf` | A look reference only; nothing from it is shipped |
+| 7 | Galactic Summit 2027 | No date yet. The home banner and Summit page show 2026 as a past event until a 2027 entry exists |
 
-Needed from teammates, with placeholders until they arrive: the About text in both languages;
-the YouTube, Instagram, LinkedIn and Spotify addresses; the original TANK patch (the file here
-is 720 px); the two design drafts that could not be opened; permission from sponsors to show
-their logos.
+Also settled:
+
+- `MISSION TANK.png` is the original patch; there is no larger file.
+- Sponsor logos are placeholders for now.
+- The About text is written as part of the redesign, in both languages, for the team to edit.
+- Social links: YouTube `https://www.youtube.com/@kuasar_rocket`, Instagram
+  `https://www.instagram.com/kuasarocket/`, LinkedIn
+  `https://www.linkedin.com/company/kuasar-koc-university-space-rocketry/`, Spotify
+  `https://open.spotify.com/user/31u5rwldmh5rw2j3hvzjuaytqjcm`. Tracking parameters are
+  removed from the addresses.
+
+**On the type pairing (question from the owner: is it a proven pairing?).** The structure is
+proven: a heavy condensed display face for headlines, a small wide or monospaced face for
+labels, and a neutral sans for body is a long-standing pattern in editorial, motorsport,
+aerospace and poster design. This specific pair, Anton with Michroma, was not taken from a
+published pairing list or a known site. It was chosen because each face matches one of the
+team's two logos and both cover Turkish. That is a judgement, not a citation. The specimen on
+the prototype shows it next to four alternatives.
+
+## Still open
+
+- Approval of the direction and of the type pairing.
+- A mark for each row of the triage in [AUDIT.md](AUDIT.md#6-unfinished-work-triage).
+- Not seen yet: the two design drafts (`dila-tasarım1.jpeg`, `dila-tasarım2.jpeg`), which
+  macOS would not open.

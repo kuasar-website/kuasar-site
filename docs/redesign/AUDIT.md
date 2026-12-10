@@ -18,8 +18,8 @@ In order of authority for the redesign:
 3. The redesign request from the project owner (2026-12-09).
 4. Repository docs: `CLAUDE.md`, `docs/adr/`, `design/`, `openspec/config.yaml`.
 
-`docs/brief/` and `assets/` are not in git. See section 5 and
-[DIRECTION.md](DIRECTION.md#open-decisions) for what to do about that.
+`docs/brief/` and `assets/` are not in git. Both stay out of git by the owner's decision; this document carries what
+they say.
 
 ## 2. The site today
 
@@ -64,7 +64,7 @@ Problems that repeat on every page:
 | --- | --- | --- | --- |
 | §1 Section order | Home scrolls through: Hero, Mission/Vision, Schedule, Galactic Summit, Missions, Events, Additional projects, Timeline, Connect | Hero, then Events | 7 sections missing from home |
 | §2 Hero | Navy-to-black space; a black hole rotates and becomes a quasar, centre-right; large bold KUASAR left, subtitle beneath; optional small ram logo | Static wordmark and subtitle | The signature does not exist. PR #57 adds a flat SVG version (section 6) |
-| §3 Mission/Vision | "Why and how do we work?" block, "Since 2022 · Koç University", the three words merak · mühendislik · bilim, a headline and a sub-line (both given) | About page with different copy | Not built as specified. Note: the brief says 2022, a team poster says October 2023. Needs a ruling |
+| §3 Mission/Vision | "Why and how do we work?" block, "Since 2022 · Koç University", the three words merak · mühendislik · bilim, a headline and a sub-line (both given) | About page with different copy | Not built as specified. The team was founded in 2022; its first competition was in 2023 |
 | Schedule | Calendar with colour-coded event types; legend to the right of the calendar | Calendar, legend above | Layout and colour |
 | Galactic Summit | A differently coloured banner on home with date "7 Kasım 2026" and place "SGKM"; a detail page in the order Save the Date, purpose, speakers, programme, sponsors, past photos, contact; CTAs "Register" (inactive for now) and "Become a Partner" (opens the sponsorship PDF); yearly updates as data; past summits as an archive | A detail page with a banner and a panel | No home banner, no archive, most sections empty. The CMS type already has every field |
 | §4 Missions | Patches as the visual language; a NASA mission archive, not cards; patch, name, year, type, status, "Mission Details"; detail with team, goal, technical summary, results, gallery; new mission is data only | Code exists; zero content | Patches unused. Layout is a card grid |
@@ -88,11 +88,11 @@ Problems that repeat on every page:
 | 2 | Clicking an announcement should open its own page | Not built; left open in the `announcements` change | Build detail routes |
 | 3 | Background: black with white stars, easy on the eyes | Flat | Site-wide static starfield |
 | 4 | Opening animation: quasar formation | Not built | The signature hero |
-| 5 | About text, in both languages | Placeholder; waits on a teammate | Build the layout with clearly marked placeholder copy |
+| 5 | About text, in both languages | Placeholder | Write the text in both languages as part of the redesign, for the team to edit |
 | 6 | Missions page animation | Not built | Rocket assembly on the Missions page |
 | 7 | Project Platform page | PR #56, approved, not merged | Merge, then restyle |
 | 8 | Documents / trainings page with PDFs | CMS type merged (PR #53); no page | Build the page |
-| 9 | Social icons with links (YouTube, Instagram, LinkedIn, Spotify) | None | Footer; links wait on teammates, so placeholders |
+| 9 | Social icons with links (YouTube, Instagram, LinkedIn, Spotify) | None | Footer, with the four addresses the owner supplied |
 | 10 | Summit page lists every summit with a summary and its logo; each year opens its own page | One page for the current year | Summit index and per-year pages |
 
 ## 5. Assets
@@ -103,18 +103,18 @@ Every file in `assets/` was opened except two (see the note below the table).
 | --- | --- | --- |
 | `MISSION ORIJIN-3C48.png` (3375 px) | Patch: the campus clock tower, a rocket, deep indigo night | Mission patch. Source of the base navy |
 | `MISSION ORIJIN-3C273.png` (3375 px) | Patch: a campus building, a rocket lifting off, "2025", dusk purple and cream | Mission patch. Source of the cream ink and the purple |
-| `MISSION TANK.png` (720 px) | Patch: olive and near-black, an orange-nosed rocket | Mission patch. Source of the fire colour. Only 720 px; ask for the original |
+| `MISSION TANK.png` (720 px) | Patch: olive and near-black, an orange-nosed rocket | Mission patch. Source of the fire colour. 720 px is the original; there is no larger file |
 | `rethink-food-challenge.png` | Patch for the Rethink Food Challenge (space food systems), 2024-25 | A non-rocket project: Projects page, Timeline |
 | `mission *-outer-*.png` (5 files) | Printed wraps for the rocket bodies: sponsor logos, supporter names, the wordmark set vertically, checker and flame patterns | Reference for the rocket drawing in the Missions animation, and a list of sponsors. Not shown as-is: they carry sponsor logos and private names |
 | `mission ORIJIN-3C273-poster.pdf`, `-3C48-poster.pdf`, `TANK-poster.pdf` (48 MB) | Technical posters: system breakdown, flight profile, figures, team lists | Source of facts for mission pages (apogee, motor, sub-systems) and of the part breakdown for the assembly animation. Could be offered as a download per mission |
 | `KUASAR-ALL-MISSIONS-POSTER.pdf` | A timeline poster, 2023 to 2026: what the team did each year | Source of Timeline entries and of the missions list. Set in Anton, the wordmark's own style |
 | `kuasar-sticker1.png` | Red roundel: a launch plume and KUASAR | Brand reference: vermilion red and cream |
 | `kuasar-sticker2.png` | "Actually, it is rocket science": white technical drawings on black | Brand reference: the blueprint line language |
-| `kocbası-sticker1-3.png` | Three "Koçbaşı" (ram's head) marks in Koç burgundy | The brief's "small ram logo". Which of the three is the official one is unknown |
-| `galactic-summit-logo.png`, `galactic summit sunum.png` | The KU Galactic Summit '26 lockup (clock tower, telescope dish), black on white, and white on a star field | Summit page and home banner |
-| `galactic summit logos/1-4.png` | Four variants of an arched "Galactic Summit 2026" emblem (line, colour, with and without Koç University) | Summit index icon (fix 10). Which variant is current is unknown |
+| `kocbası-sticker1-3.png` | Three "Koçbaşı" (ram's head) marks in Koç burgundy | The brief's "small ram logo". The official one is `kocbası-sticker3.png` |
+| `galactic-summit-logo.png`, `galactic summit sunum.png` | The KU Galactic Summit '26 lockup (clock tower, telescope dish), black on white, and white on a star field | Summit page and home banner. This is the official Summit logo |
+| `galactic summit logos/1-4.png` | Four variants of an arched "Galactic Summit 2026" emblem (line, colour, with and without Koç University) | Not the official logo; kept as reference |
 | `galactic-summit-ticket.pdf` | Ticket art: "KUASAR GALACTIC SUMMIT, 07/11/2026 09:30, Koç University SGKM Conference Hall". Page 3 is an unrelated Canva template | Summit page reference: type and tone |
-| `random.pdf` | One Canva slide: a photographic black hole with an accretion disk | A reference for the hero's look. Its image source and licence are unknown, so it is used as reference only, never shipped |
+| `random.pdf` | One Canva slide: a photographic black hole with an accretion disk | A reference for the hero's look, confirmed by the owner. Never shipped |
 | `dila-tasarım1.jpeg`, `dila-tasarım2.jpeg` | A teammate's design drafts | **Could not be opened.** macOS refuses to read these two files (`Operation not permitted`). They need to be re-saved or re-copied into `assets/` |
 
 What the assets say about the brand, which the repository docs did not know:
@@ -167,7 +167,7 @@ verification, domain setup). They are not design work and stay with whoever runs
 | Display face is Orbitron | `design/brand.md`; `design/tokens.md`; `apps/web/app/fonts.ts` | A consistent look in Turkish | A face with full Turkish coverage |
 | The palette | `design/tokens.md` | Nothing; it was a placeholder | Real colours |
 | Media never in git | ADR 0002 | The hero's static image, the starfield, rocket art, patch images for git-stored missions | A small, named allowance for site artwork |
-| Mission images must come from the media host | `apps/web/lib/media/cloudflare-loader.ts` | Showing a patch from a local file | See [DIRECTION.md](DIRECTION.md#open-decisions) |
+| Mission images must come from the media host | `apps/web/lib/media/cloudflare-loader.ts` | Showing a patch from a local file | Patches are site artwork in git, rendered without the loader |
 | Home section order is locked by a test | `tests/home/composition.test.mjs` (not run by CI) | Reordering home | Update the test with the new order |
 | Feature work goes through OpenSpec | `CLAUDE.md`; `README.md`; `docs/workflow.html`; `docs/agent-skills.html` | Nothing technically; no CI step runs OpenSpec | Rewrite the workflow docs |
 | No third-party embeds | ADR 0001 | Embedded YouTube, Spotify or map | Nothing: the fix list asks for links, not embeds. Keep |
@@ -193,6 +193,7 @@ Not caused by the redesign, but a new contributor would be misled by them:
   not the timeline budget.
 - `apps/web/public/` still holds five unused create-next-app SVGs.
 
-## 9. What nobody has decided yet
+## 9. Decisions
 
-Listed with a recommendation each in [DIRECTION.md](DIRECTION.md#open-decisions).
+Answered on 2026-12-11 and recorded in [DIRECTION.md](DIRECTION.md#decisions). What is still
+open is listed under it.
