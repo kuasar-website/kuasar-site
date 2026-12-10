@@ -30,14 +30,14 @@ const bigShoulders = Big_Shoulders({
   preload: false,
 });
 const oxanium = Oxanium({
-  weight: "600",
+  weight: "700",
   subsets: ["latin", "latin-ext"],
   variable: "--font-alt-oxanium",
   display: "swap",
   preload: false,
 });
 const unbounded = Unbounded({
-  weight: "600",
+  weight: "700",
   subsets: ["latin", "latin-ext"],
   variable: "--font-alt-unbounded",
   display: "swap",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -8,6 +9,8 @@ import { LOCALES } from "@/lib/i18n/segments";
 
 import { PREVIEW_COPY } from "./copy";
 import { previewFonts } from "./fonts";
+import { PairSwitcher } from "./pair-switcher";
+import { PAIRINGS } from "./pairs";
 import styles from "./preview.module.css";
 import { Quasar } from "./quasar";
 
@@ -38,14 +41,6 @@ const SWATCHES = [
   ["nebula", "--nebula", "ORIJIN-3C273 wrap"],
   ["fire", "--fire", "Sticker red, TANK orange"],
   ["summit gold", "--gold", "Summit emblem"],
-] as const;
-
-const ALTERNATIVES = [
-  ["Big Shoulders", "--font-alt-shoulders"],
-  ["Oxanium", "--font-alt-oxanium"],
-  ["Unbounded", "--font-alt-unbounded"],
-  ["JetBrains Mono", "--font-alt-mono"],
-  ["Orbitron (today)", "--font-orbitron"],
 ] as const;
 
 type PreviewPageProps = {
@@ -93,6 +88,7 @@ export default async function RedesignPreviewPage({ params }: PreviewPageProps) 
   return (
     <div className={`${styles.preview} ${previewFonts}`} data-redesign-preview>
       <style>{HIDE_CURRENT_SHELL}</style>
+      <PairSwitcher label={copy.system.type} />
 
       <header className={styles.top} data-preview>
         <div className={`${styles.container} ${styles["top-inner"]}`}>
@@ -242,16 +238,24 @@ export default async function RedesignPreviewPage({ params }: PreviewPageProps) 
           </div>
 
           <h3 className={styles["specimen-title"]}>{copy.system.alternatives}</h3>
-          <dl className={styles.alternatives}>
-            {ALTERNATIVES.map(([name, variable]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd style={{ fontFamily: `var(${variable}), monospace` }}>
-                  {copy.system.headlineSample}
-                </dd>
-              </div>
+          <ol className={styles.pairings}>
+            {PAIRINGS.map((pair) => (
+              <li key={pair.id} style={pair.vars as CSSProperties}>
+                <p className={styles["pairing-name"]}>
+                  <strong>{pair.id}</strong> {pair.name}
+                  <small>{pair.note}</small>
+                </p>
+                <p className={styles["section-label"]}>
+                  <span>02</span>
+                  {copy.missions.label} · {copy.system.labelSample}
+                </p>
+                <p className={styles.headline}>{copy.system.headlineSample}</p>
+                <p className={styles["row-name"]} lang="en">
+                  ORIJIN-3C273
+                </p>
+              </li>
             ))}
-          </dl>
+          </ol>
 
           <h3 className={styles["specimen-title"]}>{copy.system.colour}</h3>
           <ul className={styles.swatches}>
