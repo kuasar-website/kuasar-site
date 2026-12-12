@@ -10,6 +10,7 @@
     "stylelint": "stylelint \"**/*.css\"",
     "check:reduced-motion-css": "node scripts/checks/reduced-motion-css.mjs",
     "check:locale-parity": "node scripts/checks/locale-parity.mjs",
+    "check:webgl-reduced-motion": "node scripts/checks/webgl-reduced-motion.mjs",
     "check:budgets": "node scripts/checks/budgets.mjs",
     "test:budgets": "node --test scripts/checks/budgets.test.mjs",
     "test:time": "npm --prefix tests/time test --",

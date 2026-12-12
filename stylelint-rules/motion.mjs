@@ -26,7 +26,28 @@ import stylelint from "stylelint";
 const { createPlugin, utils } = stylelint;
 const { report, ruleMessages, validateOptions } = utils;
 
-const ALLOWED_PROPERTIES = new Set(["transform", "opacity"]);
+// docs/adr/0006-motion-and-budgets.md: none of these triggers layout.
+const ALLOWED_PROPERTIES = new Set([
+  "transform",
+  "opacity",
+  "color",
+  "background-color",
+  "border-color",
+  "border-block-start-color",
+  "border-block-end-color",
+  "border-inline-start-color",
+  "border-inline-end-color",
+  "border-top-color",
+  "border-right-color",
+  "border-bottom-color",
+  "border-left-color",
+  "outline-color",
+  "text-decoration-color",
+  "fill",
+  "stroke",
+  "clip-path",
+  "stroke-dashoffset",
+]);
 
 // Components of the `transition`/`animation` shorthand that are never a
 // property name or an animation name: easing keywords, CSS-wide keywords,
@@ -156,7 +177,7 @@ const propertyRuleName = "kuasar/motion-property-allowed-list";
 
 const propertyMessages = ruleMessages(propertyRuleName, {
   rejected: (property) =>
-    `Unexpected property "${property}" in an animation/transition — only "transform" and "opacity" skip layout and paint. See design/motion.md.`,
+    `Unexpected property "${property}" in an animation/transition — only transform, opacity, colour properties, clip-path and stroke-dashoffset may animate: none of them triggers layout. See design/motion.md.`,
 });
 
 const motionPropertyAllowedList = (primary) => {

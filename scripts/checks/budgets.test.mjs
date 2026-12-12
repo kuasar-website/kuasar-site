@@ -25,6 +25,7 @@ const BUDGETS = {
   default: { firstLoadKb: 10, deferredAnimationKb: 0 },
   routes: {
     home: { firstLoadKb: 10, deferredAnimationKb: 5 },
+    missions: { firstLoadKb: 10, deferredAnimationKb: 5 },
     timeline: { firstLoadKb: 10, deferredAnimationKb: 5 },
   },
 };
@@ -79,6 +80,14 @@ test("route matching: /robots.txt (non-locale single segment) is default, not ho
 
 test("route matching: /manifest.webmanifest (non-locale single segment) is default, not home", () => {
   assert.equal(matchRouteBudgetKey("/manifest.webmanifest"), "default");
+});
+
+test("route matching: both locales of the timeline and missions routes use their own budget", () => {
+  assert.equal(matchRouteBudgetKey("/[locale]/zaman-cizelgesi"), "timeline");
+  assert.equal(matchRouteBudgetKey("/en/timeline"), "timeline");
+  assert.equal(matchRouteBudgetKey("/[locale]/[section]"), "missions");
+  assert.equal(matchRouteBudgetKey("/tr/gorevler"), "missions");
+  assert.equal(matchRouteBudgetKey("/en/missions/tank"), "default");
 });
 
 test("route matching: /tr is home", () => {
@@ -178,7 +187,7 @@ test("deferred: a non-L1 route is never traversed at all, even if its first-load
   );
 
   const result = runBudgetCheck({
-    diagnosticsRaw: [routeEntry("/en/missions", [firstLoadRef])],
+    diagnosticsRaw: [routeEntry("/en/events", [firstLoadRef])],
     chunksBaseDir,
     budgetsConfig: BUDGETS,
     installedNextVersion: PINNED_NEXT_VERSION,
