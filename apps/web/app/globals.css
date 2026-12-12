@@ -10,36 +10,39 @@
   --text-shadow-*: initial;
   --ease-*: initial;
 
-  --color-space-950: oklch(0.13 0.025 265);
-  --color-space-900: oklch(0.17 0.028 265);
-  --color-space-800: oklch(0.22 0.024 264);
-  --color-space-700: oklch(0.28 0.02 262);
-  --color-space-600: oklch(0.36 0.016 262);
-  --color-space-500: oklch(0.48 0.012 260);
+  --color-space-950: oklch(0.118 0.028 287);
+  --color-space-900: oklch(0.157 0.038 281);
+  --color-space-800: oklch(0.196 0.022 280);
+  --color-space-700: oklch(0.244 0.029 278);
+  --color-space-600: oklch(0.315 0.036 278);
+  --color-space-500: oklch(0.416 0.039 279);
 
-  --color-ink: oklch(0.97 0.004 260);
-  --color-ink-body: oklch(0.9 0.006 260);
-  --color-ink-muted: oklch(0.7 0.01 260);
-  --color-ink-faint: oklch(0.55 0.012 260);
-  --color-ink-inverted: oklch(0.15 0.02 265);
+  --color-ink: oklch(0.94 0.022 81);
+  --color-ink-body: oklch(0.871 0.012 85);
+  --color-ink-muted: oklch(0.705 0.017 294);
+  --color-ink-faint: oklch(0.544 0.023 289);
+  --color-ink-inverted: oklch(0.118 0.028 287);
 
-  --color-nebula-400: oklch(0.68 0.16 296);
-  --color-nebula-500: oklch(0.55 0.19 295);
-  --color-nebula-600: oklch(0.43 0.17 296);
+  --color-nebula-400: oklch(0.709 0.146 308);
+  --color-nebula-500: oklch(0.589 0.194 306);
+  --color-nebula-600: oklch(0.406 0.209 307);
 
-  --color-orbit-400: oklch(0.72 0.13 238);
-  --color-orbit-500: oklch(0.62 0.15 240);
-  --color-orbit-600: oklch(0.5 0.14 242);
+  --color-orbit-400: oklch(0.725 0.118 274);
+  --color-orbit-500: oklch(0.627 0.147 274);
+  --color-orbit-600: oklch(0.483 0.106 272);
 
-  --color-state-live: oklch(0.7 0.19 45);
-  --color-state-upcoming: oklch(0.75 0.15 58);
-  --color-cta: oklch(0.7 0.19 45);
-  --color-cta-hover: oklch(0.75 0.19 45);
+  --color-state-live: oklch(0.659 0.194 37);
+  --color-state-upcoming: oklch(0.76 0.14 50);
+  --color-cta: oklch(0.659 0.194 37);
+  --color-cta-hover: oklch(0.718 0.163 40);
 
   --color-summit-aurora: oklch(0.68 0.15 175);
   --color-summit-ion: oklch(0.7 0.14 225);
   --color-summit-violet: oklch(0.62 0.18 305);
   --color-summit-ember: oklch(0.66 0.16 30);
+  --color-summit-gold: oklch(0.811 0.153 82);
+  --color-summit-night: oklch(0.23 0.075 271);
+  --color-koc-burgundy: oklch(0.404 0.152 17);
 
   --text-xs: 0.75rem;
   --text-xs--line-height: 1.5;
@@ -78,7 +81,7 @@
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 300ms;
-  --duration-reveal: 450ms;
+  --duration-reveal: 600ms;
   --duration-narrative: 800ms;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -103,13 +106,14 @@
   --color-event-workshop: var(--color-ink-body);
   --color-event-other: var(--color-ink-muted);
 
-  --font-display: var(--font-orbitron), var(--font-inter), ui-sans-serif,
-    system-ui, sans-serif;
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-label: var(--font-michroma), var(--font-inter), sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--color-canvas);
+  /* A quiet, static starfield behind every page (docs/adr/0007, site artwork). */
+  background: var(--color-canvas) url("/brand/starfield.svg") 0 0 / 40rem 40rem;
   color: var(--color-ink-body);
   font-family: var(--font-sans);
   font-size: var(--text-base);

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import styles from "./preview.module.css";
+import styles from "./hero.module.css";
 
 type Stage = "still" | "live" | "fallback";
 
@@ -31,7 +31,7 @@ export function Quasar() {
     const still = stillParam === null ? undefined : Number(stillParam);
     // With &bare the page text is hidden, so a screenshot is the picture alone.
     if (window.location.search.includes("bare")) {
-      document.documentElement.dataset.bare = "";
+      canvas.closest("section")?.setAttribute("data-bare", "");
     }
     let stop: (() => void) | undefined;
     let cancelled = false;
@@ -70,10 +70,16 @@ export function Quasar() {
 
   return (
     <div aria-hidden="true" className={styles.stage} data-stage={stage}>
-      {/* eslint-disable @next/next/no-img-element -- site artwork in /public; next/image's loader only accepts the media host */}
-      <img alt="" className={styles["still-seed"]} src="/redesign-preview/quasar-seed.webp" />
-      <img alt="" className={styles["still-final"]} src="/redesign-preview/quasar-final.webp" />
-      {/* eslint-enable @next/next/no-img-element */}
+      {/* Site artwork (docs/adr/0007): plain images, because next/image's loader only
+          accepts the media host. One wide and one tall rendering of each still. */}
+      <picture className={styles["still-seed"]}>
+        <source media="(orientation: portrait)" srcSet="/hero/quasar-seed-tall.webp" />
+        <img alt="" decoding="async" fetchPriority="high" src="/hero/quasar-seed-wide.webp" />
+      </picture>
+      <picture className={styles["still-final"]}>
+        <source media="(orientation: portrait)" srcSet="/hero/quasar-final-tall.webp" />
+        <img alt="" decoding="async" loading="lazy" src="/hero/quasar-final-wide.webp" />
+      </picture>
       <canvas className={styles.canvas} ref={canvasRef} />
     </div>
   );

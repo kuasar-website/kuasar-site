@@ -8,6 +8,17 @@ export type ShellCopy = {
   readonly languageName: Readonly<Record<Locale, string>>;
   readonly unavailableNotice: string;
   readonly footerDescription: string;
+  readonly menuLabel: string;
+  readonly closeMenuLabel: string;
+  readonly footerNavigationLabel: string;
+  readonly footerStatement: string;
+  readonly exploreHeading: string;
+  readonly connectHeading: string;
+  readonly followHeading: string;
+  readonly joinAction: string;
+  readonly partnerAction: string;
+  readonly since: string;
+  readonly opensInNewTab: string;
 };
 
 type NavigationItem = {
@@ -25,6 +36,18 @@ export const SHELL_COPY: Readonly<Record<Locale, ShellCopy>> = {
     unavailableNotice:
       "The equivalent page is not available in English. You are now on the English home page.",
     footerDescription: "Koç University Association of Space & Rocketry",
+    menuLabel: "Menu",
+    closeMenuLabel: "Close",
+    footerNavigationLabel: "Site map",
+    footerStatement:
+      "Students at Koç University who design, build and fly rockets, and bring the people of spaceflight to campus.",
+    exploreHeading: "Explore",
+    connectHeading: "Get in touch",
+    followHeading: "Follow",
+    joinAction: "Join the team",
+    partnerAction: "Become a partner",
+    since: "Since 2022 · Koç University, İstanbul",
+    opensInNewTab: "opens in a new tab",
   },
   tr: {
     skipToContent: "Ana içeriğe geç",
@@ -35,8 +58,44 @@ export const SHELL_COPY: Readonly<Record<Locale, ShellCopy>> = {
     unavailableNotice:
       "Eşdeğer sayfa Türkçe olarak mevcut değil. Türkçe ana sayfaya yönlendirildiniz.",
     footerDescription: "Koç University Association of Space & Rocketry",
+    menuLabel: "Menü",
+    closeMenuLabel: "Kapat",
+    footerNavigationLabel: "Site haritası",
+    footerStatement:
+      "Roket tasarlayan, üreten ve uçuran; uzay alanında çalışanları kampüste öğrencilerle buluşturan Koç Üniversitesi öğrencileri.",
+    exploreHeading: "Keşfet",
+    connectHeading: "İletişim",
+    followHeading: "Takip et",
+    joinAction: "Takıma katıl",
+    partnerAction: "Destekçimiz olun",
+    since: "2022'den beri · Koç Üniversitesi, İstanbul",
+    opensInNewTab: "yeni sekmede açılır",
   },
 };
+
+/** Team accounts, supplied by the owner on 2026-12-11. Tracking parameters removed. */
+export const SOCIAL_LINKS = [
+  { name: "YouTube", href: "https://www.youtube.com/@kuasar_rocket" },
+  { name: "Instagram", href: "https://www.instagram.com/kuasarocket/" },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/kuasar-koc-university-space-rocketry/",
+  },
+  {
+    name: "Spotify",
+    href: "https://open.spotify.com/user/31u5rwldmh5rw2j3hvzjuaytqjcm",
+  },
+] as const;
+
+/** Header: these six, then Alumni set apart, then Join as the one filled action. */
+const HEADER_SECTIONS: readonly SectionKey[] = [
+  "about",
+  "schedule",
+  "galactic-summit",
+  "missions",
+  "events",
+  "projects",
+];
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { section: "about", label: { en: "About", tr: "Hakkımızda" } },
@@ -62,4 +121,14 @@ export function navigationFor(locale: Locale) {
     label: label[locale],
     section,
   }));
+}
+
+export function headerNavigationFor(locale: Locale) {
+  const all = navigationFor(locale);
+  const find = (section: SectionKey) => all.find((item) => item.section === section)!;
+  return {
+    primary: HEADER_SECTIONS.map(find),
+    alumni: find("alumni"),
+    join: find("join"),
+  };
 }

@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { FORM_LINKS } from "@/components/about-and-join/form-links";
-import { EventsSection } from "@/components/events/content";
 import { HomeHero } from "@/components/hero/home-hero";
-import { MissionArchiveSection } from "@/components/missions/mission-archive";
-import { TimelineSection } from "@/components/timeline/section";
+import {
+  ConnectSection,
+  EventsSection,
+  MissionsSection,
+  ProjectsSection,
+  ScheduleSection,
+  SummitBanner,
+  TimelineSection,
+  VisionSection,
+} from "@/components/home/sections";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/segments";
 
 type HomePageProps = {
@@ -49,14 +56,38 @@ export default async function HomePage({ params }: HomePageProps) {
     notFound();
   }
 
+  // The design brief's order. A section with nothing to show renders nothing, so
+  // sections are numbered by what actually appears.
+  const sections = [
+    VisionSection,
+    ScheduleSection,
+    SummitBanner,
+    MissionsSection,
+    EventsSection,
+    ProjectsSection,
+    TimelineSection,
+    ConnectSection,
+  ];
+  const rendered = (
+    await Promise.all(
+      sections.map(async (Component) => ({
+        Component,
+        // Call once with a placeholder number to learn whether it renders.
+        visible: (await Component({ locale, number: "" })) !== null,
+      })),
+    )
+  ).filter((section) => section.visible);
+
   return (
     <>
       <HomeHero locale={locale} sponsorHref={FORM_LINKS.connect} />
-      <div className="empty:hidden mx-auto w-[min(calc(100%_-_2rem),76rem)] py-[var(--space-section)] lg:py-[var(--space-section-lg)]">
-        <TimelineSection locale={locale} />
-      </div>
-      <MissionArchiveSection locale={locale} />
-      <EventsSection locale={locale} />
+      {rendered.map(({ Component }, index) => (
+        <Component
+          key={Component.name}
+          locale={locale}
+          number={String(index + 1).padStart(2, "0")}
+        />
+      ))}
     </>
   );
 }

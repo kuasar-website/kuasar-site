@@ -1,8 +1,11 @@
+/* stylelint-disable no-descending-specificity -- header, phone menu and footer are separate
+   components that share this stylesheet; their link rules never apply to the same element. */
 .shell {
+  --gutter: 1.25rem;
+
   display: flex;
   flex-direction: column;
   min-block-size: 100vh;
-  background: var(--color-canvas);
   color: var(--color-ink-body);
   font-family: var(--font-sans);
 }
@@ -24,100 +27,187 @@
   transform: translateY(0);
 }
 
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
 .header {
-  border-block-end: 1px solid var(--color-border);
+  position: relative;
+  z-index: 5;
 }
 
 .header-inner,
-.footer-inner {
-  inline-size: min(100%, 96rem);
+.footer-inner,
+.footer-base {
+  inline-size: min(100% - 2 * var(--gutter), 80rem);
   margin-inline: auto;
-  padding-inline: 1rem;
 }
 
 .header-inner {
-  display: grid;
-  place-items: center start;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 4rem;
 }
 
 .wordmark-link {
   display: inline-flex;
   flex: none;
-  padding: 2.1rem;
   color: var(--color-ink);
 }
 
 .wordmark {
   display: block;
-  inline-size: 7.5rem;
-  min-inline-size: 7.5rem;
+  inline-size: 5.5rem;
   block-size: auto;
 }
 
 .primary-navigation {
-  inline-size: 100%;
+  display: none;
 }
 
 .navigation-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem 1rem;
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
   padding: 0;
   margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
   list-style: none;
 }
 
-.navigation-list a,
-.language-switcher {
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: 1.5;
+.navigation-list a {
+  color: var(--color-ink-body);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.navigation-list a {
-  display: inline-flex;
-  min-block-size: 2.75rem;
+.navigation-list a:hover {
+  color: var(--color-ink);
+}
+
+/* Alumni is in the navigation but set apart from the sections around it. */
+.navigation-list .apart {
+  padding-inline-start: 1.75rem;
+  border-inline-start: 1px solid var(--color-border);
+}
+
+.navigation-list .apart a {
+  color: var(--color-ink-muted);
+}
+
+.header-end {
+  display: flex;
+  gap: 1rem;
   align-items: center;
-  color: var(--color-ink-body);
+}
+
+.language-switcher {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+}
+
+.language-switcher a {
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.language-switcher a:hover,
+.language-switcher [aria-current] {
+  color: var(--color-ink);
+}
+
+.join-link {
+  display: none;
+  align-items: center;
+  min-block-size: 2.25rem;
+  padding-inline: 1rem;
+  border-radius: 0.125rem;
+  background: var(--color-cta);
+  color: var(--color-cta-ink);
+  font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.language-switcher {
-  display: flex;
-  min-block-size: 2.75rem;
+.join-link:hover {
+  background: var(--color-cta-hover);
+}
+
+/* ── Phone menu: a native <details>, so it works without JavaScript ─────── */
+
+.menu-button {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-block: 1rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.125rem;
   color: var(--color-ink);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
 }
 
-.language-switcher a {
-  color: var(--color-ink-body);
+.menu-button::-webkit-details-marker {
+  display: none;
+}
+
+.menu-close-label,
+.menu[open] .menu-open-label {
+  display: none;
+}
+
+.menu[open] .menu-close-label {
+  display: inline;
+}
+
+.menu-panel {
+  position: fixed;
+  inset: 4rem 0 0;
+  overflow-y: auto;
+  padding: 1.5rem var(--gutter) 3rem;
+  background: var(--color-canvas);
+}
+
+.menu-list {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.menu-list a {
+  display: block;
+  padding-block: 0.875rem;
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
   text-decoration: none;
+  text-transform: uppercase;
 }
 
-.navigation-list a:hover,
-.language-switcher a:hover {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-
-.language-switcher [aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-color: var(--color-orbit-400);
-  text-decoration-thickness: 0.16em;
-  text-underline-offset: 0.3em;
-}
-
-.language-separator {
-  color: var(--color-ink-muted);
-}
+/* ── Main ───────────────────────────────────────────────────────────────── */
 
 .main {
   flex: 1;
@@ -135,64 +225,149 @@
   font-size: var(--text-sm);
 }
 
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+
 .footer {
   border-block-start: 1px solid var(--color-border);
+  margin-block-start: var(--space-section);
+  background: var(--color-canvas);
 }
 
 .footer-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  gap: 3rem 2rem;
+  padding-block: 4rem 3rem;
 }
 
-.footer-inner p {
-  max-inline-size: var(--container-prose);
-  padding-block-end: 2rem;
-  margin: 0;
+.footer-brand .wordmark {
+  inline-size: 9rem;
+  margin-inline-start: -0.4rem;
+}
+
+.footer-title {
+  margin: 0.75rem 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.footer-statement {
+  max-inline-size: 26rem;
+  margin: 1.25rem 0 0;
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
+}
+
+.footer-column h2 {
+  margin: 0 0 1rem;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.footer-column ul {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9375rem;
+  list-style: none;
+}
+
+.footer-column a {
+  color: var(--color-ink-body);
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.social a {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.footer-base {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.footer-base p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+/* The Koçbaşı mark, drawn from its shape so it can take any single colour. */
+.koc-mark {
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 3rem;
+  background: var(--color-ink-muted);
+  mask: url("/brand/kocbasi-mark.webp") center / contain no-repeat;
 }
 
 .skip-link:focus-visible,
 .wordmark-link:focus-visible,
 .navigation-list a:focus-visible,
-.language-switcher a:focus-visible {
+.language-switcher a:focus-visible,
+.join-link:focus-visible,
+.menu-button:focus-visible,
+.menu-list a:focus-visible,
+.footer-column a:focus-visible {
   border-radius: 0.125rem;
   outline: 2px solid var(--color-orbit-400);
   outline-offset: 0.25rem;
 }
 
-@media (width < 24rem) {
-  .navigation-list {
-    grid-template-columns: 1fr;
+@media (width >= 30rem) {
+  .join-link {
+    display: inline-flex;
   }
 }
 
-@media (width >= 64rem) {
-  .header-inner {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .navigation-list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem 1.25rem;
-  }
-
-  .language-switcher {
-    justify-self: end;
-    padding-block: 0;
+@media (width >= 48rem) {
+  .shell {
+    --gutter: 2rem;
   }
 
   .footer-inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
   }
 
-  .footer-inner p {
-    padding-block: 2rem;
+  .footer {
+    margin-block-start: var(--space-section-lg);
+  }
+}
+
+@media (width >= 72rem) {
+  .shell {
+    --gutter: 4rem;
+  }
+
+  .primary-navigation {
+    display: block;
+  }
+
+  .menu {
+    display: none;
   }
 }

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import type { Locale } from "@/lib/i18n/segments";
@@ -25,11 +24,14 @@ function ArchiveList({ missions }: { readonly missions: readonly MissionView[] }
               href={mission.href}
             >
               <span className={styles["patch-frame"]}>
-                <Image
+                {/* Site artwork (docs/adr/0007): a plain image, not the media-host loader. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   alt={copy.patchAlt(mission.name)}
-                  fill
-                  sizes="(max-width: 48rem) 9rem, 11rem"
+                  height={480}
+                  loading="lazy"
                   src={mission.facts.patch}
+                  width={480}
                 />
               </span>
               <span aria-hidden="true" className={styles["patch-arrow"]}>

@@ -114,6 +114,9 @@
 
 .patch-frame img,
 .detail-patch img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: contain;
   padding: calc(var(--spacing) * 4);
 }

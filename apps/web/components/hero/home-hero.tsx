@@ -8,16 +8,15 @@ type HomeHeroProps = {
   sponsorHref: string;
 };
 
-/** Ready for home composition once its localized Join pages are published. */
 export function HomeHero({ locale, sponsorHref }: HomeHeroProps) {
   if (!sponsorHref.startsWith("https://") && !/^\/(?!\/)/.test(sponsorHref)) {
     throw new Error("HomeHero requires an approved HTTPS or root-relative sponsor destination");
   }
   return <Hero locale={locale}
-    sponsorAction={<ActionLink variant="secondary" href={sponsorHref}>
-      {locale === "tr" ? "İletişime geç" : "Contact us"}
+    primaryAction={<ActionLink variant="primary" href={sectionPath("missions", locale)}>
+      {locale === "tr" ? "Görevleri keşfet" : "Explore missions"}
     </ActionLink>}
-    joinAction={<ActionLink variant="primary" href={sectionPath("join", locale)}>
-      {locale === "tr" ? "Bize katıl" : "Join us"}
+    secondaryAction={<ActionLink variant="secondary" href={sponsorHref}>
+      {locale === "tr" ? "Destekçimiz olun" : "Become a partner"}
     </ActionLink>} />;
 }

@@ -1,40 +1,60 @@
 import type { ReactElement } from "react";
-import { Wordmark } from "./wordmark";
+
 import styles from "./hero.module.css";
+import { Quasar } from "./quasar";
+import { Wordmark } from "./wordmark";
 
 type HeroProps = {
   locale: "en" | "tr";
-  /** Shared site-shell action with its real localized destination and label. */
-  sponsorAction: ReactElement;
-  /** Shared site-shell action with its real localized destination and label. */
-  joinAction: ReactElement;
+  /** The primary action, with its real localized destination and label. */
+  primaryAction: ReactElement;
+  /** The secondary action, with its real destination and label. */
+  secondaryAction: ReactElement;
 };
 
 const copy = {
-  en: { sponsors: "For sponsors and partners", members: "For prospective members" },
-  tr: { sponsors: "Sponsorlar ve iş ortakları için", members: "Takıma katılmak isteyenler için" },
+  en: {
+    lede: "Students at Koç University who design, build and fly rockets, and bring the people of spaceflight to campus.",
+    scroll: "Scroll",
+    next: "01 — Mission & Vision",
+  },
+  tr: {
+    lede: "Roket tasarlayan, üreten ve uçuran; uzay alanında çalışanları kampüste öğrencilerle buluşturan Koç Üniversitesi öğrencileri.",
+    scroll: "Kaydır",
+    next: "01 — Misyon & Vizyon",
+  },
 } as const;
 
-/** Permanent server-rendered baseline; the home composition supplies shared actions. */
-export function Hero({ locale, sponsorAction, joinAction }: HeroProps) {
-  const labels = copy[locale];
+/**
+ * The home hero. Everything here is server-rendered and complete without JavaScript:
+ * the wordmark, the text, both actions and a static picture. The quasar animation is
+ * an enhancement that <Quasar> starts only for visitors who should get motion
+ * (docs/adr/0006-motion-and-budgets.md).
+ */
+export function Hero({ locale, primaryAction, secondaryAction }: HeroProps) {
+  const text = copy[locale];
   return (
-    <section className={styles.hero} lang={locale} aria-label="KUASAR">
-      <div className={styles.identity}>
-        <div className={styles["mark-frame"]}>
-          <h1 className={styles.wordmark} aria-label="KUASAR"><Wordmark /></h1>
+    <section aria-label="KUASAR" className={styles.hero} lang={locale}>
+      <Quasar />
+      <div className={styles.body}>
+        <h1 aria-label="KUASAR" className={styles.wordmark}>
+          <Wordmark />
+        </h1>
+        <p className={styles.subtitle} lang="en">
+          Koç University Association of Space &amp; Rocketry
+        </p>
+        <p className={styles.lede}>{text.lede}</p>
+        <div className={styles.actions}>
+          {primaryAction}
+          {secondaryAction}
         </div>
-        <p className={styles.subtitle} lang="en">Koç University Association of Space &amp; Rocketry</p>
       </div>
-      <div className={styles.actions}>
-        <div className={styles.audience}>
-          <p>{labels.sponsors}</p>
-          {sponsorAction}
-        </div>
-        <div className={styles.audience}>
-          <p>{labels.members}</p>
-          {joinAction}
-        </div>
+      <div className={styles.telemetry}>
+        <span>41.205° N 29.072° E</span>
+        <span>
+          {text.scroll} <span aria-hidden="true">↓</span>
+        </span>
+        <span className={styles.next}>{text.next}</span>
       </div>
     </section>
   );
