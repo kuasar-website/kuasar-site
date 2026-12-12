@@ -12,6 +12,8 @@ await build({
   entryPoints: ['tests/hero/fixture.tsx'], bundle: true,
   outfile: `${directory}/server.cjs`, jsx: 'automatic',
   platform: 'node', format: 'cjs', packages: 'external',
+  // Site artwork is referenced by its public URL and served from apps/web/public below.
+  external: ['/brand/*', '/hero/*'],
   plugins: [{ name: 'web-react', setup(builder) {
     builder.onResolve({ filter: /^next\// }, ({ path }) => ({ path: webRequire.resolve(path) }));
     builder.onResolve({ filter: /^(react|react-dom)(\/.*)?$/ }, ({ path }) => ({
@@ -32,8 +34,15 @@ createServer((request, response) => {
   if (url.pathname === '/fixture.css') {
     response.setHeader('Content-Type', 'text/css'); response.end(css); return;
   }
-  if (/^\/(en\/(connect-fixture|join)|tr\/(connect-fixture|bize-katil))$/.test(url.pathname)) {
+  if (/^\/(en\/(connect-fixture|missions)|tr\/(connect-fixture|gorevler))$/.test(url.pathname)) {
     response.setHeader('Content-Type', 'text/html; charset=utf-8'); response.end('<h1>Destination fixture</h1>'); return;
+  }
+  if (/^\/(brand|hero)\/[\w-]+\.webp$/.test(url.pathname)) {
+    readFile(resolve('apps/web/public', url.pathname.slice(1))).then(
+      (file) => { response.setHeader('Content-Type', 'image/webp'); response.end(file); },
+      () => response.writeHead(404).end(),
+    );
+    return;
   }
   const locale = url.pathname.slice(1);
   if (!['en', 'tr'].includes(locale)) { response.writeHead(404).end(); return; }

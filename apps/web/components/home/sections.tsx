@@ -17,20 +17,20 @@ import { HOME_COPY } from "./copy";
 import styles from "./home.module.css";
 import { UpcomingEvents } from "./upcoming-events";
 
-type SectionProps = { readonly locale: Locale; readonly number: string };
+type SectionProps = { readonly locale: Locale };
 
 /**
  * The home page's sections, in the order the design brief gives. Each returns null
- * when it has nothing to show, and the page numbers only the ones that render.
+ * when it has nothing to show, and CSS counts only the ones that render.
  * All data is read at build time; nothing here depends on the current time except
  * <UpcomingEvents>, which decides in the browser.
  */
 
-export function VisionSection({ locale, number }: SectionProps) {
+export function VisionSection({ locale }: SectionProps) {
   const copy = HOME_COPY[locale].vision;
   return (
     <Reveal>
-      <Section headline={copy.headline} label={copy.label} number={number}>
+      <Section headline={copy.headline} label={copy.label}>
         <div className={styles.vision}>
           <p className={styles.statement}>{copy.statement}</p>
           <div>
@@ -50,14 +50,14 @@ export function VisionSection({ locale, number }: SectionProps) {
   );
 }
 
-export async function ScheduleSection({ locale, number }: SectionProps) {
+export async function ScheduleSection({ locale }: SectionProps) {
   const events = await loadSchedule(locale);
   if (events.length === 0) return null;
   const copy = HOME_COPY[locale].schedule;
   const ordered = [...events].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   return (
     <Reveal>
-      <Section headline={copy.headline} label={copy.label} lede={copy.lede} number={number}>
+      <Section headline={copy.headline} label={copy.label} lede={copy.lede}>
         <UpcomingEvents
           emptyMessage={copy.empty}
           events={ordered}
@@ -74,7 +74,7 @@ export async function ScheduleSection({ locale, number }: SectionProps) {
   );
 }
 
-export async function SummitBanner({ locale, number }: SectionProps) {
+export async function SummitBanner({ locale }: SectionProps) {
   const { current } = await loadSummit(locale);
   if (!current) return null;
   const copy = HOME_COPY[locale].summit;
@@ -82,7 +82,7 @@ export async function SummitBanner({ locale, number }: SectionProps) {
     <section className={styles.summit}>
       <div className={styles["summit-inner"]}>
         <p className={styles["summit-label"]}>
-          <span>{number}</span>
+          <span />
           {copy.label}
         </p>
         <div className={styles["summit-body"]}>
@@ -120,7 +120,7 @@ export async function SummitBanner({ locale, number }: SectionProps) {
   );
 }
 
-export function MissionsSection({ locale, number }: SectionProps) {
+export function MissionsSection({ locale }: SectionProps) {
   const missions = missionViews(locale)
     .slice()
     .sort((a, b) => b.facts.year - a.facts.year || a.name.localeCompare(b.name))
@@ -133,7 +133,7 @@ export function MissionsSection({ locale, number }: SectionProps) {
       id="missions"
       label={copy.label}
       lede={copy.lede}
-      number={number}
+     
     >
       <ol className={styles.rows}>
         {missions.map((mission) => (
@@ -182,7 +182,7 @@ export function MissionsSection({ locale, number }: SectionProps) {
   );
 }
 
-export async function EventsSection({ locale, number }: SectionProps) {
+export async function EventsSection({ locale }: SectionProps) {
   const { talks } = await loadEvents(locale);
   if (talks.length === 0) return null;
   const copy = HOME_COPY[locale].events;
@@ -195,7 +195,7 @@ export async function EventsSection({ locale, number }: SectionProps) {
         headlineLang="en"
         label={copy.label}
         lede={copy.lede}
-        number={number}
+       
       >
         <article className={styles.talk} lang={latest.contentLocale}>
           {latest.speakerPortrait ? (
@@ -254,7 +254,7 @@ export async function EventsSection({ locale, number }: SectionProps) {
   );
 }
 
-export async function ProjectsSection({ locale, number }: SectionProps) {
+export async function ProjectsSection({ locale }: SectionProps) {
   const { current, past } = await loadProjectPlatform(locale);
   const projects = [
     ...current.map((project) => ({ project, group: "current" as const })),
@@ -264,7 +264,7 @@ export async function ProjectsSection({ locale, number }: SectionProps) {
   const copy = HOME_COPY[locale].projects;
   return (
     <Reveal>
-      <Section headline={copy.headline} label={copy.label} lede={copy.lede} number={number}>
+      <Section headline={copy.headline} label={copy.label} lede={copy.lede}>
         <ol className={styles.projects}>
           {projects.map(({ project, group }) => (
             <li key={project.id} lang={project.contentLocale}>
@@ -286,12 +286,12 @@ export async function ProjectsSection({ locale, number }: SectionProps) {
   );
 }
 
-export async function TimelineSection({ locale, number }: SectionProps) {
+export async function TimelineSection({ locale }: SectionProps) {
   const entries = await loadTimelineViews(locale);
   if (entries.length === 0) return null;
   const copy = HOME_COPY[locale].timeline;
   return (
-    <Section headline={copy.headline} label={copy.label} number={number}>
+    <Section headline={copy.headline} label={copy.label}>
       <div className={styles.timeline}>
         <Timeline
           entries={entries}
@@ -304,11 +304,11 @@ export async function TimelineSection({ locale, number }: SectionProps) {
   );
 }
 
-export function ConnectSection({ locale, number }: SectionProps) {
+export function ConnectSection({ locale }: SectionProps) {
   const copy = HOME_COPY[locale].connect;
   return (
     <Reveal>
-      <Section headline={copy.headline} label={copy.label} number={number}>
+      <Section headline={copy.headline} label={copy.label}>
         <div className={styles.connect}>
           {(
             [

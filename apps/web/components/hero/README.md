@@ -1,34 +1,64 @@
-# DEV 5 hero baseline
+# Home hero
 
-A server-rendered permanent fallback for the future home hero. No client boundary,
-animation, runtime dependency, external logo request or content fetch.
+The signature moment of the site: a black hole that forms into a quasar, with the KUASAR
+wordmark, the association's name, one sentence and two actions beside it. The decisions are
+in [ADR 0006](../../../../docs/adr/0006-motion-and-budgets.md) (what the hero may load) and
+[ADR 0007](../../../../docs/adr/0007-design-system-and-site-artwork.md) (the artwork). This
+file says how the pieces fit.
 
-Use `Hero` once inside the home page's main element. It owns the page h1. Supply
-`locale`, `sponsorAction` and `joinAction`. Both actions are required and must be
-server-renderable shared site-shell links/buttons with localized labels and real
-URLs. Do not pass an action hidden behind client state. The hero controls only
-composition; it does not introduce another button variant. Suggested labels:
-“Contact us” / “İletişime geç” and “Join us” / “Bize katıl”. Final styling and route
-contracts come from site-shell. No production destinations are invented here.
+## The pieces
 
-The team name stays exactly “Koç University Association of Space & Rocketry”,
-marked as English in both locales. Audience context uses Inter and localized copy.
-The inline wordmark uses semantic ink colour, canonical path geometry and 0.28×
-clear space. Regenerate its JSX copy after an approved artwork update with:
+| File | What it is |
+| --- | --- |
+| `hero.tsx` | The server-rendered section. Complete without JavaScript: wordmark, text, both actions, static pictures. Owns the page's `h1`. |
+| `home-hero.tsx` | `Hero` with the real buttons and destinations. The home page uses this. |
+| `wordmark.tsx` | The logo as inline SVG, generated from `public/brand/kuasar-wordmark.svg`. |
+| `quasar.tsx` | The only client component. Decides who gets the animation and downloads the engine for them. |
+| `quasar-engine.ts`, `quasar-shader.ts` | The WebGL renderer and its fragment shader. No library. Loaded on demand, never in the first-load bundle. |
+| `public/hero/quasar-{seed,final}-{wide,tall}.webp` | Four static pictures taken from the shader itself. |
+
+## What a visitor sees
+
+1. Everyone first gets the **seed still**: a faint black hole. It is a plain image, so it
+   does not wait for JavaScript.
+2. If motion is wanted and WebGL works, the canvas fades in over it and the quasar forms
+   over seven seconds, then keeps turning slowly.
+3. The **final still** (the finished quasar) is shown instead when the visitor asks for
+   reduced motion (in CSS, with no JavaScript), has data saver on, has no WebGL, or the
+   device draws too slowly. The animation is never the only way to see the picture.
+
+Wide stills are used in landscape and tall ones in portrait, matching the two framings the
+engine uses.
+
+## Regenerating the pictures
+
+Only needed when the shader or the hero's framing changes:
+
+```
+npm run build --workspace apps/web
+npm run start --workspace apps/web -- --port 3101
+node scripts/brand/build-hero-stills.mjs http://localhost:3101
+```
+
+The script opens `?still=0&bare` and `?still=1&bare`, which draw one frame with the text
+hidden, and fails if a picture exceeds the 150 KB site-artwork limit. It needs Google
+Chrome with a GPU.
+
+## Regenerating the wordmark
+
+After an approved change to the logo file, never by hand:
 
 ```
 node tests/hero/generate-wordmark.mjs
 node --test tests/hero/baseline.test.mjs
 ```
 
-The source remains `public/brand/kuasar-wordmark.svg`. Tests compare the generated
-paths and viewBox to it, including the SVG's unfilled root. Never re-typeset or
-hand-edit the generated artwork.
+## Tests
 
-## Verification
-
-After root `npm ci`, run the SSR tests above and the web TypeScript, ESLint and
-Stylelint checks. For the isolated Chromium/Firefox fixture:
+`tests/hero/baseline.test.mjs` checks the server-rendered HTML in both languages.
+`tests/hero/hero.spec.ts` runs the real shell and hero in Chromium and Firefox with
+JavaScript disabled: layout at 320, 390 and 1280 px, keyboard use of both actions, and the
+reduced-motion picture. CI runs both (`.github/workflows/tier-b-hero.yml`).
 
 ```
 npm ci --prefix tests/hero
@@ -36,28 +66,4 @@ npm exec --prefix tests/hero -- playwright install chromium firefox
 npm --prefix tests/hero test
 ```
 
-Tier B hero baseline runs these checks on GitHub. Its fixture uses the production
-hero and token stylesheet, JavaScript disabled, and plain test-only action links.
-It checks both languages, 320/390/1280px layouts, clear space, logo minimum width,
-keyboard actions and static reduced motion. It does not verify the future shared
-buttons, real destination URLs or site-shell.
-
-## Still required
-
-Site-shell/home integration by the owning teams, actual `/en` and `/tr` first-load
-JS measurements (≤160KB), real-phone LCP (<2.5s), and bilingual visual review.
-Fixture checks cannot replace these. Keep the change draft until the tasks in
-`openspec/changes/hero-baseline/tasks.md` are complete. Hero-signature is separate.
-
-## Shared integration (2026-09-28)
-
-`HomeHero({ locale, sponsorHref })` composes the real shared `ActionLink` variants
-with the existing Hero. Join URLs come from `sectionPath`, not a second route map.
-The home owner supplies the approved Connect Us/PDF destination. No placeholder
-is a default. The #24 about-and-join PR contains the club's verified `FORM_LINKS`
-contract; consume that once merged rather than copying its URL into DEV 5.
-
-The browser fixture now renders the actual `SiteShell`, `HomeHero`, shared button
-CSS and language contexts. Destination endpoints in the fixture remain test-only.
-This covers shell composition and keyboard interaction without publishing a new
-home route or taking over DEV 2's home-composition task.
+Not covered by any test: the animation itself, and its speed on a real phone.

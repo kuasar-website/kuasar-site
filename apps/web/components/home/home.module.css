@@ -69,6 +69,18 @@
   background: var(--color-border-strong);
 }
 
+/* Three wide words do not fit one phone line; there they stack without the rules. */
+@media (width < 40rem) {
+  .words {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .words li + li::before {
+    display: none;
+  }
+}
+
 /* ── Schedule ───────────────────────────────────────────────────────────── */
 
 .agenda,
@@ -99,7 +111,7 @@
   gap: 0.5rem;
   align-items: center;
   font-family: var(--font-label);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -138,6 +150,7 @@
 /* ── Galactic Summit: a different room in the same building ─────────────── */
 
 .summit {
+  counter-increment: section;
   margin-block: var(--space-section-tight);
   background: var(--color-summit-night);
 }
@@ -159,6 +172,10 @@
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.summit-label span::before {
+  content: counter(section, decimal-leading-zero);
 }
 
 .summit-label span {
@@ -282,7 +299,7 @@
 .facts dt {
   color: var(--color-ink-muted);
   font-family: var(--font-label);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -436,8 +453,12 @@
   }
 
   .agenda li {
-    grid-template-columns: 11rem 7rem minmax(0, 1fr) minmax(0, 14rem);
+    grid-template-columns: 9.5rem 7rem minmax(0, 1fr);
     align-items: baseline;
+  }
+
+  .agenda-place {
+    grid-column: 3;
   }
 
   .facts {
@@ -445,8 +466,8 @@
   }
 
   .talk {
-    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 2.5rem;
     align-items: end;
   }
 
@@ -470,10 +491,34 @@
 }
 
 @media (width >= 64rem) {
+  /* One set of columns for the whole list, so the facts line up from row to row. */
+  .rows {
+    display: grid;
+    grid-template-columns: 11rem max-content minmax(0, 1fr) auto;
+    column-gap: 2.5rem;
+  }
+
   .row {
-    grid-template-columns: 11rem minmax(18rem, auto) minmax(0, 1fr) auto;
-    gap: 2.5rem;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
     padding-block: 2.25rem;
+  }
+
+  .projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .agenda li {
+    grid-template-columns: 11rem 7rem minmax(0, 1fr) minmax(0, 14rem);
+  }
+
+  .agenda-place {
+    grid-column: auto;
+  }
+
+  .talk {
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    gap: 3.5rem;
   }
 
   .row-name {
@@ -481,7 +526,10 @@
   }
 
   .facts {
+    grid-template-columns: 5rem minmax(0, 1fr) 7rem;
     grid-column: auto;
+    justify-self: end;
+    inline-size: min(100%, 34rem);
   }
 
   .row-arrow {

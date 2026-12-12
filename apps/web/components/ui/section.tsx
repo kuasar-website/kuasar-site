@@ -4,8 +4,6 @@ import styles from "./section.module.css";
 
 type SectionProps = {
   readonly children?: ReactNode;
-  /** Position of the section on its page, shown like a document's section number. */
-  readonly number: string;
   readonly label: string;
   readonly headline: string;
   readonly lede?: string;
@@ -16,11 +14,10 @@ type SectionProps = {
 
 /**
  * The one section pattern of the site (docs/redesign/DIRECTION.md, "Layout system"):
- * a numbered label over a hairline, a large headline, an optional short lede.
+ * a label over a hairline, numbered by a CSS counter so only rendered sections count, a large headline, an optional short lede.
  */
 export function Section({
   children,
-  number,
   label,
   headline,
   lede,
@@ -31,7 +28,7 @@ export function Section({
     <section className={styles.section} id={id}>
       <header>
         <p className={styles.label}>
-          <span>{number}</span>
+          <span />
           {label}
         </p>
         <h2 className={styles.headline} lang={headlineLang}>

@@ -1,4 +1,5 @@
 .section {
+  counter-increment: section;
   inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
   padding-block: var(--space-section);
   margin-inline: auto;
@@ -16,6 +17,10 @@
   letter-spacing: 0.16em;
   line-height: 1.6;
   text-transform: uppercase;
+}
+
+.label span::before {
+  content: counter(section, decimal-leading-zero);
 }
 
 .label span {

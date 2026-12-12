@@ -56,38 +56,18 @@ export default async function HomePage({ params }: HomePageProps) {
     notFound();
   }
 
-  // The design brief's order. A section with nothing to show renders nothing, so
-  // sections are numbered by what actually appears.
-  const sections = [
-    VisionSection,
-    ScheduleSection,
-    SummitBanner,
-    MissionsSection,
-    EventsSection,
-    ProjectsSection,
-    TimelineSection,
-    ConnectSection,
-  ];
-  const rendered = (
-    await Promise.all(
-      sections.map(async (Component) => ({
-        Component,
-        // Call once with a placeholder number to learn whether it renders.
-        visible: (await Component({ locale, number: "" })) !== null,
-      })),
-    )
-  ).filter((section) => section.visible);
-
   return (
     <>
       <HomeHero locale={locale} sponsorHref={FORM_LINKS.connect} />
-      {rendered.map(({ Component }, index) => (
-        <Component
-          key={Component.name}
-          locale={locale}
-          number={String(index + 1).padStart(2, "0")}
-        />
-      ))}
+      {/* The design brief's order. A section with nothing to show renders nothing. */}
+      <VisionSection locale={locale} />
+      <ScheduleSection locale={locale} />
+      <SummitBanner locale={locale} />
+      <MissionsSection locale={locale} />
+      <EventsSection locale={locale} />
+      <ProjectsSection locale={locale} />
+      <TimelineSection locale={locale} />
+      <ConnectSection locale={locale} />
     </>
   );
 }

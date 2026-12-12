@@ -70,11 +70,12 @@
 .wordmark svg {
   display: block;
   inline-size: clamp(19rem, 44vw, 40rem);
-  max-inline-size: 104.8%;
+  max-inline-size: 100%;
   block-size: auto;
 
-  /* The artwork has empty space inside its box; pull it back to the text edge. */
-  margin-inline-start: -4.8%;
+  /* The artwork has empty space inside its box; pull the ink back to the text edge.
+     A translate, because a percentage here is of the artwork's own width. */
+  translate: -4.8% 0;
 }
 
 .subtitle {
@@ -111,7 +112,7 @@
   border-block-start: 1px solid color-mix(in oklch, var(--color-ink) 14%, transparent);
   color: var(--color-ink-muted);
   font-family: var(--font-label);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -120,7 +121,21 @@
   display: none;
 }
 
-/* Used only to produce the static images: ?still=1&bare hides the text. */
+/* Used only to produce the static images (scripts/brand/build-hero-stills.mjs):
+   ?still=1&bare leaves the picture alone, over the site header, with no fade. */
+.hero[data-bare] {
+  z-index: 100;
+}
+
+.hero[data-bare]::after,
+.hero[data-bare] picture {
+  display: none;
+}
+
+.hero[data-bare] .canvas {
+  transition: none;
+}
+
 .hero[data-bare] .body,
 .hero[data-bare] .telemetry {
   visibility: hidden;
@@ -146,10 +161,11 @@
   /* The finished quasar as a still image; the canvas never starts (quasar.tsx). */
   .canvas {
     display: none;
+    transition: none;
   }
 
   .still-final {
     opacity: 1;
-    transition-duration: var(--duration-instant);
+    transition: none;
   }
 }
