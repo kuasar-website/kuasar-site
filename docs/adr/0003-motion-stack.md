@@ -1,9 +1,19 @@
 # 0003 — Tiered animation-dependency policy
 
-- **Status:** Accepted, amended 2026-09-03
+- **Status:** Superseded by [0006-motion-and-budgets.md](0006-motion-and-budgets.md) on 2026-12-11
 - **Date:** 2026-08-15
 - **Related:** [0001-stack.md](0001-stack.md), [0004-verification.md](0004-verification.md),
   [../../design/motion.md](../../design/motion.md)
+
+> **Superseded 2026-12-11.** This ADR is no longer the rule; it is kept, unedited, for its
+> reasoning. [0006](0006-motion-and-budgets.md) carries over the three levels and their
+> tie-break, the rule that a library is allowed only at L1 and only by dynamic import, the
+> ban on Lenis, ScrollSmoother and any smooth scrolling under reduced motion, the native
+> timeline scroller shipping first as the permanent fallback, never calling GSAP during
+> server rendering, and the three things every animation declares in its pull request. 0006
+> changes the route list (three L1 routes, not two), the deferred-code budgets, the list of
+> properties that may animate and the section reveal duration, and it decides the hero
+> technique this ADR left open.
 
 > **Amended 2026-09-03.** [../../design/motion.md](../../design/motion.md)'s first-load
 > numbers were raised after `verification-gates` measured the unmodified Next.js 16.3.1 +

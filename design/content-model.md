@@ -2,8 +2,10 @@
 
 Every entity, its fields, and where it is stored.
 
-- **Last updated:** 2026-10-17
-- **Related:** [../docs/adr/0002-cms.md](../docs/adr/0002-cms.md), [i18n.md](i18n.md)
+- **Last updated:** 2026-12-11
+- **Related:** [../docs/adr/0002-cms.md](../docs/adr/0002-cms.md),
+  [../docs/adr/0007-design-system-and-site-artwork.md](../docs/adr/0007-design-system-and-site-artwork.md),
+  [i18n.md](i18n.md)
 
 Model for the **shape**, not for a known volume. Real content, counts and image assets are
 supplied during development. **Every collection must render sensibly when it holds zero,
@@ -58,7 +60,7 @@ check is one rule covering all git content.
 ## Mission
 
 Presented as a **NASA-style mission archive** rather than as classic cards. Adding a
-mission generates its card automatically — no layout edit, ever.
+mission adds its row to the archive automatically — no layout edit to the list, ever.
 
 Missions are the credibility content. They stop changing once a mission ends, and an error
 in a stated apogee is what a competition judge notices. That is why they are in git under
@@ -75,13 +77,33 @@ review rather than in a CMS.
 | `status` | enum | F | `planned` \| `active` \| `flown` \| `retired` |
 | `launchDate` | ISO date? | F | Ships raw; any "upcoming" styling is client-derived |
 | `apogeeMetres` | number? | F | Null until confirmed. Never guess this field |
-| `patch` | image path | F | The mission patch. Clicking it opens the detail page |
-| `gallery` | image path[] | F | |
+| `patch` | image path | F | The mission patch. **Site artwork, committed in git** at `apps/web/public/missions/<id>/patch.webp`. Clicking it opens the detail page |
+| `gallery` | image path[] | F | Photographs. **Not in git**: they go through the media host, like every other photograph |
 | `links` | `{label, url}[]` | F | Flight reports, videos, papers |
 | `team` | `{name, role}[]` | F | Roles are short labels, not prose |
 
 `en.mdx` / `tr.mdx` frontmatter: `slug` (L), `name` (L), `summary` (L, one or two
 sentences for the card). Body: objective, technical summary, and results as prose.
+
+**The patch is the one mission image that lives in the repository.** It is part of the
+design, it is drawn once, and it is small
+([ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md), decision 3: already
+optimized, at most 150 KB, original kept in the team's archive). Everything else a mission
+shows is a photograph and stays out of git.
+
+**A mission's page may be individually designed; the archive list may not.**
+([ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md), decision 4.) The team wants
+each mission to look like itself, with colours from its patch and its rocket's wrap, so a
+new mission each year is expected to need some development. The limits:
+
+- The **archive list stays data only.** A new mission appears there by adding its data and
+  its patch.
+- Every mission page uses the shared header, facts table, type and gallery, so the pages
+  read as one archive.
+- A mission with no page of its own gets the shared default page. Individual design is an
+  option, never a requirement for publishing.
+
+This is the only entity with that exception. Every other entity in this file is data only.
 
 **Zero:** the Missions section is hidden rather than showing an empty archive.
 **One:** the archive layout must not assume a grid — one mission centred is a valid state.
@@ -100,7 +122,8 @@ KUASAR's accomplishments and major events. **Backward-looking, and distinct from
 | `image` | image path? | F | Optional; entries must read well without one |
 | `link` | url? | F | Usually to a mission detail page |
 
-`en.mdx` / `tr.mdx`: `title` (L) and a short body (L). Keep bodies to one or two
+`en.mdx` / `tr.mdx` frontmatter: `slug` (L), `title` (L). CI requires the `slug` in both
+files, as it does for missions. Then a short body (L). Keep bodies to one or two
 sentences — a timeline entry is a caption, not an article.
 
 **Zero:** hide the Timeline section and its route. **One:** the "now" marker and axis label
@@ -291,8 +314,6 @@ than leaving a hole.
 
 ## Sponsor
 
-| Field | Type | | Notes |
-| --- | --- | --- | --- |
 **Not built yet — deferred deliberately.** See *Deferred* below before implementing this.
 
 | Field | Type | | Notes |
@@ -344,7 +365,7 @@ on the permissions existing, not on the components being ready.
 The Project Platform page is where KUASAR shows **non-rocket space and aerospace projects**
 and invites members into them. It has two Strapi entities: the page's own content (one
 single type) and the projects (a collection). OpenSpec:
-`openspec/changes/project-platform-cms/` (the types) and
+`openspec/changes/archive/2026-10-17-project-platform-cms/` (the types) and
 `openspec/changes/project-platform-page/` (the page).
 
 **The Mission boundary.** KUASAR's rocket Missions stay in git as Missions (the storage rule

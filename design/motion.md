@@ -5,19 +5,20 @@ motion and narrative motion answer to different authorities, different durations
 different limits. Merging them is how a marketing site ends up with a 600ms dropdown, or a
 hero sequence built out of button transitions.
 
-- **Last updated:** 2026-09-03
-- **Related:** [../docs/adr/0003-motion-stack.md](../docs/adr/0003-motion-stack.md),
+- **Last updated:** 2026-12-11
+- **Related:** [../docs/adr/0006-motion-and-budgets.md](../docs/adr/0006-motion-and-budgets.md)
+  (which supersedes [0003](../docs/adr/0003-motion-stack.md)),
   [../docs/adr/0004-verification.md](../docs/adr/0004-verification.md),
   [tokens.md](tokens.md)
 
 | | Interface motion | Narrative motion |
 | --- | --- | --- |
-| **Covers** | Nav, buttons, cards, forms, hovers, focus | The signature hero, scroll storytelling, the Timeline |
-| **Authority** | `emilkowalski/skill` | This document + [ADR 0003](../docs/adr/0003-motion-stack.md) |
+| **Covers** | Nav, buttons, cards, forms, hovers, focus, section reveals | The signature hero, the Missions rocket assembly, the Timeline |
+| **Authority** | `emilkowalski/skill` | This document + [ADR 0006](../docs/adr/0006-motion-and-budgets.md) |
 | **Tiers** | L3, L2 | L1 |
-| **Library** | Never | GSAP, dynamically imported, L1 routes only |
-| **Duration ceiling** | 300ms | No fixed ceiling; a weight budget instead |
-| **Where it lives** | Everywhere | Two routes, total |
+| **Library** | Never | GSAP, dynamically imported, on Missions and Timeline only. The home hero uses none |
+| **Duration ceiling** | 300ms (one section reveal: 600ms) | No fixed ceiling; a weight budget instead |
+| **Where it lives** | Everywhere | Three routes, total |
 
 ---
 
@@ -45,7 +46,7 @@ build it.** "It looks cool" is a reason to stop, not a purpose.
 
 `emilkowalski/skill`'s tool table ends with a motion library for springs, gesture-driven
 values and layout animations. **On this project that row is unavailable.**
-[ADR 0003](../docs/adr/0003-motion-stack.md) permits a library at L1 only, and interface
+[ADR 0006](../docs/adr/0006-motion-and-budgets.md) permits a library at L1 only, and interface
 motion is never L1.
 
 So when the skill's decision procedure arrives at "reach for a spring," the correct
@@ -63,9 +64,20 @@ needed.
 
 ## Properties
 
-**`transform` and `opacity` only.** They skip layout and paint. `width`, `height`,
-`margin`, `padding`, `top`, `left` trigger all three, and
-[ADR 0004](../docs/adr/0004-verification.md) fails the build on them.
+**These may transition or animate, and nothing else:**
+
+- `transform` and `opacity`
+- colour properties: `color`, `background-color`, `border-color` and its sides,
+  `outline-color`, `text-decoration-color`, `fill`, `stroke`
+- `clip-path`
+- `stroke-dashoffset`
+
+None of them triggers layout. **Layout properties never animate**: `width`, `height`,
+`margin`, `padding`, `top`, `left` and the like, and
+[ADR 0004](../docs/adr/0004-verification.md) fails the build on them. The list was
+`transform` and `opacity` only until [ADR 0006](../docs/adr/0006-motion-and-budgets.md);
+it grew because a button that lightens on hover is a colour transition, and the lint rule
+was forbidding what [tokens.md](tokens.md) already allowed.
 
 - **Never `scale(0)`.** Start from `scale(0.95)` with `opacity: 0`. Nothing in the real
   world appears out of nothing.
@@ -96,6 +108,20 @@ watching.
 
 **Interface motion stays under 300ms.** A 180ms transition feels more responsive than a
 400ms one; slowness reads as lag, not as elegance.
+
+## Section reveals (L2)
+
+One reveal as a section enters the view: it fades in and rises about 24px over
+`--duration-reveal` (**600ms**) with `--ease-out`. This is the one duration above 300ms
+allowed outside an L1 sequence, and it belongs to a section, never to a button or a card.
+It was 450ms until [ADR 0006](../docs/adr/0006-motion-and-budgets.md): over a 24px rise at
+section size, 450ms reads as a twitch.
+
+- **At most one light parallax per page** (a photograph or a patch).
+- **CSS only**: a scroll-driven animation where the browser has it, an
+  `IntersectionObserver` fallback where it does not. No library.
+- A page is complete with every reveal switched off. Under reduced motion the section is
+  simply there.
 
 ## The three interaction types
 
@@ -150,21 +176,35 @@ transitions that aid comprehension, remove movement and position change.
 
 # Budget 2 — Narrative motion
 
-The signature hero, scroll storytelling, and the Timeline. This is the site's reason for
-being animation-forward, and it is confined to two routes.
+The signature hero, the Missions rocket assembly, and the Timeline. This is the site's
+reason for being animation-forward, and it is confined to three routes.
 
 ## Where it may exist
 
-**Exactly two L1 routes, site-wide:**
+**Exactly three L1 routes, site-wide** ([ADR 0006](../docs/adr/0006-motion-and-budgets.md)):
 
-1. `/[locale]` — the home hero: a dark navy-black space atmosphere, a black hole rotating
-   and resolving into a quasar. The KUASAR wordmark sits left, large and bold, with "Koç
-   University Association of Space & Rocketry" beneath it.
-2. `/[locale]/timeline` — the scroll-linked Timeline.
+| Route | Sequence | Technique | Library |
+| --- | --- | --- | --- |
+| `/[locale]` (home) | A black hole becomes a quasar | One hand-written fragment shader on a `<canvas>` | **None** |
+| `/[locale]/missions` (`/gorevler`) | A rocket assembles as the page scrolls, ignites and leaves | Inline SVG, scroll-linked | GSAP + ScrollTrigger |
+| `/[locale]/timeline` (`/zaman-cizelgesi`) | Vertical scroll moves the timeline sideways | Scroll-linked pin | GSAP + ScrollTrigger |
 
-**A third L1 requires its own ADR.** So does a second animation library.
+Both locales of an L1 route are that route: `/tr/gorevler` has the Missions budget, not the
+default one.
 
-Note the IA consequence recorded in [ADR 0003](../docs/adr/0003-motion-stack.md): the
+**A fourth L1 requires its own ADR.** So does a second animation library.
+
+**What may import what:**
+
+- `gsap` and its plugins: only by dynamic import, only from the Missions and Timeline route
+  folders.
+- **`@gsap/react` is not used.** The two sequences need only `gsap.context()` with
+  `revert()` on unmount, which the lint rule accepts.
+- The hero's engine is imported dynamically by a small launcher. Nothing else may import a
+  WebGL library.
+- Never call GSAP during server rendering.
+
+Note the IA consequence first recorded in [ADR 0003](../docs/adr/0003-motion-stack.md): the
 Timeline has its own route, so it moves from "sections with no detail page" into the
 view-more list. The home page keeps a Timeline *section* on the native baseline with a
 "view more" affordance; the scroll-linked version lives only on the route. Timeline
@@ -179,10 +219,11 @@ disagree, the JSON is right and this file needs updating.
 | Route | First-load JS (gzipped) | Deferred animation chunk |
 | --- | --- | --- |
 | `/[locale]` (home) | **≤ 160 KB** | ≤ 45 KB |
-| `/[locale]/timeline` | ≤ 175 KB | ≤ 45 KB |
+| Missions | ≤ 175 KB | ≤ 50 KB |
+| Timeline | ≤ 175 KB | ≤ 50 KB |
 | Every other route | ≤ 175 KB | **0 KB** |
 
-These numbers were calibrated on 2026-09-03 against the unmodified Next.js 16.3.1 +
+The first-load numbers were calibrated on 2026-09-03 against the unmodified Next.js 16.3.1 +
 React 19.2.8 scaffold. That scaffold's `/` route measured **136.0 KB** gzipped first-load
 JS (130.3 KB on `/_not-found`) — React DOM's Fiber reconciler and Next's client runtime,
 with no application code. The original 110 / 120 KB figures sat below that floor, so they
@@ -210,15 +251,25 @@ Two things make these numbers work:
   dynamically imported, it is not part of first load — so an L1 route has no claim to a
   larger first load than any other. If an L1 route's first-load number rises, something
   was imported statically that should not have been.
-- **The 45 KB deferred chunk** fits GSAP core (~23 KB gz) plus ScrollTrigger (~7 KB gz)
-  plus `@gsap/react`, leaving roughly 14 KB for the sequence's own code. It is unchanged:
-  the first-load floor moved because the framework's own runtime was larger than the
-  original table assumed; the animation-library cap did not.
+- **The deferred numbers are measured, not estimated**
+  ([ADR 0006](../docs/adr/0006-motion-and-budgets.md)):
+  - **Home, 45 KB.** The hero's engine is **3.9 KB** gzipped and uses no library, so the
+    original limit stands with room to spare. First-load JavaScript with the hero's
+    launcher on the page measured 138.9 KB against the 160 KB limit.
+  - **Missions and Timeline, 50 KB.** Pull request #37 measured the timeline's bundle at
+    46.1 KB: GSAP core is 26.9 KB and ScrollTrigger 17.1 KB, which is 44.0 KB before a line
+    of our own code. The earlier 45 KB figure was an estimate made before anything was
+    built. 50 KB leaves about 6 KB for a sequence's own code, which is tight on purpose.
+    The Missions number is re-measured when that sequence is built; if it needs more, the
+    number changes in the ADR, with the measurement.
 
-If the signature turns out to be 3D, three.js is roughly 150 KB gzipped and **does not
-fit**. That change proposal must argue explicitly for raising its own route's cap and ship
-the static fallback first. The budget does not quietly accommodate it — that is the point
-of writing the number down before the technique is chosen.
+**three.js is not used, and the reason is that nothing needs it.** The earlier version of
+this document expected the hero to need GSAP or three.js and noted that three.js, at about
+150 KB gzipped, would not fit. Neither was needed: the quasar is one object seen from one
+camera, so it is a single fragment shader drawn on one rectangle, written by hand. three.js
+would have added about 150 KB to draw that same rectangle. It is not forbidden. A future
+sequence that needs real 3D (models, lighting, a moving camera) must bring measurements and
+its own ADR.
 
 ## Field performance targets
 
@@ -232,18 +283,55 @@ devices — the only thing that can falsify the whole policy.
 | CLS | < 0.1 |
 | Lighthouse performance (home, one detail page) | ≥ 90 |
 
+No CI job runs Lighthouse as of 2026-12-11 ([ADR 0004](../docs/adr/0004-verification.md));
+that last row is a target someone has to check by hand.
+
 ## The baseline ships first, always
 
-**Non-negotiable, and it applies to both L1 sequences.**
+**Non-negotiable, and it applies to all three L1 sequences.**
 
 The un-animated version is built, reviewed and shipped before any enhancement. It is not a
 fallback added afterwards; it is the product, and the animation is progressive enhancement
 over it. A visitor with JavaScript disabled, a slow connection, reduced motion enabled, or
 a phone gets a complete page.
 
-For the hero, that is a static composition with the wordmark and the subtitle. For the
-Timeline, it is a horizontally scrollable container with CSS scroll-snap — keyboard
-accessible, swipeable, zero JavaScript, and a correct reduced-motion path by construction.
+For the hero, that is a server-rendered still image with the wordmark and the subtitle.
+For Missions, it is the static layout, complete without JavaScript. For the Timeline, it is
+a horizontally scrollable container with CSS scroll-snap — keyboard accessible, swipeable,
+zero JavaScript, and a correct reduced-motion path by construction.
+
+## What every L1 sequence owes
+
+The same four obligations, from [ADR 0006](../docs/adr/0006-motion-and-budgets.md):
+
+1. **A static image or layout shows first.** Server-rendered, complete without JavaScript.
+   It is what search engines and slow connections get.
+2. **Reduced motion gets the static version**, and the code for the sequence is not
+   downloaded.
+3. **Phones get a lighter version or the static one.**
+4. **It stops when nobody is looking**: off screen, or in a hidden tab.
+
+### The hero owes more, because it draws continuously
+
+- **There are two stills**, both rendered from the same shader and committed as site
+  artwork under `apps/web/public/`
+  ([ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md)): the **black hole
+  alone** (7.2 KB) and the **finished quasar** (15.8 KB), each a 1920 × 1200 WebP. A still
+  is what the page paints first; the canvas appears over it only when motion will play.
+- **Reduced motion shows the finished quasar still and downloads nothing.** Not a shorter
+  animation, and not the black hole: the visitor gets the end of the story.
+- **Data saver: it does not start** when the browser reports data saver.
+- **A frame-time guard.** The engine measures its own frame time. If frames are slow it
+  lowers its resolution once; if they are still slow it removes itself and the still stays.
+- **It pauses off screen and in a hidden tab.**
+- **Phones get a lower resolution with fewer steps**, not a different animation.
+
+The frame-time guard was written on a fast machine. Until it has been seen working on a
+slow phone it is a hypothesis; INP on home in Vercel Speed Insights is what will show if it
+is wrong.
+
+Nobody needs to know GLSL to keep the site working: deleting the launcher leaves the still
+image, and the page is complete.
 
 ## Reduced motion means a genuine non-animated path
 
@@ -257,7 +345,8 @@ must stay navigable without it.
 
 ## Mobile
 
-- L1 gets a simplified version or a rendered image sequence.
+- **The hero** runs the same shader at a lower resolution with fewer steps.
+- **Missions** is unpinned and shorter.
 - **The Timeline always gets the native version on mobile.** Scroll-linked pinning fights
   address-bar resize and momentum scrolling on mobile browsers, and loses.
 - The breakpoint for this decision is `md` (48rem) from [tokens.md](tokens.md).
@@ -291,10 +380,18 @@ An animation that cannot answer all three is not finished.
 
 # What CI checks, and what it cannot
 
-[ADR 0004](../docs/adr/0004-verification.md) enforces: the import-graph rule (no animation
-library outside L1 routes), per-route first-load JS, reduced-motion paths exist, GSAP
-cleanup on unmount, no layout-property animation, durations reference tokens, and motion
-determinism as computed-value assertions at fixed timeline progress.
+[ADR 0004](../docs/adr/0004-verification.md), as amended by
+[ADR 0006](../docs/adr/0006-motion-and-budgets.md), enforces: the import-graph rule (no
+animation library outside the Missions and Timeline routes), per-route first-load JS,
+reduced-motion paths exist, GSAP cleanup on unmount, no animation of a property outside the
+allowed list, durations reference tokens, and motion determinism as computed-value
+assertions at fixed timeline progress.
+
+**One check is new: WebGL and reduced motion.** A file that creates a WebGL context must
+also read `prefers-reduced-motion`, or be imported only by a file that does. Without it the
+reduced-motion rule would hold for CSS and GSAP and silently not for the largest animation
+on the site. Like the other static checks it is an approximation: it proves a
+reduced-motion test exists, not that it is right.
 
 **It cannot tell you whether an animation feels right.** Timing, easing and whether a
 sequence reads as intentional are human judgements. A pull request touching motion
