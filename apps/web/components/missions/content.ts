@@ -63,7 +63,7 @@ export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
     statuses: {
       planned: "Planned",
       active: "Active",
-      flown: "Flown",
+      flown: "Launched",
       retired: "Retired",
     },
     notScheduled: "Not yet scheduled",
@@ -104,7 +104,7 @@ export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
     statuses: {
       planned: "Planlandı",
       active: "Aktif",
-      flown: "Uçuş tamamlandı",
+      flown: "Fırlatıldı",
       retired: "Emekliye ayrıldı",
     },
     notScheduled: "Henüz planlanmadı",

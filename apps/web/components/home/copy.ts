@@ -38,7 +38,7 @@ export const HOME_COPY = {
       year: "Year",
       competition: "Competition",
       status: "Status",
-      statuses: { planned: "Planned", active: "In progress", flown: "Flown", retired: "Retired" },
+      statuses: { planned: "Planned", active: "In progress", flown: "Launched", retired: "Retired" },
     },
     events: {
       label: "Events",
@@ -108,7 +108,7 @@ export const HOME_COPY = {
       year: "Yıl",
       competition: "Yarışma",
       status: "Durum",
-      statuses: { planned: "Planlandı", active: "Devam ediyor", flown: "Uçtu", retired: "Emekli" },
+      statuses: { planned: "Planlandı", active: "Devam ediyor", flown: "Fırlatıldı", retired: "Emekli" },
     },
     events: {
       label: "Etkinlikler",
