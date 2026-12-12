@@ -4,11 +4,29 @@ Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) s
 [DIRECTION.md](DIRECTION.md) says what.
 
 - **Last updated:** 2026-12-12
-- **Phase:** 2 of 3 (foundation and the home page)
-- **Waiting on:** the owner's review of the home page (Checkpoint 2, sent 2026-12-12).
-  Separately, one thing blocks publishing: the `gh` command line on the working machine is
-  signed in to an account without write access, so nothing has been pushed, merged or
-  opened as a pull request
+- **Phase:** 2 of 3 is finished and merged; Phase 3 (the other pages) has not started
+- **Waiting on:** CAD renders of the rocket, payload and circuit boards from the club
+  president, for the Missions page and its assembly animation (owner, 2026-12-12). Missions
+  is blocked until they arrive; the other pages do not depend on them. The foundation and
+  home page merged into `main` as pull request 58 on 2026-12-12
+
+## The fix list
+
+The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
+[AUDIT.md, section 4](AUDIT.md#4-the-fix-list). Update this table when a page merges.
+
+| # | Item | State | Where it gets done |
+| --- | --- | --- | --- |
+| 1 | News card with a cover image | Half: the layout bug is fixed (pull request 50), the list is not redesigned | Phase 3, News |
+| 2 | An announcement opens its own page | Not done | Phase 3, News |
+| 3 | Black background with stars | Done (pull request 58) | |
+| 4 | Quasar opening animation | Done (pull request 58) | |
+| 5 | About text in both languages | Not done | Phase 3, About and Join |
+| 6 | Missions page animation | Not done | Phase 3, Missions |
+| 7 | Project Platform page | Half: the page is live (pull request 56) in the old design | Phase 3, Projects and Resources |
+| 8 | Documents and trainings page | Not done; the CMS type exists | Phase 3, Projects and Resources |
+| 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58) | |
+| 10 | Summit index and a page per year | Not done | Phase 3, Galactic Summit |
 
 ## Done
 
@@ -22,7 +40,7 @@ row approved as recommended):
 - Hero prototype built on `redesign/direction`. It has since moved into
   `apps/web/components/hero/` and the prototype route is deleted.
 
-Phase 2, on the branch `redesign/foundation` (local commits, not pushed):
+Phase 2, merged into `main` as pull request 58:
 
 - `change/project-platform-page` (pull request 56) merged into the branch.
 - ADR 0006 (motion and budgets) and ADR 0007 (design system and site artwork) written;
@@ -64,12 +82,14 @@ Phase 2, on the branch `redesign/foundation` (local commits, not pushed):
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
 
-## Not done yet in Phase 2
+## Left over from the triage
 
-- GitHub: merge pull requests 55, 56 and 43, delete `docs/live-verification`, close 57 after
-  the new hero merges. All approved by the owner; all wait on the `gh` account.
-- Push `redesign/foundation` and open its pull request (it must include the
-  `chore/ignore-agent-tooling` commit).
+- Pull requests 55, 56 and 43 are merged.
+- Pull request 57 (the old hero) can be closed now that the new hero is in `main`.
+- Pull request 37 (timeline) stays open until the Timeline page is rebuilt on top of it.
+- The branch `docs/live-verification` can be deleted; ask the owner first.
+- The team's original artwork is in the shared Drive folder "kuasar website", in a
+  "website originals" folder inside each category.
 
 ## Decisions made so far
 
@@ -97,8 +117,7 @@ The first block was approved at Checkpoint 1. The second was decided by the owne
 
 ## Next
 
-1. Owner approves or changes the home page (Checkpoint 2).
-2. Phase 3 as listed in [DIRECTION.md](DIRECTION.md#plan), one branch and pull request per
+1. Phase 3 as listed in [DIRECTION.md](DIRECTION.md#plan), one branch and pull request per
    page.
 
 ## How to reproduce things
