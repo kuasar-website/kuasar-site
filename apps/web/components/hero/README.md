@@ -10,7 +10,7 @@ file says how the pieces fit.
 
 | File | What it is |
 | --- | --- |
-| `hero.tsx` | The server-rendered section. Complete without JavaScript: wordmark, text, both actions, static pictures. Owns the page's `h1`. |
+| `hero.tsx` | The server-rendered section. Complete without JavaScript: title, text, both actions, static pictures. Owns the page's `h1`. |
 | `home-hero.tsx` | `Hero` with the real buttons and destinations. The home page uses this. |
 | `wordmark.tsx` | The logo as inline SVG, generated from `public/brand/kuasar-wordmark.svg`. |
 | `quasar.tsx` | The only client component. Decides who gets the animation and downloads the engine for them. |
@@ -44,14 +44,12 @@ The script opens `?still=0&bare` and `?still=1&bare`, which draw one frame with 
 hidden, and fails if a picture exceeds the 150 KB site-artwork limit. It needs Google
 Chrome with a GPU.
 
-## Regenerating the wordmark
+## The title and its entrance
 
-After an approved change to the logo file, never by hand:
-
-```
-node tests/hero/generate-wordmark.mjs
-node --test tests/hero/baseline.test.mjs
-```
+The title is the word KUASAR set in the headline face, not the logo; the logo is in the
+site header on the same screen. Each letter is its own element so the letters can rise in
+one after another while the quasar forms, followed by the rest of the text. The entrance is
+CSS in `hero.module.css` and is switched off under reduced motion.
 
 ## Tests
 

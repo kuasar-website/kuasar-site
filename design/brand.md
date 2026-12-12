@@ -65,9 +65,10 @@ At the 120px minimum width that is ~34px of untouched space around it. The viewB
 about 15 units of incidental padding, which is nowhere near enough — clear space has to come
 from layout, not from the asset.
 
-**One exception: the home hero.** There the wordmark is set large with the association's
-name directly beneath it as a single lockup, and the left clear space is the page gutter.
-Nothing else may sit that close. See `apps/web/components/hero/README.md`.
+**The home hero does not use the wordmark.** Its title is the word KUASAR set in Anton,
+with the association's name beneath it; the wordmark is in the site header on the same
+screen. Decided with the team on 2026-12-12: the logo twice on one screen was redundant,
+and type can be animated letter by letter. See `apps/web/components/hero/README.md`.
 
 Rules:
 
@@ -81,8 +82,8 @@ Rules:
   Where a heading needs to read "KUASAR," that is type; where the logo appears, that is
   the asset. A heading in Anton is never used in place of the logo, however close it looks.
 
-The home hero uses the wordmark large and bold on the left, with "Koç University
-Association of Space & Rocketry" beneath it ([motion.md](motion.md)).
+The home hero has the title KUASAR large and bold on the left, as type, with "Koç
+University Association of Space & Rocketry" beneath it ([motion.md](motion.md)).
 
 There is **no university approval process** for the wordmark and no university brand rules
 to satisfy — this site is independent of Koç University's infrastructure and identity.

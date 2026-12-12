@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import styles from "./section.module.css";
 
@@ -15,6 +15,7 @@ type SectionProps = {
 /**
  * The one section pattern of the site (docs/redesign/DIRECTION.md, "Layout system"):
  * a label over a hairline, numbered by a CSS counter so only rendered sections count, a large headline, an optional short lede.
+ * The headline is split into words so each can rise into place as the section scrolls in.
  */
 export function Section({
   children,
@@ -32,7 +33,14 @@ export function Section({
           {label}
         </p>
         <h2 className={styles.headline} lang={headlineLang}>
-          {headline}
+          {headline.split(" ").map((word, index) => (
+            <Fragment key={index}>
+              {index > 0 ? " " : null}
+              <span className={styles.word}>
+                <span>{word}</span>
+              </span>
+            </Fragment>
+          ))}
         </h2>
         {lede ? <p className={styles.lede}>{lede}</p> : null}
       </header>

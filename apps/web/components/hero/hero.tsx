@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 
 import styles from "./hero.module.css";
 import { Quasar } from "./quasar";
-import { Wordmark } from "./wordmark";
 
 type HeroProps = {
   locale: "en" | "tr";
@@ -27,7 +26,7 @@ const copy = {
 
 /**
  * The home hero. Everything here is server-rendered and complete without JavaScript:
- * the wordmark, the text, both actions and a static picture. The quasar animation is
+ * the title, the text, both actions and a static picture. The quasar animation is
  * an enhancement that <Quasar> starts only for visitors who should get motion
  * (docs/adr/0006-motion-and-budgets.md).
  */
@@ -37,8 +36,12 @@ export function Hero({ locale, primaryAction, secondaryAction }: HeroProps) {
     <section aria-label="KUASAR" className={styles.hero} lang={locale}>
       <Quasar />
       <div className={styles.body}>
-        <h1 aria-label="KUASAR" className={styles.wordmark}>
-          <Wordmark />
+        <h1 aria-label="KUASAR" className={styles.title}>
+          {[..."KUASAR"].map((letter, index) => (
+            <span aria-hidden="true" key={index}>
+              {letter}
+            </span>
+          ))}
         </h1>
         <p className={styles.subtitle} lang="en">
           Koç University Association of Space &amp; Rocketry

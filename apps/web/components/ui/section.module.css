@@ -39,6 +39,51 @@
   text-wrap: balance;
 }
 
+/* The headline reveal: each word rises out of its own line as the section enters the
+   screen, tied to scroll position. Browsers without scroll timelines show plain text. */
+.word {
+  display: inline-block;
+}
+
+.word span {
+  display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .word {
+      /* Room for Turkish dots and cedillas inside the clip. */
+      padding-block: 0.14em;
+      margin-block: -0.14em;
+      overflow: clip;
+      vertical-align: top;
+    }
+
+    .word span {
+      animation: headline-word var(--duration-reveal) var(--ease-out) both;
+      animation-range: entry calc(10% + var(--order, 0) * 6%) entry calc(70% + var(--order, 0) * 6%);
+      animation-timeline: view(block);
+    }
+
+    .word:nth-of-type(2) span { --order: 1; }
+    .word:nth-of-type(3) span { --order: 2; }
+    .word:nth-of-type(4) span { --order: 3; }
+    .word:nth-of-type(n + 5) span { --order: 4; }
+  }
+}
+
+@keyframes headline-word {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word span {
+    animation: none;
+  }
+}
+
 .lede {
   max-inline-size: 36rem;
   margin: 1.25rem 0 0;

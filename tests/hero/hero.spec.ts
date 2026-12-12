@@ -7,8 +7,8 @@ for (const locale of ['en', 'tr']) {
       await page.goto(`/${locale}`);
       await expect(page.getByRole('heading', { name: 'KUASAR', level: 1 })).toBeVisible();
       await expect(page.getByRole('region', { name: 'KUASAR' }).getByText('Koç University Association of Space & Rocketry')).toBeVisible();
-      const logo = page.locator('h1 svg');
-      const box = await logo.boundingBox();
+      const title = page.locator('h1');
+      const box = await title.boundingBox();
       expect(box!.width).toBeGreaterThanOrEqual(120);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await expect(page.locator('section a')).toHaveCount(2);
@@ -18,9 +18,7 @@ for (const locale of ['en', 'tr']) {
       await expect(page.locator('section img').first()).toBeVisible();
       expect((await page.request.get('/hero/quasar-seed-wide.webp')).ok()).toBe(true);
       await expect(page.locator('section canvas')).toHaveCSS('opacity', '0');
-      // The mark must take the heading's ink colour rather than external SVG black.
-      expect(await logo.evaluate((el) => getComputedStyle(el).color)).toBe(await page.locator('h1').evaluate((el) => getComputedStyle(el).color));
-      expect(await logo.evaluate((el) => getComputedStyle(el).color)).not.toBe('rgb(0, 0, 0)');
+      expect(await title.evaluate((el) => getComputedStyle(el).color)).not.toBe('rgb(0, 0, 0)');
     });
   }
   test(`${locale}: keyboard actions work without JavaScript`, async ({ page }) => {

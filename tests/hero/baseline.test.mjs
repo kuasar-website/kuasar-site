@@ -16,7 +16,7 @@ function load(name) {
   const module = { exports: {} };
   runInThisContext(`(function(require,module,exports){${outputText}\n})`)((id) => {
     if (id.endsWith('.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => String(key) }) };
-    if (id === './wordmark' || id === './quasar') return load(id.slice(2));
+    if (id === './quasar') return load(id.slice(2));
     return requireWeb(id);
   }, module, module.exports);
   return module.exports;
@@ -35,7 +35,8 @@ for (const locale of ['tr', 'en']) {
     assert.ok(html.includes(locale === 'tr' ? 'Roket tasarlayan' : 'design, build and fly rockets'));
     assert.match(html, /href="\/actual-missions-destination"/);
     assert.match(html, /href="\/actual-sponsor-destination"/);
-    assert.match(html, /<svg[^>]*aria-hidden="true"/);
+    // The title is type, one letter per span for the entrance; the name comes from the label.
+    assert.equal((html.match(/<span aria-hidden="true">[KUASR]<\/span>/g) ?? []).length, 6);
     // The quasar is decoration: hidden from assistive technology, and present as plain
     // images before (or instead of) the WebGL canvas, in a wide and a tall rendering.
     assert.match(html, /<div aria-hidden="true"[^>]*data-stage="still"/);
@@ -46,14 +47,3 @@ for (const locale of ['tr', 'en']) {
     assert.doesNotMatch(html, /<script|<video/);
   });
 }
-test('inline wordmark preserves canonical artwork and inherits colour', () => {
-  const original = readFileSync(new URL('../../apps/web/public/brand/kuasar-wordmark.svg', import.meta.url), 'utf8');
-  const html = render('en');
-  function paths(markup) {
-    return [...markup.matchAll(/<path\b([^>]*)\/?\s*>/g)].map(([, attrs]) =>
-      Object.fromEntries([...attrs.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, v])));
-  }
-  assert.deepEqual(paths(html), paths(original));
-  assert.match(html, /<svg[^>]*fill="none"/);
-  assert.equal(html.match(/viewBox="([^"]+)"/)[1], original.match(/viewBox="([^"]+)"/)[1]);
-});

@@ -62,20 +62,67 @@
   padding-block: 3rem 2.5rem;
 }
 
-.wordmark {
-  margin: 0;
+.title {
+  margin: 0 0 0.75rem;
   color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(6.75rem, 16vw, 14.5rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.86;
+  text-transform: uppercase;
 }
 
-.wordmark svg {
-  display: block;
-  inline-size: clamp(19rem, 44vw, 40rem);
-  max-inline-size: 100%;
-  block-size: auto;
+/* The entrance: the letters rise out of the baseline one after another while the quasar
+   forms, then the rest of the text follows. CSS only, so it runs without JavaScript. */
+.title span {
+  display: inline-block;
+}
 
-  /* The artwork has empty space inside its box; pull the ink back to the text edge.
-     A translate, because a percentage here is of the artwork's own width. */
-  translate: -4.8% 0;
+@media (prefers-reduced-motion: no-preference) {
+  .title {
+    /* Hides each letter until it has risen; the padding keeps the glyph tops unclipped. */
+    padding-block-start: 0.08em;
+    overflow: clip;
+  }
+
+  .title span {
+    animation: hero-letter var(--duration-narrative) var(--ease-out) both;
+    animation-delay: calc(var(--duration-instant) * 0.7 * var(--order));
+  }
+
+  .title span:nth-child(1) { --order: 1; }
+  .title span:nth-child(2) { --order: 2; }
+  .title span:nth-child(3) { --order: 3; }
+  .title span:nth-child(4) { --order: 4; }
+  .title span:nth-child(5) { --order: 5; }
+  .title span:nth-child(6) { --order: 6; }
+
+  .subtitle,
+  .lede,
+  .actions,
+  .telemetry {
+    animation: hero-follow var(--duration-reveal) var(--ease-out) both;
+    animation-delay: calc(var(--duration-instant) * var(--order));
+  }
+
+  .subtitle { --order: 7; }
+  .lede { --order: 8; }
+  .actions { --order: 9; }
+  .telemetry { --order: 10; }
+}
+
+@keyframes hero-letter {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes hero-follow {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
 }
 
 .subtitle {
@@ -167,5 +214,13 @@
   .still-final {
     opacity: 1;
     transition: none;
+  }
+
+  .title span,
+  .subtitle,
+  .lede,
+  .actions,
+  .telemetry {
+    animation: none;
   }
 }

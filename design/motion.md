@@ -117,6 +117,10 @@ allowed outside an L1 sequence, and it belongs to a section, never to a button o
 It was 450ms until [ADR 0006](../docs/adr/0006-motion-and-budgets.md): over a 24px rise at
 section size, 450ms reads as a twitch.
 
+- **The section headline rises word by word** as the section enters, each word out of its
+  own line, tied to scroll position (`components/ui/section.module.css`). It is part of
+  the same one reveal, not a second one, and exists only where the browser has scroll
+  timelines; elsewhere the headline is simply there.
 - **At most one light parallax per page** (a photograph or a patch).
 - **CSS only**: a scroll-driven animation where the browser has it, an
   `IntersectionObserver` fallback where it does not. No library.
@@ -295,7 +299,9 @@ fallback added afterwards; it is the product, and the animation is progressive e
 over it. A visitor with JavaScript disabled, a slow connection, reduced motion enabled, or
 a phone gets a complete page.
 
-For the hero, that is a server-rendered still image with the wordmark and the subtitle.
+For the hero, that is a server-rendered still image with the title and the subtitle. The
+title's letters rise in one after another on load, then the rest of the text follows; this
+entrance is CSS, part of the hero's L1 sequence, and absent under reduced motion.
 For Missions, it is the static layout, complete without JavaScript. For the Timeline, it is
 a horizontally scrollable container with CSS scroll-snap — keyboard accessible, swipeable,
 zero JavaScript, and a correct reduced-motion path by construction.

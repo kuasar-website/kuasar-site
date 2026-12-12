@@ -42,6 +42,9 @@ Phase 2, on the branch `redesign/foundation` (local commits, not pushed):
 - Home page finished and checked: the four hero stills, layout at 375, 768 and 1440 px in
   Turkish and English, the phone menu, reduced motion and no-WebGL fallbacks, a production
   build against the real CMS, and the hero and home tests rewritten for the new page.
+- After Checkpoint 2 feedback (2026-12-12): the hero title is the word KUASAR in Anton
+  with a letter-by-letter entrance, not the logo (the logo stays in the header); section
+  headlines rise word by word on scroll; a flown mission reads "Launched" / "Fırlatıldı".
 - Checkpoint 2 material in `docs/redesign/screenshots/checkpoint-2/` (ignored by git): six
   full-page screenshots and two recordings.
 
