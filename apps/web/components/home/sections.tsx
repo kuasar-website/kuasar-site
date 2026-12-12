@@ -193,9 +193,9 @@ export async function EventsSection({ locale }: SectionProps) {
       <Section
         headline={copy.headline}
         headlineLang="en"
+        id="events"
         label={copy.label}
         lede={copy.lede}
-       
       >
         <article className={styles.talk} lang={latest.contentLocale}>
           {latest.speakerPortrait ? (

@@ -26,6 +26,8 @@ const css = `${globals.css}\n${await readFile(`${directory}/client.css`, "utf8")
 createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1:4189");
   if (url.pathname === "/favicon.ico") { response.writeHead(204).end(); return; }
+  // globals.css paints the page background from this file, so the fixture serves the real one.
+  if (url.pathname === "/brand/starfield.svg") { response.setHeader("Content-Type", "image/svg+xml"); response.end(await readFile(resolve("apps/web/public/brand/starfield.svg"))); return; }
   if (url.pathname === "/fixture.css") { response.setHeader("Content-Type", "text/css"); response.end(css); return; }
   if (url.pathname === "/client.js") { response.setHeader("Content-Type", "text/javascript"); response.end(await readFile(`${directory}/client.js`)); return; }
   const locale = url.pathname.slice(1);
