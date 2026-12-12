@@ -1,3 +1,12 @@
+# FROZEN on 2026-12-11. This file is no longer the project's authority.
+#
+# The team stopped using OpenSpec in December 2026. The rules that lived here moved to
+# docs/principles.md, and docs/adr/ wins where anything disagrees. See openspec/README.md.
+#
+# The contents below are left exactly as they were, as a record. Some of them are out of
+# date (the motion routes and the typefaces changed in ADR 0006 and ADR 0007). Do not edit
+# them and do not rely on them.
+
 schema: spec-driven
 
 # Project constitution. Injected into every artifact prompt, so it stays short:

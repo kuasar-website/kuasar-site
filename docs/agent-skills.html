@@ -580,7 +580,7 @@
     <p class="eyebrow">KUASAR site · agent tooling guide</p>
     <h1>Skill Routing</h1>
     <p class="standfirst">
-      Six skill suites are installed on this project and roughly seventy individual skills
+      Six skill suites are used around this project and roughly seventy individual skills
       sit inside them. Almost none of the value is in any one of them. It is in knowing
       which one owns the question you are about to ask — because an agent that loads the
       wrong skill does confident, plausible, expensive work in the wrong direction.
@@ -602,7 +602,7 @@
       <li><a href="#gsap">gsap-skills</a></li>
       <li><a href="#impeccable">impeccable</a></li>
       <li><a href="#superpowers">superpowers</a></li>
-      <li><a href="#openspec">openspec</a></li>
+      <li><a href="#threejs">three.js skills</a></li>
       <li><a href="#context7">context7</a></li>
       <li><a href="#recipes">Recipes</a></li>
       <li><a href="#collisions">Where two skills collide</a></li>
@@ -664,8 +664,8 @@
       <div class="note key">
         <span class="note-label">Its sibling</span>
         <p>
-          <span class="path">docs/workflow.html</span> §11 already answers this in four lines,
-          for people who only need four lines. This page is the long version of that section.
+          <span class="path">docs/workflow.html</span> §07 already answers this in a few lines,
+          for people who only need a few lines. This page is the long version of that section.
           If the two disagree, they are both wrong and one of them needs fixing — say which
           when you report it.
         </p>
@@ -776,7 +776,6 @@ license: MIT
 
       <pre><code>.agents/skills/&lt;name&gt;/SKILL.md    harness-agnostic copy
 .claude/skills/&lt;name&gt;/SKILL.md    Claude Code copy
-.claude/commands/opsx/*.md         slash commands (thin wrappers)
 skills-lock.json                   source repo + content hash per skill</code></pre>
 
       <p>
@@ -788,11 +787,11 @@ skills-lock.json                   source repo + content hash per skill</code></
         <span class="note-label">Never hand-edit a file under a skills directory</span>
         <p>
           Your edit diverges from the recorded hash and is silently discarded at the next
-          sync. If a skill is wrong for this project, override it in
-          <span class="path">openspec/config.yaml</span> or an ADR — a place that survives.
-          The Inter font decision in <span class="path">design/brand.md</span> is exactly this
-          pattern: impeccable's guidance is overridden in a durable document rather than by
-          editing impeccable.
+          sync. If a skill is wrong for this project, override it in an ADR or in
+          <span class="path">design/</span> — a place that survives. Inter as the body face,
+          recorded in <span class="path">design/brand.md</span>, is exactly this pattern:
+          impeccable's guidance is overridden in a durable document rather than by editing
+          impeccable.
         </p>
       </div>
     </section>
@@ -804,14 +803,14 @@ skills-lock.json                   source repo + content hash per skill</code></
 
       <p class="lede">
         The six suites are not alternatives to each other. They own different phases of the
-        same job, and two of them own the same phase — which is the only genuine conflict in
-        the set.
+        same job. One of them, the three.js skills, owns nothing on this site. No suite owns
+        planning: the plan for a change lives in the pull request, not in a skill's output.
       </p>
 
       <figure>
         <div class="fig-frame">
           <svg viewBox="0 0 950 350" role="img"
-               aria-label="A grid of six skill suites against five phases of work: decide, shape, build, judge, land. OpenSpec covers decide and land. Superpowers covers all five. Impeccable covers shape, build and judge. Emilkowalski covers shape, build and judge. GSAP covers build only. Context7 spans shape through judge.">
+               aria-label="A grid of six skill suites against five phases of work: decide, shape, build, judge, land. Superpowers covers all five as optional process help. Impeccable covers shape, build and judge. Emilkowalski covers shape, build and judge. GSAP covers build only. Context7 spans shape through judge. The three.js skills sit in the build column, marked as installed but not used on this site.">
             <!-- phase headers -->
             <text class="svg-lbl" x="150" y="26">decide</text>
             <text class="svg-lbl" x="310" y="26">shape</text>
@@ -825,12 +824,10 @@ skills-lock.json                   source repo + content hash per skill</code></
             <line class="svg-lane" x1="624" y1="34" x2="624" y2="330" />
             <line class="svg-lane" x1="784" y1="34" x2="784" y2="330" />
 
-            <!-- row 1 — openspec -->
-            <text class="svg-tm" x="8" y="80">openspec</text>
-            <rect class="svg-box-plan" x="150" y="58" width="152" height="34" rx="4" />
-            <text class="svg-s" x="226" y="79" text-anchor="middle">explore · propose</text>
-            <rect class="svg-box-plan" x="790" y="58" width="152" height="34" rx="4" />
-            <text class="svg-s" x="866" y="79" text-anchor="middle">apply · sync · archive</text>
+            <!-- row 1 — three.js: installed, not used on this site -->
+            <text class="svg-tm" x="8" y="80">threejs-*</text>
+            <rect class="svg-box-off" x="470" y="58" width="152" height="34" rx="4" />
+            <text class="svg-s" x="546" y="79" text-anchor="middle">not used on this site</text>
 
             <!-- row 2 — superpowers -->
             <text class="svg-tm" x="8" y="122">superpowers</text>
@@ -873,16 +870,13 @@ skills-lock.json                   source repo + content hash per skill</code></
             <rect class="svg-box-code" x="310" y="268" width="472" height="34" rx="4" />
             <text class="svg-s" x="546" y="289" text-anchor="middle">any unfamiliar or fast-moving API, at any point</text>
 
-            <!-- collision marker: the two phases both openspec and superpowers claim -->
-            <rect x="144" y="40" width="324" height="270" rx="6"
-                  fill="none" stroke="var(--accent)" stroke-dasharray="4 4" />
-            <text class="svg-lbl" x="306" y="330" text-anchor="middle" fill="var(--accent)">↑ the one real collision — see §11</text>
           </svg>
         </div>
         <figcaption>
-          Solid boxes write or judge code. Dashed boxes are process, not code. The only
-          overlap that forces a choice is <em>decide</em> and <em>shape</em>, where OpenSpec
-          and superpowers both want to own planning.
+          Solid boxes write or judge code. Dashed boxes are optional: superpowers is process
+          help, and the three.js skills are installed but have nothing to do here. Nothing in
+          the <em>decide</em> column produces the plan of record — that is the pull request
+          description, or an ADR when a decision changes. See §11.
         </figcaption>
       </figure>
 
@@ -895,14 +889,9 @@ skills-lock.json                   source repo + content hash per skill</code></
           </thead>
           <tbody>
             <tr>
-              <td><span class="sk">openspec</span></td>
-              <td>The artifacts of a change</td>
-              <td>Work is big enough to deserve a written proposal, spec and task list before code exists.</td>
-            </tr>
-            <tr>
               <td><span class="sk">superpowers</span></td>
               <td>Engineering discipline</td>
-              <td>You are debugging, testing, stuck on a hard problem, or want review gates between tasks.</td>
+              <td>You are debugging, testing, stuck on a hard problem, or want review gates between tasks. Optional.</td>
             </tr>
             <tr>
               <td><span class="sk">impeccable</span></td>
@@ -923,6 +912,11 @@ skills-lock.json                   source repo + content hash per skill</code></
               <td><span class="sk">context7</span></td>
               <td>Current documentation</td>
               <td>You are about to write against any library API. Always. Before, not after.</td>
+            </tr>
+            <tr>
+              <td><span class="sk">threejs-*</span></td>
+              <td>Nothing on this site</td>
+              <td>Do not. The site does not use three.js — see §<a href="#threejs">8</a>.</td>
             </tr>
           </tbody>
         </table>
@@ -1077,7 +1071,7 @@ skills-lock.json                   source repo + content hash per skill</code></
         <p>
           These skills govern <strong>interface motion only</strong> — the L3 and L2 tiers in
           <span class="path">design/motion.md</span>. They have no authority over narrative
-          motion (L1: the home hero and <span class="path">/timeline</span>), and narrative
+          motion (L1: the home, missions and timeline routes), and narrative
           guidance has no authority over a button hover. Two budgets, kept separate on purpose.
           <span class="path">ask-sonner</span> is currently dormant: no toast library is
           chosen. <span class="path">pick-ui-library</span> recommends dependencies, and a
@@ -1166,14 +1160,17 @@ skills-lock.json                   source repo + content hash per skill</code></
         <span class="note-label">In this repo</span>
         <p>
           <span class="path">gsap-skills</span> is the authority for GSAP, and GSAP is only
-          permitted at tier L1 — dynamically imported, capped at two routes (home hero and
-          <span class="path">/timeline</span>). L2 sections use no library. L3 micro-interactions
-          are CSS only, <em>no exceptions</em>. A third L1 route or a second animation library
-          requires its own ADR. So: <span class="path">gsap-react</span> and
-          <span class="path">gsap-core</span> are the everyday pair here,
+          permitted on two routes: <strong>Missions and Timeline</strong>, dynamically
+          imported. There are three L1 routes, but the third, the home hero, is a hand-written
+          WebGL shader and uses <strong>no library</strong> — no GSAP skill applies to it. L2
+          sections use no library. L3 micro-interactions are CSS only, <em>no exceptions</em>.
+          A fourth L1 route or a second animation library requires its own ADR. So:
+          <span class="path">gsap-react</span>, <span class="path">gsap-core</span> and
+          <span class="path">gsap-scrolltrigger</span> are the everyday set here,
           <span class="path">gsap-frameworks</span> never applies, and if a GSAP skill starts
-          proposing motion on a third route the answer is an ADR, not a tween. See
-          <span class="path">docs/adr/0003-motion-stack.md</span>.
+          proposing motion on any other route the answer is an ADR, not a tween. See
+          <span class="path">docs/adr/0006-motion-and-budgets.md</span>, which supersedes
+          ADR 0003.
         </p>
       </div>
     </section>
@@ -1311,9 +1308,11 @@ skills-lock.json                   source repo + content hash per skill</code></
       <div class="local">
         <span class="note-label">In this repo</span>
         <p>
-          impeccable's font guidance flags Inter. That override is deliberate — Orbitron lacks
-          <b>ğ Ğ ş Ş İ</b>, so any heading containing them uses Inter — and it is recorded in
-          <span class="path">design/brand.md</span>. Dismiss the finding with a pointer to that
+          impeccable's font guidance flags Inter. Inter is the body face on purpose, and that
+          is recorded in <span class="path">design/brand.md</span>. The display faces are now
+          Anton (headlines) and Michroma (labels); both cover Turkish in full, so there is no
+          longer a rule that swaps a heading to Inter when it contains Turkish letters
+          (ADR 0007). Dismiss the finding with a pointer to that
           file; do not re-litigate it on every run, and do not "fix" it by editing the skill.
           Note also that <span class="path">PRODUCT.md</span> and
           <span class="path">DESIGN.md</span> do not exist here: <span class="path">design/</span>
@@ -1328,25 +1327,25 @@ skills-lock.json                   source repo + content hash per skill</code></
       <h2>superpowers</h2>
 
       <p>
-        <span class="tag absent">not installed here</span>
+        <span class="tag absent">optional · per contributor</span>
       </p>
 
       <p class="lede">
         Thirty-one skills covering how to <em>work</em> rather than what to build: brainstorming,
         planning, TDD, debugging, code review, and a set of problem-solving techniques for when
         you are stuck. It is the broadest suite of the six and the only one that spans the
-        entire lifecycle — which is exactly why it collides with OpenSpec.
+        entire lifecycle — which is why its planning skills overlap with how this project
+        plans.
       </p>
 
       <div class="note">
         <span class="note-label">Status</span>
         <p>
-          Superpowers is <strong>not currently installed on this project</strong> — it is
-          absent from <span class="path">skills-lock.json</span>,
-          <span class="path">.agents/skills/</span> and the plugin marketplaces. This section
-          describes what it would give you and what it would take away, so the decision to add
-          it is an informed one. Everything below is from the upstream repositories, not from
-          local files.
+          Agent tooling is installed per contributor and is not committed, so whether
+          superpowers is present depends on the machine you are on. Check your own harness's
+          skill list rather than this page. Nothing in the repository requires it. This
+          section describes what it gives you and where it overlaps with the project's own
+          process. Everything below is from the upstream repositories, not from local files.
         </p>
       </div>
 
@@ -1431,99 +1430,65 @@ finishing-a-development-branch <span class="c">merge, PR, or clean up</span></co
       </p>
 
       <div class="local">
-        <span class="note-label">Before you install it here</span>
+        <span class="note-label">In this repo</span>
         <p>
-          Read §<a href="#collisions">11</a> first. Superpowers' planning chain and OpenSpec's
-          planning chain do the same job with different vocabularies and different artifacts.
-          Installing superpowers without deciding which one owns planning gets you two sets of
-          design documents in two directories and no way to tell which one a reviewer should
-          read. The debugging, testing and problem-solving categories carry no such conflict
-          and are pure gain.
+          Read §<a href="#collisions">11</a> first. Superpowers' planning skills are optional
+          helpers here: use them to think, but the plan a reviewer reads is the pull request
+          description. The debugging, testing and problem-solving categories overlap with
+          nothing and are pure gain.
         </p>
       </div>
     </section>
 
     <!-- 08 -->
-    <section id="openspec">
+    <section id="threejs">
       <span class="sec-num">08</span>
-      <h2>openspec</h2>
+      <h2>three.js skills</h2>
+
+      <p>
+        <span class="tag absent">installed · not used by this site</span>
+      </p>
 
       <p class="lede">
-        Six skills wrapping the <code>openspec</code> CLI. Where the other suites are
-        knowledge, this one is <strong>bookkeeping</strong>: it produces artifacts on disk that
-        outlive the conversation that created them.
+        Thirteen skills covering three.js: scenes, geometry, materials, lighting, shaders,
+        loaders, post-processing, performance and React Three Fiber. They are good at what
+        they do. This site does not do it.
       </p>
 
       <p>
-        That is the whole point. A chat is lost; a proposal in
-        <span class="path">openspec/changes/</span> is reviewable by someone who was not there
-        and is still legible in three years. If nothing about a task needs to survive the
-        session, OpenSpec is overhead — use it for work worth writing down.
+        The skills are <span class="path">threejs-animation</span>,
+        <span class="path">threejs-asset-pipeline</span>,
+        <span class="path">threejs-fundamentals</span>,
+        <span class="path">threejs-geometry</span>,
+        <span class="path">threejs-interaction</span>,
+        <span class="path">threejs-lighting</span>,
+        <span class="path">threejs-loaders</span>,
+        <span class="path">threejs-materials</span>,
+        <span class="path">threejs-performance</span>,
+        <span class="path">threejs-postprocessing</span>,
+        <span class="path">threejs-react-three-fiber</span>,
+        <span class="path">threejs-shaders</span> and
+        <span class="path">threejs-textures</span>. If they are on your machine they will
+        offer themselves whenever a prompt mentions 3D, WebGL, a canvas or a shader.
       </p>
-
-      <div class="tw">
-        <table>
-          <thead>
-            <tr><th>Skill</th><th>Command</th><th>What it does, and its boundary</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="sk">openspec-explore</span></td>
-              <td><code>/opsx:explore</code></td>
-              <td>A thinking partner. Reads code, asks questions, draws diagrams. <strong>Explicitly may not write code</strong> — it may create planning artifacts, nothing else. Use it when you don't yet know what you want.</td>
-            </tr>
-            <tr>
-              <td><span class="sk">openspec-propose</span></td>
-              <td><code>/opsx:propose</code></td>
-              <td>Generates the full set in one step: <span class="path">proposal.md</span> (what and why), delta <span class="path">specs/</span> (what the system must do), <span class="path">design.md</span> (how), <span class="path">tasks.md</span> (steps). It stops when the artifacts are written — it will not start implementing in the same turn even if you asked it to build something.</td>
-            </tr>
-            <tr>
-              <td><span class="sk">openspec-update-change</span></td>
-              <td><code>/opsx:update</code></td>
-              <td>Revises an existing change's artifacts and keeps them coherent with each other. Never touches code. This is what you run when the plan was right and then reality moved.</td>
-            </tr>
-            <tr>
-              <td><span class="sk">openspec-apply-change</span></td>
-              <td><code>/opsx:apply</code></td>
-              <td>The only one that writes code. Works through <span class="path">tasks.md</span> in order.</td>
-            </tr>
-            <tr>
-              <td><span class="sk">openspec-sync-specs</span></td>
-              <td><code>/opsx:sync</code></td>
-              <td>Folds the delta specs into the main specs. Agent-driven and intelligent — it can add one scenario to an existing requirement rather than copying the whole thing.</td>
-            </tr>
-            <tr>
-              <td><span class="sk">openspec-archive-change</span></td>
-              <td><code>/opsx:archive</code></td>
-              <td>Moves a completed change into <span class="path">archive/</span>. Because it moves directories, running it before a merge puts that move inside your diff.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="note key">
-        <span class="note-label">The planning boundary is the feature</span>
-        <p>
-          <code>propose</code> refuses to implement, <code>explore</code> refuses to write
-          code, <code>update</code> refuses to touch code. If you find this annoying, it is
-          working: the separation is what makes a proposal reviewable before anyone has
-          sunk an afternoon into building it.
-        </p>
-      </div>
 
       <div class="local">
         <span class="note-label">In this repo</span>
         <p>
-          <span class="path">openspec/config.yaml</span> is the project constitution and its
-          <code>rules:</code> are injected into every generated artifact — they are
-          requirements, not suggestions. A proposal here must name which audience it serves
-          (sponsors, prospective members, or "credibility only" — a valid and common answer),
-          state each entity's storage location, and declare any new runtime dependency.
-          Requirements must hold in both locales. Every motion requirement must express its
-          reduced-motion path and mobile fallback as scenarios. Tasks must order the
-          un-animated baseline before any enhancement.
-          <span class="path">docs/workflow.html</span> is the full process document; this page
-          only routes you to the skill.
+          <strong>three.js is not a dependency and is not used.</strong> The one 3D-looking
+          thing on the site, the quasar on the home page, is a single hand-written WebGL
+          fragment shader on a <code>&lt;canvas&gt;</code>, with no library. The reason is
+          weight: the hero is one object seen from one camera, which a few kilobytes of shader
+          code draw, and three.js would add about 150 KB to draw the same rectangle. The
+          deferred-animation limit on the home route is 45 KB. See
+          <span class="path">docs/adr/0006-motion-and-budgets.md</span>.
+        </p>
+        <p>
+          So when a three.js skill loads on a hero task, do not follow it into
+          <code>import * as THREE</code>. Its notes on GLSL can still be useful reading for
+          the shader itself; its scene, camera, loader and React Three Fiber guidance does not
+          apply. Adding three.js would be a second animation library and needs its own ADR
+          first.
         </p>
       </div>
     </section>
@@ -1584,7 +1549,7 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
         <span class="note-label">In this repo</span>
         <p>
           Mandatory before writing against Next.js App Router, Strapi 5 or GSAP — recorded in
-          <span class="path">openspec/config.yaml</span> and in
+          <span class="path">docs/principles.md</span> and in
           <span class="path">CLAUDE.md</span>. If a quota error comes back, say so and stop;
           falling back to training data silently is the exact failure the rule exists to
           prevent.
@@ -1606,12 +1571,12 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
       <div class="recipe">
         <p class="recipe-h">A whole new page or section, from nothing</p>
         <ol>
-          <li><code>/opsx:explore</code> — until you can state what the page is for and who it serves.</li>
-          <li><code>/opsx:propose</code> — proposal, delta specs, design, tasks. Read them. Revise with <code>/opsx:update</code> rather than arguing in chat.</li>
+          <li>Write down what the page is for and who it serves — a few sentences that will become the pull request description. During the redesign, check <span class="path">docs/redesign/</span> first; the page may already be planned there. superpowers' <code>brainstorming</code> can help you think, if you have it.</li>
+          <li>If the plan contradicts an ADR, stop and write the new ADR first.</li>
           <li><code>/impeccable shape</code> — the UX and visual structure, before any component exists.</li>
-          <li><code>/opsx:apply</code> — build it. context7 fires on every unfamiliar API along the way.</li>
+          <li>Build it, both locales, without animation. context7 fires on every unfamiliar API along the way.</li>
           <li><code>/impeccable critique</code> then <code>/impeccable audit</code> — one for taste, one for a11y and performance.</li>
-          <li><code>/opsx:sync</code>, merge, then <code>/opsx:archive</code> on main.</li>
+          <li>Run the Tier A checks, open the pull request with the template filled in, get one review. <span class="path">docs/workflow.html</span> §04 is the full loop.</li>
         </ol>
         <p class="why">Motion is deliberately absent from this list. The un-animated version ships first and stays as the permanent fallback; animation is a separate pass on top of something that already works.</p>
       </div>
@@ -1619,7 +1584,7 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
       <div class="recipe">
         <p class="recipe-h">"This hero should do something when you scroll"</p>
         <ol>
-          <li>Check your motion budget <em>first</em>. Is a library even permitted on this route?</li>
+          <li>Check your motion budget <em>first</em>. Is a library even permitted on this route? Here, GSAP is permitted on Missions and Timeline only; the home hero is a shader with no library.</li>
           <li>context7 for the current GSAP and framework APIs.</li>
           <li><code>gsap-core</code> + <code>gsap-scrolltrigger</code> + <code>gsap-react</code> — the three that actually apply. Not the whole suite.</li>
           <li>Build the reduced-motion path in the same pass, via <code>gsap.matchMedia()</code>. Not afterwards.</li>
@@ -1654,7 +1619,7 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
         <ol>
           <li><code>/impeccable audit</code> scoped to the changed files — a11y, performance, responsive, scored P0–P3.</li>
           <li><code>/review-animations</code> if the diff contains motion. It is manual-only, so it will not fire on its own.</li>
-          <li>Check the proposal, not just the code: does what was built match what was specified?</li>
+          <li>Check the pull request description, not just the code: does what was built match the plan it states?</li>
         </ol>
         <p class="why">The scoping matters. <code>audit</code> across a whole repo returns a wall of findings nobody reads; scoped to a diff it returns a review.</p>
       </div>
@@ -1700,76 +1665,52 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
         by whichever loaded first. These are the collisions worth knowing in advance.
       </p>
 
-      <h3>openspec vs superpowers — the real one</h3>
+      <h3>superpowers' planning skills vs where this project keeps its plans</h3>
 
-      <figure>
-        <div class="fig-frame">
-          <svg viewBox="0 0 950 300" role="img"
-               aria-label="Two parallel workflow chains. The OpenSpec chain runs explore, propose, apply, sync, archive. The superpowers chain runs brainstorming, writing-plans, subagent-driven-development, requesting-code-review, finishing-a-development-branch. The first two columns of each are marked as a collision zone where you must pick one. The last three columns are marked complementary.">
-            <!-- zone backgrounds -->
-            <rect class="svg-box-off" x="96" y="34" width="310" height="212" rx="6" />
-            <rect class="svg-box-off" x="418" y="34" width="524" height="212" rx="6" />
-            <text class="svg-lbl" x="251" y="54" text-anchor="middle">collision — pick one</text>
-            <text class="svg-lbl" x="680" y="54" text-anchor="middle">complementary — run both</text>
+      <p>
+        Superpowers' <code>brainstorming</code>, <code>writing-plans</code> and
+        <code>executing-plans</code> want to produce design and plan documents of their own.
+        This project already has a home for each kind of planning, and none of them is a
+        skill's output directory:
+      </p>
 
-            <!-- openspec chain -->
-            <text class="svg-lbl" x="8" y="120">openspec</text>
-            <rect class="svg-box-plan" x="110" y="96" width="132" height="40" rx="4" />
-            <text class="svg-s" x="176" y="121" text-anchor="middle">explore</text>
-            <rect class="svg-box-plan" x="258" y="96" width="132" height="40" rx="4" />
-            <text class="svg-s" x="324" y="121" text-anchor="middle">propose</text>
-            <rect class="svg-box-plan" x="432" y="96" width="150" height="40" rx="4" />
-            <text class="svg-s" x="507" y="121" text-anchor="middle">apply</text>
-            <rect class="svg-box-plan" x="600" y="96" width="150" height="40" rx="4" />
-            <text class="svg-s" x="675" y="121" text-anchor="middle">sync</text>
-            <rect class="svg-box-plan" x="768" y="96" width="150" height="40" rx="4" />
-            <text class="svg-s" x="843" y="121" text-anchor="middle">archive</text>
-
-            <line class="svg-line" x1="242" y1="116" x2="258" y2="116" />
-            <line class="svg-line" x1="390" y1="116" x2="432" y2="116" />
-            <line class="svg-line" x1="582" y1="116" x2="600" y2="116" />
-            <line class="svg-line" x1="750" y1="116" x2="768" y2="116" />
-
-            <!-- superpowers chain -->
-            <text class="svg-lbl" x="8" y="218">superpowers</text>
-            <rect class="svg-box" x="110" y="194" width="132" height="40" rx="4" />
-            <text class="svg-s" x="176" y="219" text-anchor="middle">brainstorming</text>
-            <rect class="svg-box" x="258" y="194" width="132" height="40" rx="4" />
-            <text class="svg-s" x="324" y="219" text-anchor="middle">writing-plans</text>
-            <rect class="svg-box" x="432" y="194" width="150" height="40" rx="4" />
-            <text class="svg-s" x="507" y="219" text-anchor="middle">TDD · subagents</text>
-            <rect class="svg-box" x="600" y="194" width="150" height="40" rx="4" />
-            <text class="svg-s" x="675" y="219" text-anchor="middle">code review</text>
-            <rect class="svg-box" x="768" y="194" width="150" height="40" rx="4" />
-            <text class="svg-s" x="843" y="219" text-anchor="middle">finish branch</text>
-
-            <line class="svg-line" x1="242" y1="214" x2="258" y2="214" />
-            <line class="svg-line" x1="390" y1="214" x2="432" y2="214" />
-            <line class="svg-line" x1="582" y1="214" x2="600" y2="214" />
-            <line class="svg-line" x1="750" y1="214" x2="768" y2="214" />
-
-            <!-- verdicts -->
-            <text class="svg-s" x="251" y="272" text-anchor="middle">same job · two vocabularies · two sets of documents</text>
-            <text class="svg-s" x="680" y="272" text-anchor="middle">OpenSpec tracks the artifacts, superpowers supplies the discipline</text>
-          </svg>
-        </div>
-        <figcaption>
-          Both suites want to own planning. Neither wants to own debugging, testing or review
-          gates — only superpowers does. That asymmetry is the basis of the ruling below.
-        </figcaption>
-      </figure>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>What you are writing down</th><th>Where it goes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The plan for one change</td>
+              <td>The pull request description</td>
+            </tr>
+            <tr>
+              <td>The plan for a redesign page, while the redesign runs</td>
+              <td><span class="path">docs/redesign/</span> — <span class="path">DIRECTION.md</span> for what and why, <span class="path">PROGRESS.md</span> for where it stands</td>
+            </tr>
+            <tr>
+              <td>A decision, or a change to one</td>
+              <td>A new ADR in <span class="path">docs/adr/</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div class="note key">
         <span class="note-label">The ruling</span>
         <p>
-          In a repository with OpenSpec configured, <strong>OpenSpec owns the planning
-          artifacts</strong> — it is the one whose output is committed, reviewed and readable
-          in three years, and its rules are injected from the project's own constitution.
-          Superpowers' <code>brainstorming</code>, <code>writing-plans</code> and
-          <code>executing-plans</code> are then redundant, and running both produces two sets
-          of design documents in two directories with no way to tell which one is current.
-          Its debugging, testing and problem-solving categories have no OpenSpec equivalent
-          and layer on top without conflict.
+          <strong>No skill owns the planning artifacts.</strong> Superpowers' planning skills
+          are optional helpers: use them to think a change through, then put what matters in
+          the pull request description, in <span class="path">docs/redesign/</span> or in an
+          ADR. A second set of plan documents in a second directory leaves a reviewer unable to
+          tell which one is current. Superpowers' debugging, testing and problem-solving
+          categories overlap with nothing and layer on top without conflict.
+        </p>
+        <p>
+          This reverses an earlier ruling. While the site was first built, in 2026, OpenSpec
+          owned the planning artifacts and superpowers' planning skills were redundant. The
+          team stopped using OpenSpec in December 2026;
+          <span class="path">openspec/</span> is kept as history and is not added to.
         </p>
       </div>
 
@@ -1805,9 +1746,9 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
       <div class="local">
         <span class="note-label">In this repo, in order</span>
         <ol>
-          <li><span class="path">openspec/config.yaml</span> — the constitution.</li>
           <li><span class="path">docs/adr/</span> — the decisions and why. <strong>Where anything disagrees with an ADR, the ADR wins.</strong></li>
           <li><span class="path">design/</span> — the system those decisions produce.</li>
+          <li><span class="path">docs/principles.md</span> — the non-negotiable rules on one page.</li>
           <li>Everything a skill says, including this page.</li>
         </ol>
       </div>
@@ -1816,7 +1757,7 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
         <span class="note-label">What an agent may not decide alone</span>
         <ul>
           <li>The stack. Settled in ADR 0001 and 0002, not open for renegotiation.</li>
-          <li>A third L1 motion route, or a second animation library. Both require their own ADR first.</li>
+          <li>A fourth L1 motion route, or a second animation library — three.js included. Both require their own ADR first.</li>
           <li>Any budget exception. A first-load cap is not raised because a skill noticed it would be convenient.</li>
           <li>Anything an ADR decided. If an ADR is wrong, supersede it with a new one — do not quietly diverge.</li>
         </ul>
@@ -1862,7 +1803,7 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
             <tr>
               <td><b>Hand-editing a vendored skill</b></td>
               <td>The edit diverges from the recorded hash and disappears at the next sync. You then debug behaviour that no longer exists on disk.</td>
-              <td>Record the override in a durable document — an ADR, the constitution, the design system.</td>
+              <td>Record the override in a durable document — an ADR or the design system.</td>
             </tr>
             <tr>
               <td><b>Re-litigating a settled override every session</b></td>
@@ -1916,14 +1857,14 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
               <td>Installs the skill plus its script bundle. Its hook is wired separately, per project, via <code>/impeccable hooks on</code>.</td>
             </tr>
             <tr>
-              <td><span class="sk">openspec</span></td>
-              <td><span class="path">npx openspec</span> (v1.9.0)</td>
-              <td>The CLI generates the skills and the <code>/opsx:*</code> slash commands into your harness directory.</td>
+              <td><span class="sk">threejs-*</span></td>
+              <td><span class="path">CloudAI-X/threejs-skills</span></td>
+              <td>Skills CLI, same as the first two. Thirteen skills. Not needed for this site — see §<a href="#threejs">8</a>.</td>
             </tr>
             <tr>
               <td><span class="sk">superpowers</span></td>
               <td><span class="path">obra/superpowers</span></td>
-              <td>Plugin install — see §<a href="#superpowers">7</a>. Not installed here.</td>
+              <td>Plugin install — see §<a href="#superpowers">7</a>. Optional.</td>
             </tr>
             <tr>
               <td><span class="sk">context7</span></td>
@@ -1965,9 +1906,10 @@ npx ctx7@latest docs /vercel/next.js "revalidateTag signature and arguments"</co
       repository.
     </p>
     <p>
-      Where this page disagrees with <span class="path">docs/adr/</span> or
-      <span class="path">openspec/config.yaml</span>, they win and this page has a bug.
-      Palette and type derive from <span class="path">design/tokens.md</span>, and there is no
+      Where this page disagrees with <span class="path">docs/adr/</span>,
+      <span class="path">design/</span> or <span class="path">docs/principles.md</span>, they
+      win and this page has a bug. This page keeps the palette
+      <span class="path">design/tokens.md</span> had during the 2026 build, and there is no
       orange anywhere on it — that is reserved for launch, live, upcoming and the primary call
       to action, and a routing document is none of those.
     </p>
