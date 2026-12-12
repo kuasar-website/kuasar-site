@@ -51,8 +51,9 @@ Rules that come with it:
   "KUASAR" in Anton is type, and is never used in place of the logo.
 - Both display faces are one weight each. Emphasis comes from size and space, not from bold.
 
-A specimen page with Turkish and English samples, and the alternatives below, is at
-`/en/redesign-preview` on the prototype branch.
+The specimen page with Turkish and English samples and the alternatives below was the
+`/en/redesign-preview` route of the Phase 1 prototype. The route was removed when the
+real home page replaced it; its screenshots are in `docs/redesign/screenshots/prototype/`.
 
 **Alternatives considered**
 

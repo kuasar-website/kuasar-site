@@ -5,9 +5,10 @@ Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) s
 
 - **Last updated:** 2026-12-12
 - **Phase:** 2 of 3 (foundation and the home page)
-- **Waiting on:** nothing from the owner for the build. One thing blocks publishing: the
-  `gh` command line on the working machine is signed in to an account without write access,
-  so nothing has been pushed, merged or opened as a pull request
+- **Waiting on:** the owner's review of the home page (Checkpoint 2, sent 2026-12-12).
+  Separately, one thing blocks publishing: the `gh` command line on the working machine is
+  signed in to an account without write access, so nothing has been pushed, merged or
+  opened as a pull request
 
 ## Done
 
@@ -38,12 +39,27 @@ Phase 2, on the branch `redesign/foundation` (local commits, not pushed):
   patches in `apps/web/public/missions/`.
 - `scripts/dev/mock-cms.mjs`: a stand-in CMS for local work, because the real one is nearly
   empty.
+- Home page finished and checked: the four hero stills, layout at 375, 768 and 1440 px in
+  Turkish and English, the phone menu, reduced motion and no-WebGL fallbacks, a production
+  build against the real CMS, and the hero and home tests rewritten for the new page.
+- Checkpoint 2 material in `docs/redesign/screenshots/checkpoint-2/` (ignored by git): six
+  full-page screenshots and two recordings.
 
-## In progress
+## Known and open
 
-- Home page: hero stills, a visual pass at 375, 768 and 1440 px in both languages, the
-  reduced-motion pass, and the tests that still describe the old hero and home
-  (`tests/hero/`, `tests/home/composition.test.mjs`).
+- **Lighthouse, mobile profile, production build, 2026-12-12:** performance 88 to 90 (one
+  run of 74), accessibility 100. Largest Contentful Paint is 3.1 to 4.6 s under Lighthouse's
+  simulated slow 4G, above the 2.5 s target. The About page, which has no hero, measures
+  3.1 s, so most of it is site-wide and not the quasar. Not yet root-caused; do it in the
+  closing pass. First Contentful Paint is 1.4 s and layout shift is 0.
+- Lighthouse's SEO failures are the unregistered domain: `robots.txt` still says `<DOMAIN>`
+  and canonical links are relative without `NEXT_PUBLIC_SITE_URL`.
+- Not measured on a real phone. The hero's slow-device fallback is written but has only
+  been exercised by turning WebGL off.
+- The Tier B suites for pages not yet redesigned (schedule, events, summit, news, alumni,
+  timeline, project platform) have not been run against the new shell.
+- `requiresSansHeading` in the missions code is a leftover of the old display face; remove
+  it when the Missions page is rebuilt.
 
 ## Not done yet in Phase 2
 
@@ -51,7 +67,6 @@ Phase 2, on the branch `redesign/foundation` (local commits, not pushed):
   the new hero merges. All approved by the owner; all wait on the `gh` account.
 - Push `redesign/foundation` and open its pull request (it must include the
   `chore/ignore-agent-tooling` commit).
-- Checkpoint 2: screenshots and a screen recording of the home page.
 
 ## Decisions made so far
 
@@ -79,8 +94,9 @@ The first block was approved at Checkpoint 1. The second was decided by the owne
 
 ## Next
 
-1. Finish and verify the home page, then Checkpoint 2.
-2. Phase 3 as listed in [DIRECTION.md](DIRECTION.md#plan).
+1. Owner approves or changes the home page (Checkpoint 2).
+2. Phase 3 as listed in [DIRECTION.md](DIRECTION.md#plan), one branch and pull request per
+   page.
 
 ## How to reproduce things
 
@@ -96,9 +112,11 @@ The first block was approved at Checkpoint 1. The second was decided by the owne
   render.
 - **Site artwork:** `node scripts/brand/build-artwork.mjs <assets folder>` exports the
   patches and marks; `node scripts/brand/build-starfield.mjs` writes the starfield.
-- **Hero stills:** the four images in `apps/web/public/hero/` are screenshots of the home
-  page with `?still=0&bare` and `?still=1&bare`, taken from a production build at a wide
-  and a tall size.
+- **Hero stills:** `node scripts/brand/build-hero-stills.mjs http://localhost:3101` against
+  a running production build. See `apps/web/components/hero/README.md`.
+- **Hero tests:** `npm ci --prefix tests/hero`, install Chromium and Firefox for Playwright,
+  then `npm --prefix tests/hero test`. This writes `test-results/`, which git and stylelint
+  ignore.
 - **Screenshots:** headless Chrome. It will not open a window narrower than 500 px, so the
   375 px shots load the page in a 375 px frame and crop. `--disable-gpu` turns WebGL off,
   which is how the no-WebGL fallback is checked.

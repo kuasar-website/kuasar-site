@@ -65,6 +65,10 @@ At the 120px minimum width that is ~34px of untouched space around it. The viewB
 about 15 units of incidental padding, which is nowhere near enough — clear space has to come
 from layout, not from the asset.
 
+**One exception: the home hero.** There the wordmark is set large with the association's
+name directly beneath it as a single lockup, and the left clear space is the page gutter.
+Nothing else may sit that close. See `apps/web/components/hero/README.md`.
+
 Rules:
 
 - **Clear space** on all sides equal to the height of the K. Nothing enters it.
