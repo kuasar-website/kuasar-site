@@ -5,7 +5,7 @@ agent tool, since the vendored skills can be deployed to any of them.
 
 This file **points**. It does not restate decisions, because two copies of a decision drift
 apart and nobody can tell which one is current. If you are about to write a rule here, ask
-whether it belongs in `openspec/config.yaml`, `docs/adr/` or `design/` instead. It almost
+whether it belongs in `docs/adr/`, `design/` or `docs/principles.md` instead. It almost
 always does.
 
 ## What this is
@@ -20,15 +20,13 @@ unusual choices in this repository.
 
 ## Authority
 
-1. `openspec/config.yaml` — the project constitution. Injected into every generated OpenSpec
-   artifact, so it is deliberately short: rules and pointers only.
-2. `docs/adr/` — the decisions and, more importantly, why they were made.
-3. `design/` — the design system those decisions produce.
+1. `docs/adr/` — the decisions and, more importantly, why they were made.
+2. `design/` — the design system those decisions produce.
+3. `docs/principles.md` — the short list of rules that are not open for negotiation, each
+   with a pointer to the ADR or design document that argues it.
 
-**Where any document disagrees with `docs/adr/`, the ADRs win.** Several decisions were
-changed deliberately during the bootstrap; the ADRs are where those changes landed.
-
-Never create `openspec/project.md`. The constitution lives in `openspec/config.yaml`.
+**Where any document disagrees with `docs/adr/`, the ADRs win.** A later ADR that supersedes
+or amends an earlier one wins over it; the earlier one is left in place and marked.
 
 ## Repository state
 
@@ -37,14 +35,9 @@ workspace member with its own `package.json`. Do not assume which workspaces exi
 commands they expose — read the actual `package.json` files (root and per-workspace) rather
 than trusting a description here; they change independently of this file.
 
-The stack is settled and is not open for renegotiation. It is recorded in the `context:` key
-of `openspec/config.yaml` and argued in [docs/adr/0001-stack.md](docs/adr/0001-stack.md) and
+The stack is settled and is not open for renegotiation. It is argued in
+[docs/adr/0001-stack.md](docs/adr/0001-stack.md) and
 [docs/adr/0002-cms.md](docs/adr/0002-cms.md). Read those before proposing a change to it.
-
-`openspec/changes/`, `openspec/changes/archive/` and `openspec/specs/` hold whatever work is
-currently active or already archived — do not assume any of them are empty. Run
-`npx @fission-ai/openspec@1.9.0 list` or `npx @fission-ai/openspec@1.9.0 list --specs` to see
-the current state directly rather than relying on a snapshot written here.
 
 ## The documents
 
@@ -52,13 +45,17 @@ Read the one that covers your task. Do not summarise them back into this file.
 
 | File | Decides |
 | --- | --- |
-| [docs/workflow.html](docs/workflow.html) | How work moves through this repository: the OpenSpec command sequence, review, CI, and the team's conventions. Process only — it decides nothing |
+| [docs/workflow.html](docs/workflow.html) | How work moves through this repository: the pull-request loop, review, CI, and the team's conventions. Process only — it decides nothing |
 | [docs/agent-skills.html](docs/agent-skills.html) | Which installed skill owns which question, and where two of them collide. Routing only — it decides nothing |
 | [docs/adr/0001-stack.md](docs/adr/0001-stack.md) | Framework, hosting, rendering rule, client-derived time state, repo layout, analytics |
 | [docs/adr/0002-cms.md](docs/adr/0002-cms.md) | CMS, database, media, backups, the git/CMS content split, KVKK debt |
-| [docs/adr/0003-motion-stack.md](docs/adr/0003-motion-stack.md) | Which animations may use a library and which may not |
-| [docs/adr/0004-verification.md](docs/adr/0004-verification.md) | What CI checks and what it deliberately does not |
+| [docs/adr/0003-motion-stack.md](docs/adr/0003-motion-stack.md) | Which animations may use a library and which may not. Superseded by 0006; kept for its reasoning |
+| [docs/adr/0004-verification.md](docs/adr/0004-verification.md) | What CI checks and what it deliberately does not. Amended by 0005 and 0006 |
 | [docs/adr/0005-repository-visibility.md](docs/adr/0005-repository-visibility.md) | Why the repository is public, and what that costs. Amends 0004 |
+| [docs/adr/0006-motion-and-budgets.md](docs/adr/0006-motion-and-budgets.md) | The three signature routes, what each may load, and the weight limits. Supersedes 0003, amends 0004 |
+| [docs/adr/0007-design-system-and-site-artwork.md](docs/adr/0007-design-system-and-site-artwork.md) | Typefaces, where the palette comes from, which artwork may be committed, individually designed mission pages |
+| [docs/principles.md](docs/principles.md) | Nothing new. The non-negotiable rules on one page, each pointing at the document that argues it |
+| [docs/redesign/](docs/redesign/) | The December 2026 redesign: `AUDIT.md` (what existed and why it fell short), `DIRECTION.md` (what was chosen and why), `PROGRESS.md` (what is done and what is next) |
 | [docs/ops/cms-runbook.md](docs/ops/cms-runbook.md) | Operating and restoring the CMS and media |
 | [docs/HANDOVER.md](docs/HANDOVER.md) | Accounts, domain, deploys, backups, inheriting the project |
 | [design/tokens.md](design/tokens.md) | Colour, spacing, type scale, breakpoints, motion primitives |
@@ -69,28 +66,23 @@ Read the one that covers your task. Do not summarise them back into this file.
 
 ## Unresolved, on purpose
 
-- **One `ASSUMPTION:` line**, in `design/tokens.md` as of 2026-08-16: the palette was
-  invented because no brand colours existed, and it closes when real ones do. Everything
-  else was resolved. Find it with `grep -rn "ASSUMPTION:" docs design openspec`. If your
-  work resolves or invalidates one, correct the document rather than letting it drift.
 - **`<DOMAIN>` is a placeholder** in `docs/HANDOVER.md`, `docs/adr/0001-stack.md`,
-  `docs/adr/0002-cms.md` and `docs/ops/cms-runbook.md`. The domain is not registered. Replace
-  every occurrence once it is — see the runbook, step 1.
+  `docs/adr/0002-cms.md`, `docs/ops/cms-runbook.md`, `design/content-model.md` and
+  `design/i18n.md`. The domain is not registered. Replace every occurrence once it is — see
+  the runbook, step 1. Find them with `grep -rn "<DOMAIN>" docs design`.
 
-## OpenSpec workflow
+## How work moves
 
-Configured for spec-driven development via the `openspec` CLI (v1.9.0, `npx openspec`).
-`openspec/config.yaml` sets `schema: spec-driven` and carries per-artifact `rules:` that are
-injected at generation time — read them before writing a proposal, they are requirements, not
-suggestions.
+Branch → a small pull request with the template filled in → one review and green checks.
+The detail is in [docs/workflow.html](docs/workflow.html).
 
-Feature work flows through the skills rather than going straight to code:
-
-`openspec-explore` (think through the problem) → `openspec-propose` (proposal + design + delta
-specs + tasks) → `openspec-apply-change` (implement) → `openspec-sync-specs` (fold deltas into
-main specs) → `openspec-archive-change`
-
-`openspec-update-change` revises a change's artifacts in place; it never edits code.
+- A change that contradicts an ADR starts with a new ADR that supersedes it. Do not edit an
+  accepted ADR to match, and do not quietly diverge.
+- `openspec/` is history. The site was first built with OpenSpec in 2026 and the team
+  stopped using it in December 2026. Do not add to it — see
+  [openspec/README.md](openspec/README.md).
+- The redesign's record is [docs/redesign/](docs/redesign/). While the redesign runs,
+  `PROGRESS.md` there says where the work stands.
 
 ## Agent tooling is not in this repository
 
@@ -103,7 +95,8 @@ Two consequences worth knowing:
 - Vendored skills come from `emilkowalski/skill` (design engineering, animation, Sonner,
   Apple-style motion) and `greensock/gsap-skills` (GSAP core, timeline, ScrollTrigger,
   plugins, framework integration). The heavy motion-skill selection reflects what this project
-  is: an animation-forward marketing site. **Never hand-edit files under a `skills/`
+  is: an animation-forward marketing site. three.js skills may also be installed; the site
+  does not use three.js, so they do not apply here. **Never hand-edit files under a `skills/`
   directory** — edits diverge from the recorded hash and are lost on the next sync.
 - If the impeccable design checker is installed locally, UI edits are automatically critiqued
   via editor hooks and the feedback arrives as hook output. It shells out to `node`; without
@@ -116,6 +109,9 @@ Two consequences worth knowing:
 - `gsap-skills` is the authority for GSAP. `emilkowalski/skill` governs **interface** motion
   only, never narrative motion. The two motion budgets stay separate — see
   [design/motion.md](design/motion.md).
-- Inter is a deliberate override of impeccable's font guidance, justified by Turkish glyph
-  coverage and recorded in [design/brand.md](design/brand.md). Do not re-open it on every
-  critique run.
+- GSAP may be imported only on the Missions and Timeline routes. The home hero is a
+  hand-written WebGL shader with no library. three.js is not used: the hero is one object,
+  which a few kilobytes of shader draw and three.js would spend about 150 KB on. See
+  [docs/adr/0006-motion-and-budgets.md](docs/adr/0006-motion-and-budgets.md).
+- Inter is the body face on purpose, recorded in [design/brand.md](design/brand.md). Do not
+  re-open it on every critique run.

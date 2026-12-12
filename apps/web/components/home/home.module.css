@@ -1,0 +1,562 @@
+/* Home page sections. Shared section chrome is in components/ui/section.module.css. */
+
+.more {
+  margin: 2.5rem 0 0;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.empty {
+  margin: 3rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+/* ── Mission & Vision ───────────────────────────────────────────────────── */
+
+.vision {
+  display: grid;
+  gap: 2rem;
+  margin-block-start: 3rem;
+}
+
+.vision p {
+  max-inline-size: 34rem;
+  margin: 0 0 1.5rem;
+}
+
+.vision .statement {
+  max-inline-size: 22ch;
+  color: var(--color-ink);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  padding: 0;
+  margin: 3rem 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  list-style: none;
+}
+
+.words li {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.words li + li::before {
+  inline-size: clamp(1.5rem, 7vw, 6rem);
+  block-size: 1px;
+  content: "";
+  background: var(--color-border-strong);
+}
+
+/* Three wide words do not fit one phone line; there they stack without the rules. */
+@media (width < 40rem) {
+  .words {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .words li + li::before {
+    display: none;
+  }
+}
+
+/* ── Schedule ───────────────────────────────────────────────────────────── */
+
+.agenda,
+.talks,
+.rows {
+  padding: 0;
+  border-block-start: 1px solid var(--color-border);
+  margin: 3rem 0 0;
+  list-style: none;
+}
+
+.agenda li {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.25rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.agenda time,
+.agenda-type,
+.agenda-place {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.agenda-type {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* The dot repeats the event type's calendar colour; the label carries the meaning. */
+.agenda-type::before {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  content: "";
+  background: var(--color-event-other);
+}
+
+.agenda-type[data-type="talk"]::before {
+  background: var(--color-event-talk);
+}
+
+.agenda-type[data-type="screening"]::before {
+  background: var(--color-event-screening);
+}
+
+.agenda-type[data-type="summit"]::before {
+  background: var(--color-event-summit);
+}
+
+.agenda-type[data-type="workshop"]::before {
+  background: var(--color-event-workshop);
+}
+
+.agenda strong {
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+/* ── Galactic Summit: a different room in the same building ─────────────── */
+
+.summit {
+  counter-increment: section;
+  margin-block: var(--space-section-tight);
+  background: var(--color-summit-night);
+}
+
+.summit-inner {
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
+  padding-block: 4rem;
+  margin-inline: auto;
+}
+
+.summit-label {
+  display: flex;
+  gap: 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid color-mix(in oklch, var(--color-ink) 22%, transparent);
+  margin: 0;
+  color: var(--color-ink-body);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.summit-label span::before {
+  content: counter(section, decimal-leading-zero);
+}
+
+.summit-label span {
+  color: var(--color-summit-gold);
+}
+
+.summit-body {
+  display: grid;
+  gap: 2.5rem;
+  margin-block: 2.5rem;
+}
+
+/* The Summit lockup, drawn from its shape so it takes the ink colour. */
+.summit-logo {
+  display: block;
+  inline-size: min(100%, 22rem);
+  aspect-ratio: 1100 / 756;
+  background: var(--color-ink);
+  mask: url("/brand/galactic-summit-26.webp") left center / contain no-repeat;
+}
+
+.summit-title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.summit-statement {
+  max-inline-size: 30rem;
+  margin: 1.5rem 0 0;
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  line-height: 1.35;
+}
+
+.summit-facts {
+  display: grid;
+  gap: 2rem;
+  align-content: end;
+  margin: 0;
+}
+
+.summit-facts dt {
+  color: var(--color-summit-gold);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.summit-facts dd {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+/* ── Missions: archive rows ─────────────────────────────────────────────── */
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding-block: 1.75rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.patch {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.row-name {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.2vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.row-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole row is the link's target. */
+.row-name a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.row-name a:focus-visible {
+  outline: none;
+}
+
+.row:has(a:focus-visible) {
+  outline: 2px solid var(--color-orbit-400);
+  outline-offset: 0.25rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column: 1 / -1;
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0.375rem 0 0;
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+}
+
+.row-arrow {
+  display: none;
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+/* ── Events: the latest Stellar Talk ────────────────────────────────────── */
+
+.talk {
+  display: grid;
+  gap: 2rem;
+  margin-block-start: 3rem;
+}
+
+.portrait {
+  max-inline-size: 28rem;
+  overflow: hidden;
+  background: var(--color-surface-raised);
+}
+
+.speaker {
+  margin: 1rem 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.talk-title {
+  margin: 1rem 0 0;
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  line-height: 1.35;
+}
+
+.insight {
+  max-inline-size: 34rem;
+  margin: 1.25rem 0 0;
+}
+
+.list-title {
+  margin: 4rem 0 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.talks {
+  margin-block-start: 1rem;
+}
+
+.talks li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding-block: 1.125rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.talks li > span:first-child {
+  grid-row: span 3;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  line-height: 1.9;
+}
+
+.talks strong {
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.talks time {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* ── Projects ───────────────────────────────────────────────────────────── */
+
+.projects {
+  display: grid;
+  gap: 2.5rem;
+  padding: 0;
+  margin: 3rem 0 0;
+  list-style: none;
+}
+
+.projects li {
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.projects h3 {
+  margin: 0.75rem 0 0;
+  color: var(--color-ink);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.summary {
+  margin: 0.75rem 0 0;
+}
+
+/* ── Timeline and Connect ───────────────────────────────────────────────── */
+
+.timeline {
+  margin-block-start: 3rem;
+}
+
+.connect {
+  display: grid;
+  gap: 3rem;
+  margin-block-start: 3rem;
+}
+
+.connect p {
+  max-inline-size: 26rem;
+  margin: 0.75rem 0 1.5rem;
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  line-height: 1.35;
+}
+
+/* ── Wider screens ──────────────────────────────────────────────────────── */
+
+@media (width >= 48rem) {
+  .vision,
+  .connect,
+  .summit-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+
+  .agenda li {
+    grid-template-columns: 9.5rem 7rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .agenda-place {
+    grid-column: 3;
+  }
+
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .talk {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 2.5rem;
+    align-items: end;
+  }
+
+  .talks li {
+    grid-template-columns: 3rem minmax(0, 14rem) minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  .talks li > span:first-child {
+    grid-row: auto;
+  }
+
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem 4rem;
+  }
+
+  .summit-inner {
+    padding-block: 5.5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  /* One set of columns for the whole list, so the facts line up from row to row. */
+  .rows {
+    display: grid;
+    grid-template-columns: 11rem max-content minmax(0, 1fr) auto;
+    column-gap: 2.5rem;
+  }
+
+  .row {
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    padding-block: 2.25rem;
+  }
+
+  .projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .agenda li {
+    grid-template-columns: 11rem 7rem minmax(0, 1fr) minmax(0, 14rem);
+  }
+
+  .agenda-place {
+    grid-column: auto;
+  }
+
+  .talk {
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .row-name {
+    white-space: nowrap;
+  }
+
+  .facts {
+    grid-template-columns: 5rem minmax(0, 1fr) 7rem;
+    grid-column: auto;
+    justify-self: end;
+    inline-size: min(100%, 34rem);
+  }
+
+  .row-arrow {
+    display: block;
+  }
+}
+
+/* ── Pointer and motion preferences ─────────────────────────────────────── */
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .patch {
+    transform: rotate(-4deg) scale(1.04);
+  }
+
+  .row:hover .row-arrow {
+    transform: translateX(0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patch,
+  .row-arrow {
+    transition-duration: var(--duration-instant);
+  }
+
+  .row:hover .patch,
+  .row:hover .row-arrow {
+    transform: none;
+  }
+}

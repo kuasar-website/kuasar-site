@@ -11,9 +11,10 @@ site being credible.
 
 ## Status
 
-`apps/web` is scaffolded and buildable. `apps/cms` does not exist yet. Do not treat this
-section as an inventory of what runs — check `apps/web/package.json` (and, once it exists,
-`apps/cms/package.json`) for what actually works today.
+Both workspaces exist and run: `apps/web` (the site) and `apps/cms` (Strapi). A redesign of
+the site started in December 2026; its record is in [docs/redesign/](docs/redesign/). Do not
+treat this section as an inventory of what runs — check the root `package.json`,
+`apps/web/package.json` and `apps/cms/package.json` for what actually works today.
 
 ## Stack
 
@@ -25,9 +26,6 @@ workspaces, Node 24 LTS.
 
 ## Running it locally
 
-`apps/web`'s commands below are real. `apps/cms` does not exist yet, so its command will not
-work until that workspace is scaffolded.
-
 Requires Node 24 LTS; npm comes with it.
 
 ```bash
@@ -36,22 +34,38 @@ npm run dev -w apps/web      # site   → http://localhost:3000
 npm run develop -w apps/cms  # Strapi → http://localhost:1337/admin
 ```
 
-The site needs environment variables to reach Strapi: copy `apps/web/.env.example` to
-`.env.local` and fill it. Secrets live in the Vercel and DigitalOcean dashboards, never in this
-repository.
+The CMS has an environment template: copy `apps/cms/.env.example` to `apps/cms/.env` and
+fill it.
+
+The site has no template. It builds and runs with no variables set; the CMS-backed pages are
+then empty. To connect it, create `apps/web/.env.local` with the ones you need:
+
+| Variable | Used for |
+| --- | --- |
+| `STRAPI_URL` | Where the site reads CMS content from, at build and revalidation. Without it CMS-backed pages show no records; a production build on Vercel fails instead |
+| `STRAPI_API_TOKEN` | Read token sent with those requests |
+| `NEXT_PUBLIC_SITE_URL` | The public address, used in canonical links, the sitemap and `robots.txt` |
+| `REVALIDATE_SECRET` | Shared secret for the publish webhook (`/api/revalidate`) |
+| `PREVIEW_SECRET`, `STRAPI_PREVIEW_TOKEN` | Editor preview of drafts (`/api/preview`) |
+
+What each secret must match on the other side is in
+[docs/ops/cms-runbook.md](docs/ops/cms-runbook.md). Secrets live in the Vercel and
+DigitalOcean dashboards, never in this repository.
 
 ## Layout
 
 ```
-apps/web/            Next.js site → Vercel                (scaffolded)
-  └ public/brand/    Wordmark SVG                         (committed)
-apps/cms/            Strapi CMS → DigitalOcean            (planned)
-content/missions/    Mission content, in git              (planned)
-content/timeline/    Timeline entries, in git             (planned)
+apps/web/            Next.js site → Vercel
+  └ public/          Site artwork, small files only       (ADR 0007)
+apps/cms/            Strapi CMS → DigitalOcean
+content/missions/    Mission content, in git              (no entries committed yet)
+content/timeline/    Timeline entries, in git             (no entries committed yet)
 design/              Design system: tokens, motion, content model, i18n, brand
 docs/adr/            Architecture decisions and why they were made
+docs/principles.md   The non-negotiable rules on one page
+docs/redesign/       The December 2026 redesign: audit, direction, progress
 docs/ops/            Runbook
-openspec/            Spec-driven workflow; config.yaml is the project constitution
+openspec/            History: the 2026 build used OpenSpec. Frozen, do not add to it
 ```
 
 Agent tooling (`.agents/`, `.claude/`, `.impeccable/`) is gitignored — install it yourself if
@@ -60,8 +74,10 @@ you want it. A fresh clone having none of it is intentional.
 ## Where to read next
 
 - **[docs/workflow.html](docs/workflow.html)** — start here if you are contributing. How work
-  moves through this repository: which command to run, in what order, and what happens after
-  your pull request is merged.
+  moves through this repository: branch, pull request, review, checks, and the team's
+  conventions.
+- **[docs/principles.md](docs/principles.md)** — the rules that are not open for
+  negotiation, on one page.
 - **[docs/HANDOVER.md](docs/HANDOVER.md)** — start here if you have just inherited this
   project. Accounts, domain, deploys, backups.
 - **[docs/adr/](docs/adr/)** — the decisions and the reasoning behind them. Read the relevant
@@ -70,7 +86,7 @@ you want it. A fresh clone having none of it is intentional.
 
 Three things that look like bugs and are not: dates are computed in the browser rather than
 on the server ([0001](docs/adr/0001-stack.md)), most of the site is forbidden from using the
-animation library ([0003](docs/adr/0003-motion-stack.md)), and this repository is public on
+animation library ([0006](docs/adr/0006-motion-and-budgets.md)), and this repository is public on
 purpose — it is what makes branch protection and unlimited CI free
 ([0005](docs/adr/0005-repository-visibility.md)). All three are deliberate.
 
@@ -81,4 +97,8 @@ or sponsor happens in the CMS, and missions and the timeline are edited as files
 repository. If adding a record seems to require editing a component or a layout, that is a
 design defect worth reporting.
 
-Feature work flows through the OpenSpec workflow described in [CLAUDE.md](CLAUDE.md).
+Work moves through pull requests: branch, open a small pull request with the template filled
+in, get one review and green checks. The steps and conventions are in
+[docs/workflow.html](docs/workflow.html). A change that contradicts an ADR starts with a new
+ADR that supersedes it. The exception to "content is data" is a mission page, which may be
+individually designed ([0007](docs/adr/0007-design-system-and-site-artwork.md)).

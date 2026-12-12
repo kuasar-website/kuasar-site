@@ -130,8 +130,15 @@ const LOCALE_ROOT_SEGMENTS = new Set(["en", "tr", "[locale]"]);
  * be one path segment.
  */
 export function matchRouteBudgetKey(route) {
-  if (route === "/[locale]/timeline" || /^\/[^/]+\/timeline$/.test(route)) {
+  // Both locales of a signature route use that route's budget
+  // (docs/adr/0006-motion-and-budgets.md).
+  if (/^\/[^/]+\/(timeline|zaman-cizelgesi)$/.test(route)) {
     return "timeline";
+  }
+
+  // The missions archive is served by the dynamic [section] segment.
+  if (/^\/[^/]+\/(\[section\]|missions|gorevler)$/.test(route)) {
+    return "missions";
   }
 
   const homeMatch = /^\/([^/]+)$/.exec(route);
@@ -325,7 +332,7 @@ export function runBudgetCheck({
 
       let deferred = null;
 
-      if (budgetKey === "home" || budgetKey === "timeline") {
+      if (budgetKey !== "default") {
         const deferredMeasurement = measureDeferred(routeEntry, chunksBaseDir);
 
         deferred = {

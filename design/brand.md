@@ -2,13 +2,14 @@
 
 Voice, wordmark, typography, photography.
 
-- **Last updated:** 2026-08-15
-- **Related:** [tokens.md](tokens.md), [motion.md](motion.md), [i18n.md](i18n.md)
+- **Last updated:** 2026-12-11
+- **Related:** [tokens.md](tokens.md), [motion.md](motion.md), [i18n.md](i18n.md),
+  [../docs/adr/0007-design-system-and-site-artwork.md](../docs/adr/0007-design-system-and-site-artwork.md)
 
 ## Voice
 
-KUASAR is a student team that builds rockets and flies them at TEKNOFEST and the Spaceport
-America Cup. The voice follows from that: **specific, plain, and unembarrassed about being
+KUASAR is a student team that has built rockets since 2022 and flies them at TEKNOFEST and
+the Spaceport America Cup. The voice follows from that: **specific, plain, and unembarrassed about being
 students.**
 
 - **Lead with facts.** "Apogee 3,048 m, Spaceport America Cup 2025" beats "pushing the
@@ -32,8 +33,9 @@ credible, which is the same thing as the above.
 
 The wordmark is committed at **`apps/web/public/brand/kuasar-wordmark.svg`**, so a fresh
 clone has it. Next.js serves `public/` from the root, so its URL is
-`/brand/kuasar-wordmark.svg`. It is the only file under `apps/web/` — the workspace itself
-is not scaffolded yet.
+`/brand/kuasar-wordmark.svg`. It is site artwork: a small file that is part of the design
+and is allowed in git by [ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md),
+alongside the other marks listed under [Other marks](#other-marks) below.
 
 ### It inherits colour. Never hardcode a fill.
 
@@ -42,7 +44,7 @@ the CSS `color` of whatever contains it. Set that to `--color-ink` on dark and
 `--color-ink-inverted` on light, per the rules below.
 
 **This is load-bearing rather than tidy.** The delivered vector was `fill="black"`, and this
-site's canvas is dark navy through near-black — a black wordmark on it is not "slightly low
+site's canvas is indigo through near-black — a black wordmark on it is not "slightly low
 contrast", it is invisible. The failure would have appeared the first time the logo was
 placed in the hero and looked like a broken asset path rather than a colour bug. If anyone
 re-exports from the design tool, **re-apply `currentColor` before committing**; design tools
@@ -63,6 +65,11 @@ At the 120px minimum width that is ~34px of untouched space around it. The viewB
 about 15 units of incidental padding, which is nowhere near enough — clear space has to come
 from layout, not from the asset.
 
+**The home hero does not use the wordmark.** Its title is the word KUASAR set in Anton,
+with the association's name beneath it; the wordmark is in the site header on the same
+screen. Decided with the team on 2026-12-12: the logo twice on one screen was redundant,
+and type can be animated letter by letter. See `apps/web/components/hero/README.md`.
+
 Rules:
 
 - **Clear space** on all sides equal to the height of the K. Nothing enters it.
@@ -71,107 +78,125 @@ Rules:
 - **The wordmark is one colour**: `--color-ink` on dark, `--color-ink-inverted` on light.
 - **Never** stretch, rotate, recolour to an accent, outline, add a shadow, or place it on
   a busy photograph without a scrim.
-- **Do not re-typeset it.** The wordmark is artwork, not text set in the display face.
+- **Do not re-typeset it.** The wordmark is artwork, not text set in the headline face.
   Where a heading needs to read "KUASAR," that is type; where the logo appears, that is
-  the asset.
+  the asset. A heading in Anton is never used in place of the logo, however close it looks.
 
-The home hero uses the wordmark large and bold on the left, with "Koç University
-Association of Space & Rocketry" beneath it ([motion.md](motion.md)).
+The home hero has the title KUASAR large and bold on the left, as type, with "Koç
+University Association of Space & Rocketry" beneath it ([motion.md](motion.md)).
 
 There is **no university approval process** for the wordmark and no university brand rules
 to satisfy — this site is independent of Koç University's infrastructure and identity.
 
+### Other marks
+
+Two more marks ship with the site. Both are site artwork under `apps/web/public/brand/`
+([ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md)); their originals stay in
+the team's archive, not in the repository.
+
+- **The Koçbaşı (ram) mark** is `kocbası-sticker3` from the team's assets: the angular ram
+  with the flame. It is shown **small**, and **only in Koç burgundy
+  (`--color-koc-burgundy`) or ink**. It is the only place that burgundy appears.
+- **The Galactic Summit logo** is the "KU Galactic Summit '26" lockup
+  (`galactic-summit-logo` in the team's assets).
+
+Like the wordmark, both are artwork, not type.
+
 ## Typography
 
-Two tiers. **Display: Orbitron. Body: Inter.**
+Three faces, each with one job
+([ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md)):
 
-The display face is used **only** for large headings and short labels. **Never for
-paragraph text** — Orbitron is a geometric display face and becomes unreadable at body
-sizes and body lengths.
+| Role | Face | Token | Used for |
+| --- | --- | --- | --- |
+| Headline | **Anton** | `--font-display` | Large headings, uppercase, 40px and larger |
+| Label | **Michroma** | `--font-label` | Short uppercase labels: section numbers, mission designations, captions of facts. A few words at most, never below 11px |
+| Body | **Inter** | `--font-sans` | Everything else, including navigation and buttons |
 
-### The Turkish glyph restriction — a correctness rule, not a style rule
+**Why two display faces.** The brief asked for a display face close to the KUASAR and
+Galactic Summit logos. The two logos are opposites in proportion: the wordmark is heavy and
+condensed, the Summit lockup is wide and squared. Anton is the style of the wordmark, and
+the face the team's own all-missions poster is set in. Michroma is the style of the Summit
+lockup: the Microgramma family that real spaceflight hardware is labelled in.
 
-**Orbitron does not cover the full Turkish alphabet.** Verified 2026-08-16 against Google
-Fonts' coverage metadata for Orbitron v35, not inferred: the family ships **one** subset,
-`latin`, and there is no `latin-ext` variant to request. Five Turkish characters are simply
-absent from the font.
+Rules:
 
-| Characters | Codepoints | Status |
-| --- | --- | --- |
-| `ç Ç ö Ö ü Ü` | U+00E7 U+00C7 U+00F6 U+00D6 U+00FC U+00DC | **Safe** — Latin-1 Supplement |
-| `ı` | U+0131 | **Safe** — explicitly in Orbitron's `latin` subset |
-| `ğ Ğ ş Ş İ` | U+011F U+011E U+015F U+015E U+0130 | **Missing** — not in the font at all |
+- **Neither display face is ever used for paragraph text.**
+- **Each display face has one weight.** Emphasis comes from size and space, not from bold.
+- **Both locales use the same faces.** Anton, Michroma and Inter all cover the full Turkish
+  alphabet, including `ğ Ğ ş Ş İ ı`. A Turkish heading is never set in a different face
+  from its English counterpart.
 
-> **Any heading or label containing `ğ Ğ ş Ş İ` is set in Inter, not Orbitron.**
+### Casing: uppercase in CSS, never in the text
 
-**Note that `ı` is safe and is deliberately not in that list.** Dotless i is part of the
-standard `latin` subset, so `Bize Katıl` and `Hakkımızda` render correctly in Orbitron. An
-earlier draft of this document listed six at-risk characters; it was wrong about this one,
-and over-applying the rule costs display-face presence for no reason.
+Headlines and labels are uppercase. **The uppercase is applied with
+`text-transform: uppercase`, under the correct `lang`, and never typed into the content or
+produced in JavaScript.**
 
-A fallback glyph mid-word at 64px is unmissable, and it is **the Turkish half of the site
-that will break while the English half is the half that gets tested.** Record it as a
-rule rather than relying on it being noticed.
+This is a correctness rule, not a style rule. Turkish has two letters where English has one:
+`i` capitalises to `İ` and `ı` capitalises to `I`. The browser does this correctly only when
+the text sits under `lang="tr"`. JavaScript's `toUpperCase()` and capitals typed by hand do
+not, and the result is a misspelt Turkish word at headline size.
 
-**How this was checked, and how to re-check it** if the font is ever updated or swapped:
+The other half of the rule: **English text inside a Turkish page carries `lang="en"`.** A
+mission name or the association's English title would otherwise be given Turkish capitals
+(`Mission` would become `MİSSİON`).
 
-```bash
-curl -s "https://fonts.google.com/metadata/fonts/Orbitron" | head -c 400
-```
+It is **the Turkish half of the site that will break while the English half is the half
+that gets tested.** That is why this is written down.
 
-The `coverage.latin` list is decimal codepoints. `305` is `ı`; `286/287` (`Ğ ğ`),
-`350/351` (`Ş ş`) and `304` (`İ`) are absent. If a future version adds them, delete this
-section rather than keeping a rule that no longer applies.
+To re-check coverage after a font update, see the command in
+[ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md), decision 1.
 
 ### Navigation is set in Inter, in both locales
 
-**The reason is legibility, not glyph coverage.** That distinction matters, because the
-glyph argument that used to sit here does not hold.
+**The reason is legibility.** Navigation labels sit at 14–16px, which is body-size
+territory, not heading territory. Anton is for 40px and up, and Michroma is for labels of a
+few words, not for a row of links a visitor has to scan. So the navbar is Inter, and the
+display faces are kept for section headings and the hero — where they have more effect
+anyway.
 
-Every Turkish navigation label is in fact safe in Orbitron — **Hakkımızda, Takvim,
-Görevler, Etkinlikler, Proje Platformu, Mezunlar, Bize Katıl, Duyurular** contain only `ö`, `ı`
-and ASCII, all of which the font covers. The navbar never trips the restriction above.
-
-The real argument is the one this document already makes about the display face: Orbitron
-is geometric and **becomes unreadable at body sizes**. Navigation labels sit at 14–16px,
-which is body-size territory, not heading territory. So the navbar is Inter because small
-Orbitron is hard to read, and the display face is reserved for section headings and the
-hero — where it has more effect anyway.
-
-Two consequences worth keeping:
-
-- **Both locales match.** Whatever the reason, setting the navbar per-label would mean the
-  typeface changing when a visitor switches language, which reads as a bug rather than as
-  a design.
-- **The nav is immune to a future label that would trip the rule.** `İletişim` — Connect
-  Us — contains both `İ` and `ş` and would break in Orbitron. Because the navbar is Inter
-  unconditionally, adding it later cannot introduce the failure.
+**Both locales match.** Setting the navbar per-label would mean the typeface changing when
+a visitor switches language, which reads as a bug rather than as a design.
 
 ### Inter is a deliberate override of impeccable's guidance
 
 The `impeccable` design skill names Inter among fonts to avoid, as an AI-generated-design
-tell. **That guidance is overridden here, deliberately and with a reason:** Inter's
-Turkish glyph coverage is complete, and this is a bilingual site whose display face
-already cannot be trusted with Turkish.
+tell. **That guidance is overridden here, deliberately and with a reason:** Inter's Turkish
+glyph coverage is complete, and it stays readable at body sizes on a phone, which is where
+most of this bilingual site is read.
 
 A body face that cannot render half the site's content is not a stylistic question.
 
 **Do not re-open this on every critique run.** It is recorded here so that
 `/impeccable critique` output flagging Inter can be dismissed with a pointer to this
-paragraph rather than re-litigated each time. Both faces may be revisited later; neither
-is load-bearing on any other decision.
+paragraph rather than re-litigated each time.
 
 ## Colour, in brand terms
 
 Full tokens in [tokens.md](tokens.md). The brand-level rules:
 
-- **The base is dark navy through near-black**, with graphite and fume surfaces. This is a
-  night-sky site, and it should feel like one.
+Every colour was measured from the team's own artwork
+([ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md)), not invented.
+
+- **The base is indigo through near-black**, with graphite and smoke surfaces: the night
+  sky of the ORIJIN-3C48 patch. This is a night-sky site, and it should feel like one.
+- **Ink is cream, not cold white.** It is the lettering colour of the team's patches and
+  posters.
 - **Purple and orbital blue are accents** — emphasis and depth only. They are not
-  decoration and they are not a gradient.
-- **Orange is semantic and reserved**: launch, ignition, live, upcoming, and the primary
-  CTA. If a proposed use of orange is none of those, it is wrong regardless of how it
+  decoration, never a large fill, and they are not a gradient.
+- **Fire is vermilion, semantic and reserved**: launch, ignition, live, upcoming, and the
+  primary CTA. If a proposed use of fire is none of those, it is wrong regardless of how it
   looks.
+
+### The patches carry the colour
+
+> **The interface is close to monochrome, so that the mission patches, the Summit emblem
+> and the photographs are the colourful things on a page.**
+
+If a section needs colour, it needs a patch or a photograph, not a gradient. Four patches
+by four designers are not one palette, which is why the patch colours are not the interface
+palette: the interface would compete with them instead of showing them.
 
 ### The anti-gaming rule
 
@@ -184,6 +209,10 @@ Twitch overlay reads as students playing at it.
 What keeps it on the right side of that line: **generous whitespace, clean typography,
 controlled accent.** When a section feels flat, the fix is more space and better
 hierarchy, not more glow.
+
+**One exception, and only one: the quasar in the home hero glows.** It is a light source;
+drawing it without light would be drawing something else. Nothing else on the site glows,
+and the exception is not a precedent for a glowing button or heading.
 
 ## Photography
 

@@ -46,11 +46,13 @@ export function MissionDetail({ mission }: { readonly mission: MissionView }) {
           <p className={styles.introduction}>{mission.summary}</p>
         </div>
         <div className={styles["detail-patch"]}>
-          <Image
+          {/* Site artwork (docs/adr/0007): a plain image, not the media-host loader. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             alt={copy.patchAlt(mission.name)}
-            fill
-            sizes="(max-width: 48rem) 11rem, 16rem"
+            height={480}
             src={mission.facts.patch}
+            width={480}
           />
         </div>
       </header>

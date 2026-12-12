@@ -1,11 +1,11 @@
 .action {
   align-items: center;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 0.125rem;
   display: inline-flex;
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 650;
+  font-size: 0.9375rem;
+  font-weight: 600;
   gap: calc(var(--spacing) * 2);
   justify-content: center;
   line-height: var(--text-sm--line-height); /* stylelint-disable-line custom-property-pattern -- Tailwind v4 compound type token. */
@@ -31,7 +31,7 @@
 .primary,
 .secondary {
   transition-duration: var(--duration-fast);
-  transition-property: transform;
+  transition-property: transform, background-color, border-color;
   transition-timing-function: var(--ease-out);
 }
 
@@ -48,9 +48,12 @@
 }
 
 .text {
-  border-color: transparent;
-  color: var(--color-ink-body);
+  border-block-end-color: color-mix(in oklch, var(--color-ink) 40%, transparent);
+  border-radius: 0;
+  color: var(--color-ink);
   justify-content: flex-start;
+  min-block-size: 0;
+  padding-block: calc(var(--spacing) * 1.5);
   padding-inline: 0;
 }
 
@@ -71,16 +74,14 @@
   .primary:hover {
     background-color: var(--color-cta-hover);
     border-color: var(--color-cta-hover);
-    transform: scale(1.01);
   }
 
   .secondary:hover {
     border-color: var(--color-ink);
-    transform: scale(1.01);
   }
 
   .text:hover {
-    color: var(--color-ink);
+    border-block-end-color: var(--color-ink);
   }
 
   .text:hover .arrow {
@@ -95,9 +96,7 @@
     transition: none;
   }
 
-  .primary:hover,
   .primary:active,
-  .secondary:hover,
   .secondary:active,
   .text:hover .arrow {
     transform: none;

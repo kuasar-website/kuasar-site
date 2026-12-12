@@ -17,21 +17,20 @@ test("home remains a static Server Component", () => {
 test("home composes owner handoffs in the agreed order", () => {
   const components = [
     "<HomeHero",
-    "<TimelineSection",
-    "<MissionArchiveSection",
+    "<VisionSection",
+    "<ScheduleSection",
+    "<SummitBanner",
+    "<MissionsSection",
     "<EventsSection",
+    "<ProjectsSection",
+    "<TimelineSection",
+    "<ConnectSection",
   ];
   const positions = components.map((component) => source.indexOf(component));
 
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((left, right) => left - right));
   assert.match(source, /sponsorHref=\{FORM_LINKS\.connect\}/);
-});
-
-test("home owns only timeline rhythm and hides its zero-state wrapper", () => {
-  assert.match(source, /empty:hidden/);
-  assert.match(source, /--space-section/);
-  assert.match(source, /--space-section-lg/);
 });
 
 test("home publishes bilingual canonical and hreflang metadata", () => {

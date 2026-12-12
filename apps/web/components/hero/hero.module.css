@@ -1,61 +1,226 @@
 .hero {
-  padding: calc(6 * var(--spacing));
-  background: var(--color-canvas);
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-block-size: clamp(34rem, 100svh - 4rem, 58rem);
+
+  /* The picture also sits behind the site header, which is 4rem tall. */
+  margin-block-start: -4rem;
+  padding-block-start: 4rem;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* A fade so the picture has no bottom edge. On a phone the text sits over the lower
+   jet, so there the fade is taller and denser. */
+.hero::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: -1;
+  block-size: 62%;
+  content: "";
+  background: linear-gradient(to top, var(--color-canvas) 35%, transparent);
+}
+
+.stage,
+.stage > *,
+.stage img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.stage {
+  z-index: -2;
+}
+
+.stage img {
+  object-fit: cover;
+}
+
+.canvas,
+.still-final {
+  opacity: 0;
+  transition: opacity var(--duration-narrative) var(--ease-out);
+}
+
+.stage[data-stage="live"] .canvas,
+.stage[data-stage="fallback"] .still-final {
+  opacity: 1;
+}
+
+.body,
+.telemetry {
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
+  margin-inline: auto;
+}
+
+.body {
+  align-self: end;
+  padding-block: 3rem 2.5rem;
+}
+
+.title {
+  margin: 0 0 0.75rem;
   color: var(--color-ink);
-  font-family: var(--font-sans);
-  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: clamp(6.75rem, 16vw, 14.5rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.86;
+  text-transform: uppercase;
 }
 
-.identity {
-  width: min(100%, 52rem);
+/* The entrance: the letters rise out of the baseline one after another while the quasar
+   forms, then the rest of the text follows. CSS only, so it runs without JavaScript. */
+.title span {
+  display: inline-block;
 }
 
-/* 18% padding around a 64% mark = 0.28125 times its width on every side. */
-.mark-frame {
-  padding: 18%;
+@media (prefers-reduced-motion: no-preference) {
+  .title {
+    /* Hides each letter until it has risen; the padding keeps the glyph tops unclipped. */
+    padding-block-start: 0.08em;
+    overflow: clip;
+  }
+
+  .title span {
+    animation: hero-letter var(--duration-narrative) var(--ease-out) both;
+    animation-delay: calc(var(--duration-instant) * 0.7 * var(--order));
+  }
+
+  .title span:nth-child(1) { --order: 1; }
+  .title span:nth-child(2) { --order: 2; }
+  .title span:nth-child(3) { --order: 3; }
+  .title span:nth-child(4) { --order: 4; }
+  .title span:nth-child(5) { --order: 5; }
+  .title span:nth-child(6) { --order: 6; }
+
+  .subtitle,
+  .lede,
+  .actions,
+  .telemetry {
+    animation: hero-follow var(--duration-reveal) var(--ease-out) both;
+    animation-delay: calc(var(--duration-instant) * var(--order));
+  }
+
+  .subtitle { --order: 7; }
+  .lede { --order: 8; }
+  .actions { --order: 9; }
+  .telemetry { --order: 10; }
 }
 
-.wordmark {
-  margin: 0;
-  line-height: 1;
+@keyframes hero-letter {
+  from {
+    transform: translateY(105%);
+  }
 }
 
-.wordmark svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  color: var(--color-ink);
+@keyframes hero-follow {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
 }
 
 .subtitle {
-  max-width: 32ch;
   margin: 0;
-  font-size: clamp(var(--text-lg), 3vw, var(--text-2xl));
-  line-height: 1.4;
+  color: var(--color-ink);
+  font-family: var(--font-label);
+  font-size: clamp(0.625rem, 1.02vw, 0.875rem);
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
   text-wrap: balance;
+}
+
+.lede {
+  max-inline-size: 31rem;
+  margin: 2rem 0 0;
+  font-size: var(--text-lg);
+  line-height: 1.55;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(8 * var(--spacing));
-  max-width: 52rem;
-  margin-block: calc(10 * var(--spacing));
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-block-start: 2rem;
 }
 
-.audience {
-  flex: 1 1 16rem;
-  min-width: 0;
+.telemetry {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-block: 1rem;
+  border-block-start: 1px solid color-mix(in oklch, var(--color-ink) 14%, transparent);
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.audience p {
-  margin-block: 0 calc(3 * var(--spacing));
-  color: var(--color-ink-body);
-  font-size: var(--text-base);
+.next {
+  display: none;
+}
+
+/* Used only to produce the static images (scripts/brand/build-hero-stills.mjs):
+   ?still=1&bare leaves the picture alone, over the site header, with no fade. */
+.hero[data-bare] {
+  z-index: 100;
+}
+
+.hero[data-bare]::after,
+.hero[data-bare] picture {
+  display: none;
+}
+
+.hero[data-bare] .canvas {
+  transition: none;
+}
+
+.hero[data-bare] .body,
+.hero[data-bare] .telemetry {
+  visibility: hidden;
 }
 
 @media (width >= 48rem) {
-  .hero {
-    padding: calc(12 * var(--spacing));
+  .hero::after {
+    block-size: 10rem;
+    background: linear-gradient(to top, var(--color-canvas), transparent);
+  }
+
+  .body {
+    align-self: center;
+    padding-block: 3rem;
+  }
+
+  .next {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The finished quasar as a still image; the canvas never starts (quasar.tsx). */
+  .canvas {
+    display: none;
+    transition: none;
+  }
+
+  .still-final {
+    opacity: 1;
+    transition: none;
+  }
+
+  .title span,
+  .subtitle,
+  .lede,
+  .actions,
+  .telemetry {
+    animation: none;
   }
 }

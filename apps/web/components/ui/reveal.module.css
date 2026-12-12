@@ -20,7 +20,7 @@
 
 .reveal[data-reveal-mode="observer"][data-reveal-state="pending"] {
   opacity: 0;
-  transform: translateY(calc(var(--spacing) * 6)) scale(0.95);
+  transform: translateY(calc(var(--spacing) * 6));
 }
 
 .reveal[data-reveal-mode="observer"][data-reveal-state="visible"] {
@@ -31,7 +31,7 @@
 @keyframes kuasar-section-reveal {
   from {
     opacity: 0;
-    transform: translateY(calc(var(--spacing) * 6)) scale(0.95);
+    transform: translateY(calc(var(--spacing) * 6));
   }
 
   to {

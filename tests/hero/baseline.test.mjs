@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { runInThisContext } from 'node:vm';
@@ -16,7 +16,7 @@ function load(name) {
   const module = { exports: {} };
   runInThisContext(`(function(require,module,exports){${outputText}\n})`)((id) => {
     if (id.endsWith('.css')) return { __esModule: true, default: new Proxy({}, { get: (_, key) => String(key) }) };
-    if (id === './wordmark') return load('wordmark');
+    if (id === './quasar') return load(id.slice(2));
     return requireWeb(id);
   }, module, module.exports);
   return module.exports;
@@ -24,30 +24,26 @@ function load(name) {
 const { Hero } = load('hero');
 const render = (locale) => renderToStaticMarkup(createElement(Hero, {
   locale,
-  sponsorAction: createElement('a', { href: '/actual-sponsor-destination' }, locale === 'tr' ? 'İletişime geç' : 'Contact us'),
-  joinAction: createElement('a', { href: '/actual-member-destination' }, locale === 'tr' ? 'Bize katıl' : 'Join us'),
+  primaryAction: createElement('a', { href: '/actual-missions-destination' }, locale === 'tr' ? 'Görevleri keşfet' : 'Explore missions'),
+  secondaryAction: createElement('a', { href: '/actual-sponsor-destination' }, locale === 'tr' ? 'Destekçimiz olun' : 'Become a partner'),
 }));
 for (const locale of ['tr', 'en']) {
-  test(`${locale}: identity and both actions exist in initial HTML`, () => {
+  test(`${locale}: identity, both actions and the static pictures exist in initial HTML`, () => {
     const html = render(locale);
     assert.match(html, /<h1[^>]*aria-label="KUASAR"/);
     assert.match(html, /Koç University Association of Space &amp; Rocketry/);
-    assert.ok(html.includes(locale === 'tr' ? 'Sponsorlar ve iş ortakları için' : 'For sponsors and partners'));
-    assert.ok(html.includes(locale === 'tr' ? 'Takıma katılmak isteyenler için' : 'For prospective members'));
+    assert.ok(html.includes(locale === 'tr' ? 'Roket tasarlayan' : 'design, build and fly rockets'));
+    assert.match(html, /href="\/actual-missions-destination"/);
     assert.match(html, /href="\/actual-sponsor-destination"/);
-    assert.match(html, /href="\/actual-member-destination"/);
-    assert.doesNotMatch(html, /<script|<img|<video|<canvas/);
-    assert.match(html, /<svg[^>]*aria-hidden="true"/);
+    // The title is type, one letter per span for the entrance; the name comes from the label.
+    assert.equal((html.match(/<span aria-hidden="true">[KUASR]<\/span>/g) ?? []).length, 6);
+    // The quasar is decoration: hidden from assistive technology, and present as plain
+    // images before (or instead of) the WebGL canvas, in a wide and a tall rendering.
+    assert.match(html, /<div aria-hidden="true"[^>]*data-stage="still"/);
+    for (const still of ['seed-wide', 'seed-tall', 'final-wide', 'final-tall']) {
+      assert.ok(html.includes(`/hero/quasar-${still}.webp`), still);
+      assert.ok(existsSync(new URL(`../../apps/web/public/hero/quasar-${still}.webp`, import.meta.url)), still);
+    }
+    assert.doesNotMatch(html, /<script|<video/);
   });
 }
-test('inline wordmark preserves canonical artwork and inherits colour', () => {
-  const original = readFileSync(new URL('../../apps/web/public/brand/kuasar-wordmark.svg', import.meta.url), 'utf8');
-  const html = render('en');
-  function paths(markup) {
-    return [...markup.matchAll(/<path\b([^>]*)\/?\s*>/g)].map(([, attrs]) =>
-      Object.fromEntries([...attrs.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, v])));
-  }
-  assert.deepEqual(paths(html), paths(original));
-  assert.match(html, /<svg[^>]*fill="none"/);
-  assert.equal(html.match(/viewBox="([^"]+)"/)[1], original.match(/viewBox="([^"]+)"/)[1]);
-});

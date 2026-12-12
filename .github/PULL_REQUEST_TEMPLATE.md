@@ -1,6 +1,7 @@
 ## What and why
 
-<!-- One or two sentences. Link the OpenSpec change if there is one. -->
+<!-- One or two sentences. Link the issue or the redesign plan entry
+     (docs/redesign/PROGRESS.md) if there is one. -->
 
 ## Type
 
@@ -43,6 +44,7 @@ inconvenient.
 - [ ] The un-animated baseline works on its own and shipped first
 - [ ] GSAP only: `useGSAP` with a `scope`, `contextSafe` for post-mount handlers, cleanup
       verified
+- [ ] Canvas or WebGL: does not start under reduced motion, and a static image shows first
 
 ### If a route was added or changed
 

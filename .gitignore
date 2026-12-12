@@ -57,3 +57,15 @@ Thumbs.db
 *.swp
 .vscode/*
 !.vscode/extensions.json
+
+# agent tooling written by skills/impeccable installers
+.codex/
+.github/agents/
+.github/hooks/
+.github/skills/
+
+# local source material and generated screenshots (media stays out of git, ADR 0002)
+/assets/
+docs/redesign/screenshots/
+
+/docs/brief/

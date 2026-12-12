@@ -538,9 +538,10 @@
     <p class="eyebrow">KUASAR site · working guide</p>
     <h1>Flight Rules</h1>
     <p class="standfirst">
-      How work moves through this repository: which command to run, in what order, what each
-      one writes, and what happens after your pull request is merged. NASA writes flight
-      rules so decisions get made before the moment rather than during it. Same idea.
+      How work moves through this repository: how to branch, what to run before you open a
+      pull request, who reviews it, what CI checks, and the conventions the team agreed on.
+      NASA writes flight rules so decisions get made before the moment rather than during
+      it. Same idea.
     </p>
     <div class="masthead-meta">
       <span><b>Audience</b> everyone contributing to the site</span>
@@ -556,16 +557,13 @@
       <li><a href="#setup">Set up your machine</a></li>
       <li><a href="#map">The map</a></li>
       <li><a href="#loop">The loop</a></li>
-      <li><a href="#commands">Command reference</a></li>
-      <li><a href="#state">Reading the state</a></li>
-      <li><a href="#proposal">What a good proposal does</a></li>
-      <li><a href="#first">First changes, in order</a></li>
       <li><a href="#bite">Six rules that will bite you</a></li>
       <li><a href="#pr">Before you open a PR</a></li>
       <li><a href="#agents">Working with agents</a></li>
       <li><a href="#unusual">Unusual situations</a></li>
       <li><a href="#glossary">Glossary</a></li>
       <li><a href="#open">Open items</a></li>
+      <li><a href="#conventions">Conventions</a></li>
     </ol>
   </nav>
 
@@ -598,18 +596,18 @@
           <tbody>
             <tr>
               <td><span class="path">1</span></td>
-              <td><span class="path">openspec/config.yaml</span></td>
-              <td>The project constitution. Injected into every generated planning artifact, so it is deliberately short — rules and pointers only.</td>
+              <td><span class="path">docs/adr/</span></td>
+              <td>The decisions, and more importantly the reasoning. Read one before undoing what it decided. A later ADR that supersedes an earlier one wins over it.</td>
             </tr>
             <tr>
               <td><span class="path">2</span></td>
-              <td><span class="path">docs/adr/</span></td>
-              <td>The decisions, and more importantly the reasoning. Read one before undoing what it decided.</td>
+              <td><span class="path">design/</span></td>
+              <td>The design system those decisions produce: tokens, motion, content model, i18n, brand.</td>
             </tr>
             <tr>
               <td><span class="path">3</span></td>
-              <td><span class="path">design/</span></td>
-              <td>The design system those decisions produce: tokens, motion, content model, i18n, brand.</td>
+              <td><span class="path">docs/principles.md</span></td>
+              <td>The rules that are not open for negotiation, on one page, each pointing at the ADR or design document that argues it.</td>
             </tr>
             <tr>
               <td><span class="path">4</span></td>
@@ -620,11 +618,17 @@
         </table>
       </div>
 
+      <p>
+        <span class="path">openspec/</span> is not on that list. The site was first built with
+        OpenSpec in 2026 and the team stopped using it in December 2026. The folder is kept as
+        history; <span class="path">openspec/README.md</span> says why. Do not add to it.
+      </p>
+
       <div class="note key">
         <span class="note-label">The constraint behind everything</span>
         <p>
           Five contributors, annual turnover. Everyone who builds this graduates. Every
-          artifact — code, spec, commit message — is written for someone who joins in three
+          artifact — code, document, commit message — is written for someone who joins in three
           years and finds nobody left who built it. That single constraint explains most of
           what looks over-engineered here.
         </p>
@@ -660,26 +664,23 @@
       <pre><code>git clone https://github.com/kuasar-website/kuasar-site.git
 cd kuasar-site</code></pre>
 
-      <h4>3 · Install the OpenSpec commands</h4>
+      <h4>3 · Install and run</h4>
+      <pre><code>npm install
+npm run dev -w apps/web      <span class="c"># site   → http://localhost:3000</span>
+npm run develop -w apps/cms  <span class="c"># Strapi → http://localhost:1337/admin</span></code></pre>
       <p>
-        The <code>/opsx:*</code> commands are not in the repository — each person installs
-        them into their own agent. This writes the command and instruction files for the
-        tools you name:
-      </p>
-      <pre><code>npx openspec init --tools claude,codex,agents</code></pre>
-      <p>
-        Already installed and out of date? <code>npx openspec update</code>. The CLI is
-        pinned at <strong>v1.9.0</strong>; <code>npx openspec --version</code> tells you what
-        you actually have, and it is worth checking, because published OpenSpec
-        documentation is currently a few versions behind the CLI and describes commands that
-        may not exist in your install.
+        The site builds and runs with no environment variables; the pages that read from the
+        CMS are then empty. <span class="path">README.md</span>, under <em>Running it
+        locally</em>, lists the variables that connect it. Do not trust a list of commands
+        written here over the <code>scripts</code> in the root
+        <span class="path">package.json</span> and in each workspace's own.
       </p>
 
-      <h4>4 · Install the agent skills</h4>
+      <h4>4 · Install the agent skills, if you use an agent</h4>
       <p>
-        Design, motion and GSAP skills come from the organisation's own tooling rather than
-        from this repository. See <a href="#open">Open items</a> — the exact install command
-        needs to be written down by whoever set it up.
+        Optional. Design, motion and GSAP skills come from the organisation's own tooling
+        rather than from this repository. See <a href="#open">Open items</a> — the exact
+        install command needs to be written down by whoever set it up.
       </p>
 
       <div class="note">
@@ -690,23 +691,6 @@ cd kuasar-site</code></pre>
           are gitignored on purpose: anyone in the organisation can install them, so they are
           not the repository's business. A fresh clone having none of them is not a broken
           checkout, and they must never be committed.
-        </p>
-      </div>
-
-      <div class="note">
-        <span class="note-label">There is also no application to run yet</span>
-        <p>
-          No <span class="path">package.json</span>, no build, lint or test commands.
-          Everything in <span class="path">README.md</span> under <em>Running it locally</em>
-          is marked aspirational for exactly this reason. Do not invent commands — nothing
-          runs yet. <a href="#first">Section 08</a> is how that changes.
-        </p>
-        <p>
-          One exception, so it does not look like a half-finished scaffold:
-          <span class="path">apps/web/public/brand/kuasar-wordmark.svg</span> is committed
-          ahead of the workspace, because a logo that lives only on someone's laptop is a
-          logo the club loses. <span class="path">apps/web/</span> contains that file and
-          nothing else.
         </p>
       </div>
     </section>
@@ -801,16 +785,20 @@ cd kuasar-site</code></pre>
 
       <h3>Where things are</h3>
 
-      <pre><code>apps/web/            Next.js site → Vercel                <span class="c">(planned)</span>
-  └ public/brand/    Wordmark SVG                         <span class="c">(committed)</span>
-apps/cms/            Strapi CMS → DigitalOcean            <span class="c">(planned)</span>
-content/missions/    Mission content, in git              <span class="c">(planned)</span>
-content/timeline/    Timeline entries, in git             <span class="c">(planned)</span>
+      <pre><code>apps/web/            Next.js site → Vercel
+  └ public/          Site artwork, small files only       <span class="c">(ADR 0007)</span>
+apps/cms/            Strapi CMS → DigitalOcean
+content/missions/    Mission content, in git              <span class="c">(no entries committed yet)</span>
+content/timeline/    Timeline entries, in git             <span class="c">(no entries committed yet)</span>
 design/              Tokens, motion, content model, i18n, brand
 docs/adr/            Architecture decisions and the reasoning
+docs/principles.md   The non-negotiable rules on one page
+docs/redesign/       The December 2026 redesign: audit, direction, progress
 docs/ops/            CMS and media runbook
-openspec/            config.yaml (the constitution), changes/, specs/
-.github/             Pull request template, CI workflows  <span class="c">(CI planned)</span></code></pre>
+scripts/checks/      The checks CI runs: budgets, locale parity, reduced motion
+tests/               Tier B checks, one folder per feature
+openspec/            History: the 2026 build used OpenSpec. Frozen
+.github/             Pull request template, CI workflows</code></pre>
 
       <h3>The documents, by what they decide</h3>
 
@@ -822,9 +810,13 @@ openspec/            config.yaml (the constitution), changes/, specs/
           <tbody>
             <tr><td><span class="path">docs/adr/0001-stack.md</span></td><td>Framework, hosting, the static-rendering rule, client-derived dates, repo layout, analytics</td></tr>
             <tr><td><span class="path">docs/adr/0002-cms.md</span></td><td>CMS, database, media, backups, the git/Strapi split, KVKK debt</td></tr>
-            <tr><td><span class="path">docs/adr/0003-motion-stack.md</span></td><td>Which animations may use a library and which may not</td></tr>
-            <tr><td><span class="path">docs/adr/0004-verification.md</span></td><td>What CI checks, and what it deliberately does not</td></tr>
+            <tr><td><span class="path">docs/adr/0003-motion-stack.md</span></td><td>Which animations may use a library and which may not. Superseded by 0006; kept for its reasoning</td></tr>
+            <tr><td><span class="path">docs/adr/0004-verification.md</span></td><td>What CI checks, and what it deliberately does not. Amended by 0005 and 0006</td></tr>
             <tr><td><span class="path">docs/adr/0005-repository-visibility.md</span></td><td>Why the repository is public, and what that costs. Amends 0004</td></tr>
+            <tr><td><span class="path">docs/adr/0006-motion-and-budgets.md</span></td><td>The three signature routes, what each may load, and the weight limits. Supersedes 0003, amends 0004</td></tr>
+            <tr><td><span class="path">docs/adr/0007-design-system-and-site-artwork.md</span></td><td>Typefaces, where the palette comes from, which artwork may be committed, individually designed mission pages</td></tr>
+            <tr><td><span class="path">docs/principles.md</span></td><td>Nothing new: the non-negotiable rules on one page, each pointing at the document that argues it</td></tr>
+            <tr><td><span class="path">docs/redesign/</span></td><td>The record of the December 2026 redesign: <span class="path">AUDIT.md</span>, <span class="path">DIRECTION.md</span>, <span class="path">PROGRESS.md</span></td></tr>
             <tr><td><span class="path">docs/ops/cms-runbook.md</span></td><td>Operating, backing up and restoring the CMS and media</td></tr>
             <tr><td><span class="path">docs/HANDOVER.md</span></td><td>Accounts, domain, deploys, backups, inheriting the project</td></tr>
             <tr><td><span class="path">design/tokens.md</span></td><td>Colour, spacing, type scale, breakpoints, motion primitives</td></tr>
@@ -848,84 +840,42 @@ openspec/            config.yaml (the constitution), changes/, specs/
 
       <figure>
         <div class="fig-frame">
-          <svg viewBox="0 0 980 372" role="img"
-               aria-label="The change lifecycle in five stages. Planning artifacts accumulate in the change folder during propose and update; code is written only during apply; the artifacts and the code travel together in one pull request; after merge, archive folds the delta specs into the main specs and moves the change folder into the archive.">
-            <!-- lane labels -->
-            <text class="svg-lbl" x="8" y="62">command</text>
-            <text class="svg-lbl" x="8" y="150">openspec/</text>
-            <text class="svg-lbl" x="8" y="164">changes/&lt;name&gt;/</text>
-            <text class="svg-lbl" x="8" y="272">apps/ · content/</text>
+          <svg viewBox="0 0 980 150" role="img"
+               aria-label="The pull-request loop in six stages: branch from main, build, run the Tier A checks locally, open a pull request with the template filled in, get one review and green checks, merge. When the reviewer asks for changes, work goes back to build.">
+            <rect class="svg-box" x="10" y="34" width="140" height="56" rx="5" />
+            <text class="svg-t" x="80" y="58" text-anchor="middle">Branch</text>
+            <text class="svg-s" x="80" y="76" text-anchor="middle">from main</text>
 
-            <!-- lane rules -->
-            <line class="svg-lane" x1="130" y1="96" x2="965" y2="96" />
-            <line class="svg-lane" x1="130" y1="228" x2="965" y2="228" />
+            <rect class="svg-box-code" x="172" y="34" width="140" height="56" rx="5" />
+            <text class="svg-t" x="242" y="58" text-anchor="middle">Build</text>
+            <text class="svg-s" x="242" y="76" text-anchor="middle">baseline first</text>
 
-            <!-- STAGE 1 -->
-            <rect class="svg-box" x="130" y="34" width="150" height="40" rx="5" />
-            <text class="svg-tm" x="205" y="59" text-anchor="middle">/opsx:propose</text>
-            <rect class="svg-box-plan" x="130" y="116" width="150" height="88" rx="5" />
-            <text class="svg-s" x="145" y="136">proposal.md</text>
-            <text class="svg-s" x="145" y="154">specs/…/spec.md</text>
-            <text class="svg-s" x="145" y="172">design.md</text>
-            <text class="svg-s" x="145" y="190">tasks.md</text>
-            <text class="svg-s" x="205" y="272" text-anchor="middle">— untouched —</text>
+            <rect class="svg-box" x="334" y="34" width="140" height="56" rx="5" />
+            <text class="svg-t" x="404" y="58" text-anchor="middle">Tier A locally</text>
+            <text class="svg-s" x="404" y="76" text-anchor="middle">the fast checks</text>
 
-            <!-- STAGE 2 -->
-            <rect class="svg-box" x="300" y="34" width="150" height="40" rx="5" />
-            <text class="svg-tm" x="375" y="52" text-anchor="middle">you read it</text>
-            <text class="svg-s" x="375" y="67" text-anchor="middle">/opsx:update</text>
-            <rect class="svg-box-plan" x="300" y="116" width="150" height="88" rx="5" />
-            <text class="svg-s" x="375" y="165" text-anchor="middle">revised</text>
-            <text class="svg-s" x="375" y="272" text-anchor="middle">— untouched —</text>
+            <rect class="svg-box" x="496" y="34" width="140" height="56" rx="5" />
+            <text class="svg-t" x="566" y="58" text-anchor="middle">Pull request</text>
+            <text class="svg-s" x="566" y="76" text-anchor="middle">template filled in</text>
 
-            <!-- STAGE 3 -->
-            <rect class="svg-box" x="470" y="34" width="150" height="40" rx="5" />
-            <text class="svg-tm" x="545" y="59" text-anchor="middle">/opsx:apply</text>
-            <rect class="svg-box-plan" x="470" y="116" width="150" height="88" rx="5" />
-            <text class="svg-s" x="545" y="158" text-anchor="middle">tasks ticked</text>
-            <text class="svg-s" x="545" y="176" text-anchor="middle">[ ] → [x]</text>
-            <rect class="svg-box-code" x="470" y="246" width="150" height="44" rx="5" />
-            <text class="svg-t" x="545" y="266" text-anchor="middle">code written</text>
-            <text class="svg-s" x="545" y="282" text-anchor="middle">first time, only time</text>
+            <rect class="svg-box" x="658" y="34" width="140" height="56" rx="5" />
+            <text class="svg-t" x="728" y="58" text-anchor="middle">Review + checks</text>
+            <text class="svg-s" x="728" y="76" text-anchor="middle">one peer, green CI</text>
 
-            <!-- STAGE 4 -->
-            <rect class="svg-box" x="640" y="34" width="150" height="40" rx="5" />
-            <text class="svg-tm" x="715" y="52" text-anchor="middle">commit · PR</text>
-            <text class="svg-s" x="715" y="67" text-anchor="middle">review · merge</text>
-            <rect class="svg-box" x="640" y="150" width="150" height="106" rx="5"
-                  stroke-dasharray="4 4" />
-            <text class="svg-t" x="715" y="196" text-anchor="middle">both travel</text>
-            <text class="svg-t" x="715" y="214" text-anchor="middle">in one PR</text>
-
-            <!-- STAGE 5 -->
-            <rect class="svg-box" x="810" y="34" width="155" height="40" rx="5" />
-            <text class="svg-tm" x="887" y="59" text-anchor="middle">/opsx:archive</text>
-            <rect class="svg-box-plan" x="810" y="116" width="155" height="40" rx="5" />
-            <text class="svg-s" x="887" y="141" text-anchor="middle">deltas → specs/</text>
-            <rect class="svg-box" x="810" y="170" width="155" height="40" rx="5" />
-            <text class="svg-s" x="887" y="195" text-anchor="middle">folder → archive/</text>
+            <rect class="svg-box" x="820" y="34" width="140" height="56" rx="5" />
+            <text class="svg-t" x="890" y="58" text-anchor="middle">Merge</text>
+            <text class="svg-s" x="890" y="76" text-anchor="middle">main deploys</text>
 
             <!-- flow arrows -->
-            <line class="svg-line-a" x1="280" y1="54" x2="296" y2="54" marker-end="url(#mk-loop-a)" />
-            <line class="svg-line-a" x1="450" y1="54" x2="466" y2="54" marker-end="url(#mk-loop-a)" />
-            <line class="svg-line-a" x1="620" y1="54" x2="636" y2="54" marker-end="url(#mk-loop-a)" />
-            <line class="svg-line-a" x1="790" y1="54" x2="806" y2="54" marker-end="url(#mk-loop-a)" />
+            <line class="svg-line-a" x1="150" y1="62" x2="168" y2="62" marker-end="url(#mk-loop-a)" />
+            <line class="svg-line-a" x1="312" y1="62" x2="330" y2="62" marker-end="url(#mk-loop-a)" />
+            <line class="svg-line-a" x1="474" y1="62" x2="492" y2="62" marker-end="url(#mk-loop-a)" />
+            <line class="svg-line-a" x1="636" y1="62" x2="654" y2="62" marker-end="url(#mk-loop-a)" />
+            <line class="svg-line-a" x1="798" y1="62" x2="816" y2="62" marker-end="url(#mk-loop-a)" />
 
-            <!-- update loop-back -->
-            <path class="svg-line" d="M330 116 L330 100 L250 100 L250 116"
-                  marker-end="url(#mk-loop)" />
-            <text class="svg-s" x="290" y="112" text-anchor="middle">revise</text>
-
-            <!-- into the PR -->
-            <path class="svg-line" d="M620 160 L636 160" marker-end="url(#mk-loop)" />
-            <path class="svg-line" d="M620 268 L630 268 L630 214 L636 214" marker-end="url(#mk-loop)" />
-
-            <!-- out of the PR -->
-            <path class="svg-line" d="M790 200 L800 200 L800 136 L806 136" marker-end="url(#mk-loop)" />
-
-            <text class="svg-lbl" x="715" y="318" text-anchor="middle">after merge, on main</text>
-            <path class="svg-line" d="M715 290 L715 306" marker-end="url(#mk-loop)" />
-            <path class="svg-line" d="M760 312 L880 312 L880 216" marker-end="url(#mk-loop)" />
+            <!-- changes requested: back to build -->
+            <path class="svg-line" d="M728 90 L728 118 L242 118 L242 96" marker-end="url(#mk-loop)" />
+            <text class="svg-s" x="485" y="136" text-anchor="middle">changes requested</text>
 
             <defs>
               <marker id="mk-loop" viewBox="0 0 10 10" refX="9" refY="5"
@@ -940,10 +890,9 @@ openspec/            config.yaml (the constitution), changes/, specs/
           </svg>
         </div>
         <figcaption>
-          The mechanism worth internalising: planning artifacts accumulate in the change
-          folder first, code appears only at <code>apply</code>, both travel to review in a
-          single pull request, and <code>archive</code> runs last — folding the delta specs
-          into the permanent specs and moving the change folder out of the way.
+          One branch, one small pull request, one review. The plan for a change lives in the
+          pull request description, next to the diff that implements it. There is no separate
+          planning tool and no step after the merge.
         </figcaption>
       </figure>
 
@@ -951,25 +900,13 @@ openspec/            config.yaml (the constitution), changes/, specs/
 
         <li>
           <div>
-            <p class="step-h">Ask whether this is a change at all</p>
+            <p class="step-h">Decide how much plan it needs</p>
             <p>
-              A typo, a copy edit, a dependency bump or adding one content record does not
-              need a proposal — the ceremony would cost more than the work. Everything else
-              does. The threshold: <strong>if it changes observable behaviour or adds a
-              dependency, it needs a change.</strong> See
-              <a href="#conventions-skip">the proposed threshold</a> below.
-            </p>
-          </div>
-        </li>
-
-        <li>
-          <div>
-            <p class="step-h">Think first, if you need to — <code>/opsx:explore</code></p>
-            <p>
-              Optional. Explore mode is a thinking partner: it reads code, maps what exists,
-              compares approaches and draws diagrams, and it will <strong>not write
-              code</strong>. Use it when you do not yet know what you are building. Skip it
-              when you do.
+              A typo, a copy edit, one content record or a dependency bump needs none.
+              Anything that changes what a visitor or an editor can observe describes its
+              plan in the pull request. Anything that contradicts an ADR starts with a new
+              ADR. The rule is spelled out under
+              <a href="#conventions-skip">How much plan a change needs</a>.
             </p>
           </div>
         </li>
@@ -977,32 +914,66 @@ openspec/            config.yaml (the constitution), changes/, specs/
         <li>
           <div>
             <p class="step-h">Branch</p>
-            <pre><code>git switch -c change/&lt;change-name&gt;</code></pre>
+            <pre><code>git switch main &amp;&amp; git pull
+git switch -c feat/&lt;short-description&gt;</code></pre>
             <p>
-              Branch before you propose, so the planning artifacts are versioned with the
-              work from the first commit.
+              The prefix says what kind of work it is: <code>feat/</code>, <code>fix/</code>,
+              <code>docs/</code>, <code>content/</code> or <code>chore/</code>. While the
+              redesign runs, its branches are <code>redesign/&lt;page&gt;</code>. You cannot
+              push to <code>main</code> directly; a ruleset blocks it.
             </p>
           </div>
         </li>
 
         <li>
           <div>
-            <p class="step-h">Draft the plan — <code>/opsx:propose &lt;name-or-description&gt;</code></p>
+            <p class="step-h">Build it</p>
             <p>
-              Creates <span class="path">openspec/changes/&lt;name&gt;/</span> and fills it:
-              <span class="path">proposal.md</span> (what and why),
-              <span class="path">specs/&lt;capability&gt;/spec.md</span> (the requirements, as
-              a <em>delta</em> — only what changes), <span class="path">design.md</span> (how)
-              and <span class="path">tasks.md</span> (the plan of work). It will ask you
-              questions where the scope is genuinely ambiguous.
+              Keep it small: one change per branch. Three habits save a review round. The
+              un-animated version works first, and any animation is added on top of it. Both
+              locales are done in the same branch. Content is added as data, not by editing
+              a component. <a href="#bite">Section 05</a> has the rules that most often send
+              a pull request back.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div>
+            <p class="step-h">Run Tier A locally</p>
+            <pre><code>npm run typecheck
+npm run lint
+npm run stylelint
+npm run check:reduced-motion-css
+npm run check:webgl-reduced-motion
+npm run check:locale-parity
+npm run build -w apps/web
+npm run check:budgets</code></pre>
+            <p>
+              These are the checks CI runs on every push. Running them first is quicker than
+              waiting for CI to tell you. The full list, including the unit tests, is in
+              <span class="path">.github/workflows/tier-a.yml</span>; if it and this box
+              disagree, the workflow file is right.
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <div>
+            <p class="step-h">Open the pull request, with the template filled in</p>
+            <p>
+              Fill in <span class="path">.github/PULL_REQUEST_TEMPLATE.md</span> honestly;
+              see <a href="#pr">section 06</a>. Say what the change does and why, and put the
+              plan there if the change needs one. A pull request that touches motion attaches
+              a screen recording. Open it as a draft if it is not ready to review. During the
+              redesign, update <span class="path">docs/redesign/PROGRESS.md</span> in the
+              same pull request.
             </p>
             <div class="note key">
-              <span class="note-label">It will stop, and that is not a malfunction</span>
+              <span class="note-label">Use the preview</span>
               <p>
-                <code>/opsx:propose</code> is <strong>planning-only and hard-stops</strong>. It
-                refuses to write implementation code in the same response — even if your
-                request said "build the timeline". Starting implementation takes a
-                <strong>new</strong> request. This surprises everyone once.
+                Every pull request gets a Vercel preview URL. Open it on a phone before you
+                ask for a review. Most visitors are on phones.
               </p>
             </div>
           </div>
@@ -1010,85 +981,25 @@ openspec/            config.yaml (the constitution), changes/, specs/
 
         <li>
           <div>
-            <p class="step-h">Read the plan yourself</p>
+            <p class="step-h">Review and checks</p>
             <p>
-              This is the step people skip, and it is the step the whole method exists for.
-              Reviewing four short documents is cheaper than reviewing a thousand lines of
-              code. Read them in this order and stop as soon as something is wrong:
-            </p>
-            <div class="tw">
-              <table>
-                <thead><tr><th>Order</th><th>File</th><th>What you are checking</th></tr></thead>
-                <tbody>
-                  <tr><td>1</td><td><span class="path">proposal.md</span></td><td>The intent and scope. <strong>If this is wrong, stop here</strong> — everything downstream is built on it.</td></tr>
-                  <tr><td>2</td><td><span class="path">specs/…/spec.md</span></td><td>The requirements. The heart of the review: are they observable, bilingual, and do they cover zero, one and many?</td></tr>
-                  <tr><td>3</td><td><span class="path">design.md</span></td><td>The technical approach. Larger changes only.</td></tr>
-                  <tr><td>4</td><td><span class="path">tasks.md</span></td><td>The plan of work. Does the un-animated baseline come first?</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </li>
-
-        <li>
-          <div>
-            <p class="step-h">Fix the plan if it is wrong — <code>/opsx:update</code></p>
-            <p>
-              Revises the artifacts that already exist and reconciles them against each other,
-              confirming every edit with you before writing. It <strong>never touches
-              code</strong>. If the change's <em>intent</em> has shifted rather than its
-              details, do not bend the old change into the new shape — start a fresh one.
-            </p>
-          </div>
-        </li>
-
-        <li>
-          <div>
-            <p class="step-h">Build it — <code>/opsx:apply</code></p>
-            <p>
-              Works through <span class="path">tasks.md</span> one task at a time, ticking
-              <code>- [ ]</code> to <code>- [x]</code> as it goes, so an interrupted session
-              resumes exactly where it stopped. It pauses rather than guessing when a task is
-              ambiguous, and it surfaces added scope instead of quietly absorbing it — if it
-              stops to ask, answer it rather than telling it to continue.
-            </p>
-          </div>
-        </li>
-
-        <li>
-          <div>
-            <p class="step-h">Commit, push, open the pull request</p>
-            <p>
-              <strong>The planning artifacts and the code go in the same pull request.</strong>
-              A reviewer reads the spec delta beside the diff that implements it — that
-              pairing is most of the review's value. Fill in
-              <span class="path">.github/PULL_REQUEST_TEMPLATE.md</span> honestly; see
-              <a href="#pr">section 10</a>.
-            </p>
-          </div>
-        </li>
-
-        <li>
-          <div>
-            <p class="step-h">Review and merge</p>
-            <p>
-              A peer reviews; the merge checker merges. A pull request touching motion is not
+              One peer review, and every check green. A pull request touching motion is not
               reviewable until the screen recording is attached — feel is not automatable and
-              no CI gate substitutes for a human watching it.
+              no CI gate substitutes for a human watching it. If the reviewer asks for
+              changes, push more commits to the same branch; do not open a second pull
+              request.
             </p>
           </div>
         </li>
 
         <li>
           <div>
-            <p class="step-h">Close the loop — <code>/opsx:archive</code></p>
+            <p class="step-h">Merge</p>
             <p>
-              Run it <strong>after the merge, on <code>main</code></strong>. It checks the
-              artifacts and tasks are complete, offers to fold the delta specs into
-              <span class="path">openspec/specs/</span>, then moves the change folder to
-              <span class="path">openspec/changes/archive/YYYY-MM-DD-&lt;name&gt;/</span>.
-              Say yes to the sync — that is how the permanent specs learn what your change
-              did. Skipping it leaves the specs describing a system that no longer exists.
+              Merging to <code>main</code> deploys the site through Vercel. If the change
+              touched <span class="path">apps/cms/</span>, the CMS deploy workflow runs as
+              well; <span class="path">docs/HANDOVER.md</span> describes both. Delete the
+              branch. There is nothing else to do after the merge.
             </p>
           </div>
         </li>
@@ -1097,236 +1008,8 @@ openspec/            config.yaml (the constitution), changes/, specs/
     </section>
 
     <!-- 05 -->
-    <section id="commands">
-      <span class="sec-num">05</span>
-      <h2>Command reference</h2>
-
-      <p>
-        Six workflows, reachable two ways: type the slash command
-        (<code>/opsx:propose</code>), or invoke the skill by name
-        (<code>openspec-propose</code>). Same workflow either way — the slash commands are
-        just the shorter door.
-      </p>
-
-      <div class="tw">
-        <table>
-          <thead>
-            <tr>
-              <th>Command</th><th>Writes</th><th>Never does</th><th>Leaves you</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>/opsx:explore</code></td>
-              <td>Nothing, unless you ask it to capture the thinking as artifacts</td>
-              <td>Write or change code</td>
-              <td>With a clearer problem</td>
-            </tr>
-            <tr>
-              <td><code>/opsx:propose</code></td>
-              <td>The whole change folder: proposal, delta specs, design, tasks</td>
-              <td>Implement — it hard-stops, deliberately</td>
-              <td>With a plan to read</td>
-            </tr>
-            <tr>
-              <td><code>/opsx:update</code></td>
-              <td>Revisions to artifacts that already exist</td>
-              <td>Touch code, or create artifacts that do not exist yet</td>
-              <td>With a coherent plan</td>
-            </tr>
-            <tr>
-              <td><code>/opsx:apply</code></td>
-              <td>Code, plus tick marks in <span class="path">tasks.md</span></td>
-              <td>Silently narrow or defer specified behaviour</td>
-              <td>Ready to open a PR</td>
-            </tr>
-            <tr>
-              <td><code>/opsx:sync</code></td>
-              <td>Folds delta specs into <span class="path">openspec/specs/</span></td>
-              <td>Archive anything</td>
-              <td>With current main specs</td>
-            </tr>
-            <tr>
-              <td><code>/opsx:archive</code></td>
-              <td>Offers the sync, then moves the change into <span class="path">changes/archive/</span></td>
-              <td>Archive while a sync is still running</td>
-              <td>At a clean slate</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="note">
-        <span class="note-label">Two commands you will see referenced but do not have</span>
-        <p>
-          The installed workflows sometimes suggest <code>/opsx:continue</code> or
-          <code>/opsx:new</code>. Neither is installed here. When one is suggested, use the
-          CLI instead: <code>openspec status --change "&lt;name&gt;" --json</code> shows the
-          next artifact, and
-          <code>openspec instructions &lt;artifact-id&gt; --change "&lt;name&gt;" --json</code>
-          explains how to create it. Published OpenSpec documentation describes a few other
-          commands for the same reason — it is written against a different version.
-        </p>
-      </div>
-
-      <h3>When to reach for <code>/opsx:sync</code> on its own</h3>
-      <p>
-        Rarely. <code>/opsx:archive</code> runs the sync for you as part of archiving, which
-        is the normal path. Standalone sync is for when you want the permanent specs updated
-        <em>before</em> the change is finished — a long-running change whose first half has
-        shipped, for instance.
-      </p>
-    </section>
-
-    <!-- 06 -->
-    <section id="state">
-      <span class="sec-num">06</span>
-      <h2>Reading the state</h2>
-
-      <p>
-        These are read-only and safe to run at any time. Use them instead of guessing what
-        state a change is in.
-      </p>
-
-      <pre><code>npx openspec list                      <span class="c"># active changes, most recent first</span>
-npx openspec list --specs              <span class="c"># the permanent specs instead</span>
-npx openspec status --change "&lt;name&gt;"  <span class="c"># which artifacts exist, what is blocked</span>
-npx openspec show "&lt;name&gt;"             <span class="c"># read a change or a spec</span>
-npx openspec view                      <span class="c"># interactive dashboard of both</span>
-npx openspec validate --all --strict   <span class="c"># the check CI would run</span>
-npx openspec doctor                    <span class="c"># relationship health of the openspec root</span></code></pre>
-
-      <p>
-        <code>status</code> is the one to learn. It reports file existence, not correctness —
-        so an artifact reading <code>done</code> means the file is there, not that it is any
-        good. That is what step 5 of <a href="#loop">the loop</a> is for.
-      </p>
-    </section>
-
-    <!-- 07 -->
-    <section id="proposal">
-      <span class="sec-num">07</span>
-      <h2>What a good proposal does here</h2>
-
-      <p>
-        <span class="path">openspec/config.yaml</span> carries a <code>rules:</code> block for
-        each artifact type, and those rules are <strong>injected automatically</strong> when
-        the artifact is generated. You do not have to remember them. But knowing what they
-        ask for tells you what to check when you read the plan back — and a generated
-        artifact that ignores one is a defect worth catching.
-      </p>
-
-      <h4>proposal.md must</h4>
-      <ul>
-        <li>State which audience the change serves — sponsors, prospective members, or neither. <em>"Serves credibility only"</em> is a valid and common answer, but it has to be said out loud.</li>
-        <li>Name each entity's storage location if content is added, and confirm nothing is split across git and Strapi.</li>
-        <li>Declare any new runtime dependency. A second animation library, a second scroll system, or a third L1 route needs its own ADR <em>before</em> the proposal is viable.</li>
-      </ul>
-
-      <h4>specs must</h4>
-      <ul>
-        <li>Describe observable behaviour <strong>in both locales</strong>. A requirement that only holds in English is incomplete, not merely untranslated.</li>
-        <li>Separate the neutral server-rendered form of any date from the client-derived past/live/upcoming state.</li>
-        <li>Express reduced-motion and mobile fallbacks as <em>scenarios</em>, not as prose asides.</li>
-        <li>Cover zero, one and many entries for every collection.</li>
-      </ul>
-
-      <h4>design.md must</h4>
-      <ul>
-        <li>Name the motion tier (L1/L2/L3) of every animation, and the route it lives on.</li>
-        <li>State the per-route first-load JS impact, and whether any import reaches an animation library from a non-L1 route.</li>
-        <li>Say whether a new Strapi field is needed, and whether it is locale-specific.</li>
-        <li>Point at the ADRs and design documents rather than restating them.</li>
-      </ul>
-
-      <h4>tasks.md must</h4>
-      <ul>
-        <li>Order the work so the un-animated, reduced-motion baseline ships <strong>before</strong> anything built on top of it.</li>
-        <li>Include both locales wherever user-facing copy is added.</li>
-        <li>Name which CI gate covers the change — and if none does, say so rather than implying coverage.</li>
-      </ul>
-
-      <div class="note plan-note">
-        <span class="note-label">While implementing</span>
-        <p>
-          Keep the un-animated baseline working at <em>every</em> commit; never leave the site
-          in a state where the enhancement is required for the page to function. And add
-          content as data — if adding a record seems to require editing a layout, stop and
-          report it. That is a design defect, not a task detail.
-        </p>
-      </div>
-    </section>
-
-    <!-- 08 -->
-    <section id="first">
-      <span class="sec-num">08</span>
-      <h2>First changes, in order</h2>
-
-      <p>
-        Nothing is built yet, so the loop above has nothing to run against. This is a
-        <strong>starting sequence, not a schedule</strong> — each of these should become a
-        real change proposal that can argue with the ordering.
-      </p>
-
-      <div class="tw">
-        <table>
-          <thead>
-            <tr><th>#</th><th>Change</th><th>Why here</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Scaffold the workspace and <span class="path">apps/web</span></td>
-              <td>npm workspaces, Node 24 LTS pinned in <span class="path">.nvmrc</span> and <code>engines</code>, Next.js pinned to an exact 16.3.x version with the lockfile committed. Nothing else can start until this exists.</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>CI Tier A and <span class="path">apps/web/budgets.json</span></td>
-              <td>The import-graph rule and the weight budget are worth far more before the code exists than after. Retrofitting a budget onto a built site means deleting work.</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>Locale routing and the content pipeline</td>
-              <td>Path-prefixed locales, the localized URL segment map, MDX loading from <span class="path">content/</span>, and the locale-parity gate. Everything user-facing depends on this shape.</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>Design tokens as real CSS</td>
-              <td><code>@theme</code> custom properties from <span class="path">design/tokens.md</span>. The motion checks in CI can only assert "durations reference tokens" once tokens exist.</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td><span class="path">apps/cms</span>, R2, and the revalidation webhook</td>
-              <td>Follow <span class="path">docs/ops/cms-runbook.md</span> step by step; it is written for someone who has never seen the system. Includes the snapshot export — set it up now, not later.</td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>Sections, one change each</td>
-              <td>Missions, timeline baseline, schedule, events, alumni, sponsors. Each is a normal trip round the loop.</td>
-            </tr>
-            <tr>
-              <td>7</td>
-              <td>The L1 signature sequence</td>
-              <td><strong>Last.</strong> ADR 0003 deliberately does not decide the technique; that proposal must argue its own budget and ship the static fallback first. The site is launchable without it.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="note">
-        <span class="note-label">Two things to settle before writing much code</span>
-        <p>
-          Whether sponsors are ranked into tiers — decide it <em>before the first sponsor is
-          added</em>, because changing it later means renegotiating with people who were
-          promised a tier. And Vercel's commercial-use question in ADR 0001, which has a
-          deadline attached: the Galactic Summit.
-        </p>
-      </div>
-    </section>
-
-    <!-- 09 -->
     <section id="bite">
-      <span class="sec-num">09</span>
+      <span class="sec-num">05</span>
       <h2>Six rules that will bite you</h2>
 
       <p>
@@ -1337,15 +1020,17 @@ npx openspec doctor                    <span class="c"># relationship health of 
       <h3>1 · Motion is tiered, and most of the site may not use the library</h3>
       <p>
         L3 micro-interactions are <strong>CSS only, no exceptions</strong>; L2 section motion
-        uses <strong>no library</strong>; L1 signature motion may use GSAP, dynamically
-        imported, and is capped at <strong>two routes site-wide</strong> — the home hero and
-        <span class="path">/[locale]/timeline</span>. A third L1 requires its own ADR.
+        uses <strong>no library</strong>; L1 signature motion is capped at <strong>three
+        routes site-wide</strong> — home, missions and timeline. The home hero is a
+        hand-written WebGL shader and loads <strong>no library</strong>. GSAP, dynamically
+        imported, is allowed on the missions and timeline routes only. A fourth L1 route, or
+        a second animation library, requires its own ADR.
       </p>
       <p>
         The tie-break when a tier is not obvious: <strong>if it responds to a pointer it is
         L3; if it responds to a section entering the viewport it is L2; if someone would call
         it "the animation", it is L1</strong> and needs a route budget.
-        <span class="path">docs/adr/0003-motion-stack.md</span>
+        <span class="path">docs/adr/0006-motion-and-budgets.md</span>
       </p>
 
       <h3>2 · Nothing computes "now" on the server</h3>
@@ -1362,8 +1047,10 @@ npx openspec doctor                    <span class="c"># relationship health of 
         Adding a mission, talk, event, alumnus or sponsor must require adding
         <strong>data only</strong> — never editing a component or a layout. Every collection
         renders sensibly at zero, one and fifty entries. If a record needs a layout edit, that
-        is a defect to report, not a task to complete.
-        <span class="path">design/content-model.md</span>
+        is a defect to report, not a task to complete. The one exception is a mission's own
+        page, which may be individually designed; its row in the archive is still data only.
+        <span class="path">design/content-model.md</span>,
+        <span class="path">docs/adr/0007-design-system-and-site-artwork.md</span>
       </p>
 
       <h3>4 · Both locales, always, in the same pull request</h3>
@@ -1395,9 +1082,9 @@ npx openspec doctor                    <span class="c"># relationship health of 
       </p>
     </section>
 
-    <!-- 10 -->
+    <!-- 06 -->
     <section id="pr">
-      <span class="sec-num">10</span>
+      <span class="sec-num">06</span>
       <h2>Before you open a PR</h2>
 
       <p>
@@ -1409,8 +1096,8 @@ npx openspec doctor                    <span class="c"># relationship health of 
 
       <p>
         Gates are tiered by <strong>how long they make you wait</strong>. Fast checks run on
-        every push; the browser matrix runs only on pull requests to <code>main</code>, and
-        only when paths that could affect it changed. Actions minutes are unlimited, because
+        every push; the per-feature checks run only on pull requests to <code>main</code>, and only
+        when paths that could affect them changed. Actions minutes are unlimited, because
         this repository is public — ADR 0005 — so the tiering is about feedback speed, not
         cost. ADR 0004 was written under a minute budget and carries an amendment note
         saying so.
@@ -1419,24 +1106,40 @@ npx openspec doctor                    <span class="c"># relationship health of 
       <div class="tw">
         <table>
           <thead>
-            <tr><th>Tier</th><th>When</th><th>Target</th><th>What it asserts</th></tr>
+            <tr><th>Tier</th><th>Workflow</th><th>When</th><th>What it asserts</th></tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>A</strong></td>
+              <td><span class="path">.github/workflows/tier-a.yml</span></td>
               <td>Every push, every branch</td>
-              <td>&lt; 2 min</td>
-              <td>Typecheck · lint · <strong>the import-graph rule</strong> · first-load JS budget · four static motion checks · locale parity</td>
+              <td>Typecheck · lint, which includes <strong>the import-graph rule</strong> · stylelint (which properties may animate, durations as tokens) · the reduced-motion checks, one for CSS and one for the WebGL canvas · locale parity · the content, media and budget-checker unit tests · a production build · the per-route weight budgets</td>
             </tr>
             <tr>
               <td><strong>B</strong></td>
+              <td><span class="path">.github/workflows/tier-b-*.yml</span>, one per feature</td>
               <td>PRs to <code>main</code>, path-filtered</td>
-              <td>&lt; 10 min</td>
-              <td>Lighthouse · axe-core across generated routes · motion determinism where an L1 exists</td>
+              <td>That feature's own checks against a built site — route checks and, where there is something to interact with, browser tests — from the matching folder under <span class="path">tests/</span></td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <div class="note">
+        <span class="note-label">Specified, not built</span>
+        <p>
+          ADR 0004 also describes Lighthouse and axe-core checks. <strong>No workflow runs
+          either of them yet.</strong> Until one does, accessibility and page speed are
+          checked by hand; do not assume CI has covered them. The redesign plan adds both as
+          Tier B jobs (<span class="path">docs/redesign/DIRECTION.md</span>).
+        </p>
+      </div>
+
+      <p>
+        The workflow files are the source of truth for what runs. If this table and a file
+        under <span class="path">.github/workflows/</span> disagree, the file is right and
+        this table has a bug.
+      </p>
 
       <p>
         The import-graph rule is the load-bearing one. Because the animation library is
@@ -1467,13 +1170,14 @@ Mobile:          what a phone gets</code></pre>
       <p>
         An animation that cannot answer all three is not finished. A reduced-motion path means
         a <strong>genuine non-animated path</strong> — the same sequence played faster is not
-        an implementation.
+        an implementation. For a canvas or WebGL animation that means the canvas does not
+        start at all under reduced motion, and a static image shows first in every case.
       </p>
     </section>
 
-    <!-- 11 -->
+    <!-- 07 -->
     <section id="agents">
-      <span class="sec-num">11</span>
+      <span class="sec-num">07</span>
       <h2>Working with agents</h2>
 
       <p>
@@ -1498,7 +1202,8 @@ Mobile:          what a phone gets</code></pre>
             <tr><td>Anything GSAP</td><td><code>gsap-*</code> skills — core, timeline, ScrollTrigger, react, plugins, performance</td></tr>
             <tr><td>Interface motion: hover, focus, press, toasts</td><td><code>emil-design-eng</code>, <code>animate</code>, <code>apple-design</code></td></tr>
             <tr><td>Interface critique, layout, hierarchy</td><td><code>impeccable</code></td></tr>
-            <tr><td>The spec workflow</td><td>The <code>openspec-*</code> skills and this page</td></tr>
+            <tr><td>three.js</td><td>Nobody. <code>threejs-*</code> skills may be installed, but this site does not use three.js — see below</td></tr>
+            <tr><td>How work moves</td><td>This page. No skill owns it</td></tr>
           </tbody>
         </table>
       </div>
@@ -1508,47 +1213,58 @@ Mobile:          what a phone gets</code></pre>
         motion guidance has no authority over a button hover.
         <span class="path">design/motion.md</span>
       </p>
+      <p>
+        <strong>GSAP and three.js.</strong> GSAP may be imported only on the missions and
+        timeline routes. The home hero is a hand-written shader with no library. three.js is
+        not used: the hero is one object seen from one camera, which a few kilobytes of
+        shader code draw and three.js would spend about 150 KB on.
+        <span class="path">docs/adr/0006-motion-and-budgets.md</span>. The full routing of
+        skills is in <span class="path">docs/agent-skills.html</span>.
+      </p>
 
       <h3>What an agent may not decide alone</h3>
       <ul>
         <li>The stack. It is settled in ADR 0001 and 0002 and is not open for renegotiation.</li>
-        <li>A third L1 route, or a second animation library — both require their own ADR first.</li>
+        <li>A fourth L1 route, or a second animation library — both require their own ADR first.</li>
         <li>Any budget exception. A route's first-load cap is not raised by an agent noticing it would be convenient.</li>
         <li>Anything an ADR decided. If the ADR is wrong, write a new ADR that supersedes it — do not quietly diverge.</li>
       </ul>
 
-      <h3>Two local details</h3>
+      <h3>Three local details</h3>
       <ul>
         <li>If the <code>impeccable</code> hook is installed, UI edits get critiqued automatically and the feedback arrives as hook output. It needs <code>node</code> on <code>PATH</code>; without it, it silently does nothing. Not having it is not an error.</li>
-        <li>Its font guidance flags Inter. That is <strong>deliberately overridden</strong> here for Turkish glyph coverage, and recorded in <span class="path">design/brand.md</span>. Dismiss it with a pointer rather than re-litigating it every run.</li>
+        <li>Its font guidance flags Inter. Inter is the body face <strong>on purpose</strong>, recorded in <span class="path">design/brand.md</span>. The display faces are Anton and Michroma, which both cover Turkish in full. Dismiss the flag with a pointer rather than re-litigating it every run.</li>
         <li>Never hand-edit anything under a <span class="path">skills/</span> directory — edits diverge from the recorded hash and vanish at the next sync.</li>
       </ul>
     </section>
 
-    <!-- 12 -->
+    <!-- 08 -->
     <section id="unusual">
-      <span class="sec-num">12</span>
+      <span class="sec-num">08</span>
       <h2>Unusual situations</h2>
 
       <h3>You got pulled onto something else mid-change</h3>
       <p>
-        Nothing breaks. Changes are folders, not sessions. Propose the second change, work it,
-        archive it, then <code>/opsx:apply &lt;first-change&gt;</code> — it resumes at the
-        first unticked task. Keep them on separate branches.
+        Nothing breaks. Push the branch and open the pull request as a <strong>draft</strong>,
+        with a line in the description saying what is done and what is left. Start the other
+        work on its own branch from <code>main</code>. A branch that exists only on your
+        laptop is the thing to avoid: the next person cannot see it.
       </p>
 
       <h3>The change turned out to be a bad idea</h3>
       <p>
-        Delete the folder under <span class="path">openspec/changes/</span> and close the
-        branch. An abandoned change is not worth archiving; the archive is for work that
-        shipped.
+        Close the pull request with one sentence saying why, and delete the branch. The closed
+        pull request is the record; that sentence saves the next person from trying the same
+        thing.
       </p>
 
-      <h3>The change has no specs — docs, CI, tooling</h3>
+      <h3>You found a reference to <code>openspec/</code></h3>
       <p>
-        Archive with <code>npx openspec archive "&lt;name&gt;" --skip-specs</code>. Nothing
-        about observable behaviour changed, so there is no delta to fold into the permanent
-        specs.
+        Code comments, CI comments and older documents point into
+        <span class="path">openspec/changes/</span>. That folder is history and is kept so
+        those pointers still lead somewhere. Read what it says if it helps; do not add to it,
+        and do not run the <code>openspec</code> CLI. Some pointers name a folder that has
+        since moved under <span class="path">openspec/changes/archive/</span>.
       </p>
 
       <h3>You need to change something an ADR decided</h3>
@@ -1559,18 +1275,17 @@ Mobile:          what a phone gets</code></pre>
         exactly the thing that makes it useful in 2029.
       </p>
 
-      <h3>You resolved or invalidated an <code>ASSUMPTION:</code></h3>
+      <h3>You had to assume something you could not verify</h3>
       <p>
-        There is <strong>one <code>ASSUMPTION:</code> line left</strong>, in
-        <span class="path">design/tokens.md</span> — the brand palette, which cannot be
-        settled until the brand colours exist. Everything else was resolved on 2026-08-16.
-        They are deliberate, marking things that were assumed rather than verified. Find
-        them with:
+        Write it down as a line starting with <code>ASSUMPTION:</code> in the document it
+        belongs to, so it can be found and closed later. The last one from the 2026 build was
+        the invented palette; ADR 0007 closed it with colours measured from the team's
+        artwork. Find any that are open with:
       </p>
-      <pre><code>grep -rn "ASSUMPTION:" docs design openspec</code></pre>
+      <pre><code>grep -rn "ASSUMPTION:" docs/adr design</code></pre>
       <p>
         If your work settles one, correct the document in the same pull request rather than
-        leaving it to drift. Archiving prompts you to do this; take the prompt seriously.
+        leaving it to drift.
       </p>
 
       <h3>Something in this document is wrong</h3>
@@ -1580,9 +1295,9 @@ Mobile:          what a phone gets</code></pre>
       </p>
     </section>
 
-    <!-- 13 -->
+    <!-- 09 -->
     <section id="glossary">
-      <span class="sec-num">13</span>
+      <span class="sec-num">09</span>
       <h2>Glossary</h2>
 
       <div class="tw">
@@ -1590,23 +1305,23 @@ Mobile:          what a phone gets</code></pre>
           <thead><tr><th>Term</th><th>Means</th></tr></thead>
           <tbody>
             <tr><td><strong>ADR</strong></td><td>Architecture Decision Record. One document per significant decision, recording the context, the decision, its consequences and the alternatives rejected. Never edited once accepted — superseded by a new one instead.</td></tr>
-            <tr><td><strong>Artifact</strong></td><td>One of the planning documents in a change folder: proposal, specs, design, tasks.</td></tr>
-            <tr><td><strong>Capability</strong></td><td>A named area of behaviour that specs are organised under — the directory under <span class="path">specs/</span>.</td></tr>
-            <tr><td><strong>Delta spec</strong></td><td>The requirements a change <em>adds, modifies, removes or renames</em> — not a full copy of the spec. Archiving folds the delta into the permanent spec.</td></tr>
+            <tr><td><strong>Deferred animation code</strong></td><td>JavaScript that is downloaded only when an animation is about to play, gzipped, per route. Capped separately from first-load JS: 45 KB on home, 50 KB on missions and timeline, none elsewhere.</td></tr>
             <tr><td><strong>First-load JS</strong></td><td>The JavaScript a visitor downloads before the page is interactive, gzipped, per route. Capped on every route including L1 ones; the numbers live in <span class="path">design/motion.md</span> and <span class="path">apps/web/budgets.json</span>.</td></tr>
-            <tr><td><strong>L1 / L2 / L3</strong></td><td>Motion tiers. L1 signature (library allowed, two routes only), L2 section (no library), L3 micro (CSS only).</td></tr>
+            <tr><td><strong>L1 / L2 / L3</strong></td><td>Motion tiers. L1 signature (three routes only: home, missions, timeline; GSAP on the last two, no library on home), L2 section (no library), L3 micro (CSS only).</td></tr>
             <tr><td><strong>KVKK</strong></td><td>Turkey's personal data protection law. Unresolved for this project, which is why third-party analytics and embeds are banned and why alumni consent fields are required.</td></tr>
             <tr><td><strong>On-demand revalidation</strong></td><td>Static pages are rebuilt when the CMS publishes and pings the site — not on a timer. A timer is explicitly forbidden.</td></tr>
+            <tr><td><strong>OpenSpec</strong></td><td>The spec-driven workflow tool the site was first built with in 2026. Dropped in December 2026. <span class="path">openspec/</span> is its frozen record.</td></tr>
             <tr><td><strong>Reduced motion</strong></td><td><code>prefers-reduced-motion</code>. Requires a genuine non-animated path, not a shortened animation.</td></tr>
+            <tr><td><strong>Site artwork</strong></td><td>Image files that are part of the design rather than content: the wordmark, the hero still, one patch per mission. Each under 150 KB, in <span class="path">apps/web/public/</span>. The one named exception to "media never in git" — ADR 0007.</td></tr>
             <tr><td><strong>Tier A / Tier B</strong></td><td>The two CI gate levels — fast checks on every push, browser-based checks on PRs to <code>main</code>.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 14 -->
+    <!-- 10 -->
     <section id="open">
-      <span class="sec-num">14</span>
+      <span class="sec-num">10</span>
       <h2>Open items</h2>
 
       <p>
@@ -1623,92 +1338,80 @@ Mobile:          what a phone gets</code></pre>
             </tr>
             <tr>
               <td><code>&lt;DOMAIN&gt;</code> is unregistered</td>
-              <td>It appears as a placeholder in four documents. Register it (Cloudflare Registrar, per the runbook step 1) and replace every occurrence.</td>
+              <td>It appears as a placeholder in six documents (<code>grep -rn "&lt;DOMAIN&gt;" docs design</code>). Register it (Cloudflare Registrar, per the runbook step 1) and replace every occurrence.</td>
             </tr>
             <tr>
-              <td>1 <code>ASSUMPTION:</code> line</td>
-              <td>Only <span class="path">design/tokens.md</span> is left: the palette was invented because no brand colours existed. It closes when someone produces real ones — every other assumption was resolved on 2026-08-16.</td>
-            </tr>
-            <tr>
-              <td>Make the repository public, then protect <code>main</code></td>
-              <td>Decided in ADR 0005 but <strong>not yet done</strong>. Branch protection is unavailable on a private repository without a paid plan, which is why the repository becomes public. Runbook step 0 has the sequence, and it should happen <em>before</em> <span class="path">apps/cms</span> exists — auditing a documentation-only history for secrets takes minutes.</td>
-            </tr>
-            <tr>
-              <td>The conventions in <a href="#conventions">section 15</a></td>
-              <td>Proposed, not ratified. Ratify or replace them.</td>
+              <td>Lighthouse and axe-core in CI</td>
+              <td>ADR 0004 specifies both and no workflow runs either. Until they exist, accessibility and page speed are checked by hand.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- conventions -->
+    <!-- 11 -->
     <section id="conventions">
-      <span class="sec-num">15</span>
-      <h2>Proposed conventions</h2>
+      <span class="sec-num">11</span>
+      <h2>Conventions</h2>
 
       <p>
-        None of the following is settled anywhere in the repository. They are proposals,
-        marked the way the ADRs mark their own assumptions, so that the team has something
-        concrete to argue with rather than a blank. <strong>Ratify, amend or replace
-        them</strong> — but decide, because five contributors improvising five conventions is
-        the outcome nobody wants.
+        These were proposals during the 2026 build. The team <strong>ratified them on
+        2026-12-11</strong>, with the changes that dropping OpenSpec required. They are
+        conventions, not CI gates, except where a line says otherwise. To change one, change
+        this section in a pull request.
       </p>
 
       <div class="proposed">
-        <h4>Branch names <span class="tag">proposed</span></h4>
+        <h4>Branch names <span class="tag">ratified 2026-12-11</span></h4>
         <p>
-          <code>change/&lt;openspec-change-name&gt;</code> for anything with a change
-          proposal, so <code>git branch</code> and <code>openspec list</code> read the same.
-          <code>fix/&lt;short-description&gt;</code> and
-          <code>content/&lt;entity&gt;-&lt;slug&gt;</code> for work without one.
+          <code>feat/</code>, <code>fix/</code>, <code>docs/</code>, <code>content/</code>
+          and <code>chore/</code>, followed by a short description. While the redesign runs,
+          its branches are <code>redesign/&lt;page&gt;</code>. Older branches named
+          <code>change/&lt;name&gt;</code> are from the OpenSpec period.
         </p>
       </div>
 
       <div class="proposed">
-        <h4>One change per branch, per pull request <span class="tag">proposed</span></h4>
+        <h4>One change per branch, per pull request <span class="tag">ratified 2026-12-11</span></h4>
         <p>
-          The pull request carries the spec delta <em>and</em> the code that implements it.
-          Two changes in one branch means a reviewer cannot approve half of it.
+          Two changes in one branch means a reviewer cannot approve half of it. Small pull
+          requests get reviewed; large ones get skimmed.
         </p>
       </div>
 
       <div class="proposed">
-        <h4>Commit messages <span class="tag">proposed</span></h4>
+        <h4>Commit messages <span class="tag">ratified 2026-12-11</span></h4>
         <p>
-          <code>feat:</code> <code>fix:</code> <code>docs:</code> <code>content:</code>
-          <code>chore:</code>, with the change name in the body. Not enforced by CI — this is
-          a readability convention, not a gate.
+          Conventional-commit prefixes: <code>feat:</code> <code>fix:</code>
+          <code>docs:</code> <code>content:</code> <code>chore:</code>, with an optional
+          scope, as in <code>feat(web):</code>. Not enforced by CI — this is a readability
+          convention, not a gate.
         </p>
       </div>
 
       <div class="proposed" id="conventions-skip">
-        <h4>When to skip OpenSpec entirely <span class="tag">proposed</span></h4>
+        <h4>How much plan a change needs <span class="tag">ratified 2026-12-11</span></h4>
         <p>
-          Typos, copy edits, adding a single content record, dependency bumps, and fixing a
-          broken link. The threshold: <strong>if it changes observable behaviour or adds a
-          dependency, it needs a change proposal.</strong> When genuinely unsure, propose —
-          the proposal is four short documents, and being wrong the other way means an
-          undocumented behaviour change.
+          <strong>None:</strong> typos, copy edits, one content record, dependency bumps.
+          Open the pull request.
+        </p>
+        <p>
+          <strong>A plan in the pull request:</strong> anything that changes observable
+          behaviour. Describe what will change and how before or alongside the code, in the
+          pull request description.
+        </p>
+        <p>
+          <strong>A new ADR first:</strong> anything that contradicts an ADR. Write the ADR
+          that supersedes it, get that reviewed, then build.
         </p>
       </div>
 
       <div class="proposed">
-        <h4>Review <span class="tag">proposed</span></h4>
+        <h4>Review <span class="tag">ratified 2026-12-11</span></h4>
         <p>
-          One peer review plus the merge checker, per the team shape recorded in ADR 0001. A
-          pull request touching motion is not reviewable until the screen recording is
-          attached — the reviewer should say so and stop rather than approving on the code
-          alone.
-        </p>
-      </div>
-
-      <div class="proposed">
-        <h4>Archive after merge <span class="tag">proposed</span></h4>
-        <p>
-          Run <code>/opsx:archive</code> on <code>main</code>, after the merge, by whoever
-          authored the change. Archiving moves directories; doing it before the merge puts
-          that move inside the pull request and makes the diff harder to read.
+          One peer review plus green checks. The ruleset on <code>main</code> enforces both.
+          A pull request touching motion needs a screen recording — the reviewer should say
+          so and stop rather than approving on the code alone.
         </p>
       </div>
     </section>
@@ -1722,7 +1425,8 @@ Mobile:          what a phone gets</code></pre>
       where they disagree with this page.
     </p>
     <p>
-      Palette and type derive from <span class="path">design/tokens.md</span>. There is no
+      This page keeps the palette <span class="path">design/tokens.md</span> had during the
+      2026 build; it was not restyled with the site. There is no
       orange anywhere on this page: it is reserved for launch, live, upcoming and the primary
       call to action, and a process document is none of those.
     </p>

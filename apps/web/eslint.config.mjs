@@ -23,7 +23,7 @@ import gsapReducedMotion from "./eslint-rules/gsap-reduced-motion.mjs";
 // `gsap/ScrollTrigger`), never separate npm packages, so `gsap/*` covers
 // "any GSAP plugin" without naming each one.
 const GSAP_RESTRICTED_MESSAGE =
-  "gsap, @gsap/react and GSAP plugins may only be dynamically imported, and only from the home hero route or /[locale]/timeline. See design/motion.md.";
+  "gsap and GSAP plugins may only be dynamically imported, and only from the Missions and Timeline signature folders. See docs/adr/0006-motion-and-budgets.md.";
 
 // Matches an ImportExpression (`import(...)`) whose literal source is
 // `gsap`, `gsap/<plugin>`, or `@gsap/react`.
@@ -68,25 +68,13 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // The "path zone" exception: the two L1 route segments named in
-    // design/motion.md may import GSAP dynamically. Neither directory
-    // exists yet — locale routing has not landed (see design.md's Context)
-    // — so these globs are written against the route paths design/motion.md
-    // specifies for when that structure exists, not against a real one:
-    //
-    //  - The home hero route, `/[locale]`: files colocated directly inside
-    //    app/[locale]/ (e.g. app/[locale]/page.tsx), plus any Next.js
-    //    private folder (an `_`-prefixed segment, which Next.js excludes
-    //    from routing) nested under it. Deliberately NOT app/[locale]/**
-    //    recursively — that would also exempt sibling routes nested under
-    //    the locale segment, such as the eventual /[locale]/missions, which
-    //    are not L1.
-    //  - /[locale]/timeline: the whole app/[locale]/timeline/ subtree — this
-    //    route has no sibling routes nested under it to accidentally exempt.
+    // The "path zone" exception (docs/adr/0006-motion-and-budgets.md): GSAP may be
+    // imported dynamically only from the private folders of the two scroll-linked
+    // signature routes, Missions and Timeline. The home hero is a hand-written shader
+    // and imports no library, so the home route is not in this list.
     files: [
-      "app/\\[locale\\]/*.{js,jsx,ts,tsx}",
-      "app/\\[locale\\]/_*/**/*.{js,jsx,ts,tsx}",
-      "app/\\[locale\\]/timeline/**/*.{js,jsx,ts,tsx}",
+      "app/\\[locale\\]/\\(missions\\)/_assembly/**/*.{js,jsx,ts,tsx}",
+      "app/\\[locale\\]/\\(timeline\\)/_signature/**/*.{js,jsx,ts,tsx}",
     ],
     rules: {
       "no-restricted-syntax": "off",

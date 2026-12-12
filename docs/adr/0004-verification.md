@@ -7,9 +7,22 @@
   is available. **Every gate in this ADR stands; only the constraint that motivated the
   tiering changed.** The original reasoning is left in place rather than rewritten, because
   a 2029 reader needs to see what was true when this was decided.
+- **Amended by:** [0006-motion-and-budgets.md](0006-motion-and-budgets.md) — the route list
+  of the import rule, the list of properties that may animate, one new static check (a file
+  that creates a WebGL context must read `prefers-reduced-motion`), and the budgets.
 - **Related:** [0001-stack.md](0001-stack.md), [0003-motion-stack.md](0003-motion-stack.md),
   [../../design/motion.md](../../design/motion.md),
   [../../.github/PULL_REQUEST_TEMPLATE.md](../../.github/PULL_REQUEST_TEMPLATE.md)
+
+> **Amended 2026-12-11 by [0006-motion-and-budgets.md](0006-motion-and-budgets.md).** 0006
+> supersedes 0003, so where the text below points at 0003 for a budget or a route, read
+> 0006. Four things changed: GSAP may be imported from the Missions and Timeline routes
+> (the home hero uses no library); colour properties, `clip-path` and `stroke-dashoffset`
+> may transition or animate alongside `transform` and `opacity`; a new static check
+> requires any file that creates a WebGL context to read `prefers-reduced-motion`; and the
+> deferred animation budget is 50 KB on Missions and Timeline, 45 KB on home. The gates
+> themselves are otherwise as described. One correction to the record: the Lighthouse and
+> axe-core Tier B gates described below were never built as of 2026-12-11.
 
 ## Context
 

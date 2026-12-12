@@ -132,9 +132,10 @@ npm run dev -w apps/web      # website at http://localhost:3000
 npm run develop -w apps/cms  # Strapi admin at http://localhost:1337/admin
 ```
 
-The website needs environment variables to reach Strapi. Copy `apps/web/.env.example` to
-`.env.local` and fill it. The secrets are in the Vercel and DigitalOcean dashboards — they are
-not in this repository and must never be committed.
+The website needs environment variables to reach Strapi. There is no
+`apps/web/.env.example`; create `apps/web/.env.local` yourself. The variables are listed in
+[README.md](../README.md#running-it-locally). The secrets are in the Vercel and DigitalOcean
+dashboards — they are not in this repository and must never be committed.
 
 ## Deploying
 
@@ -166,10 +167,8 @@ plan, and that is the whole reason the repository is public rather than private.
 [adr/0005-repository-visibility.md](adr/0005-repository-visibility.md) before making it
 private, because doing so silently switches the protection off rather than warning you.
 
-**Not set up yet as of 2026-08-16.** The repository is still private and there is no
-ruleset. Runbook step 0 is the sequence, and it should be done before any application code
-lands. If you are reading this and it is still true, do it — it takes ten minutes now and
-grows harder every month.
+**In place as of 2026-12-11.** The repository is public and the `main protection` ruleset
+is active. Runbook step 0 records the sequence that was followed.
 
 ## Where things are
 
@@ -181,7 +180,7 @@ content/timeline/    Timeline entries (git)
 design/              Design system: tokens, motion, content model, i18n, brand
 docs/adr/            Architecture decisions and why they were made
 docs/ops/            Runbook
-openspec/            Spec-driven workflow config; config.yaml is the project constitution
+openspec/            History. The 2026 build used OpenSpec; frozen, do not add to it
 ```
 
 ### Where the backups are — read this part
