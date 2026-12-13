@@ -39,7 +39,7 @@ npm run stylelint
 ```
 
 The eight SSR tests check zero/one/fifty records, stable descending order without
-mutating input, raw neutral dates, bilingual notices and optional imagery. They do
+mutating input, the year shown from the ISO date, bilingual notices and optional imagery. They do
 not prove visual layout or keyboard scrolling. They use the existing TypeScript
 compiler and the web workspace's React version, so the CMS React version cannot
 contaminate rendering.
@@ -91,3 +91,19 @@ instants sort by their parsed value; rendering never reads the current time.
 Sitemap discovery includes populated timeline routes only when
 `NEXT_PUBLIC_SITE_URL` is configured. It never publishes the unresolved domain
 placeholder. Other section owners remain responsible for their own entries.
+
+## Redesign (December 2026)
+
+The entries now exist, in `content/timeline/`. The strip is drawn in the new design: one
+hairline axis, a tick and a year per entry, no cards. Things a future editor should know:
+
+- **Only the year is printed.** `index.json` needs a full ISO date to sort by, but most
+  days are not on record. The `<time>` element keeps the full value in `datetime`; if a
+  day matters to readers, write it in the caption, as the Galactic Summit entry does.
+- **Links to mission pages go in the caption**, as Markdown links, one per language file.
+  `index.json`'s `link` is a single address for both languages, and mission addresses
+  differ by language (`/en/missions/…`, `/tr/gorevler/…`).
+- **Mission patches are reused** from `apps/web/public/missions/<id>/patch.webp` and shown
+  at badge size. Photographs do not go in git (ADR 0007).
+- **On the home page** the component's own heading is visually hidden, because the home
+  section prints a heading above it. It is still there for assistive technology.
