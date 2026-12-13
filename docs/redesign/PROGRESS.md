@@ -17,8 +17,8 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 
 | # | Item | State | Where it gets done |
 | --- | --- | --- | --- |
-| 1 | News card with a cover image | Half: the layout bug is fixed (pull request 50), the list is not redesigned | Phase 3, News |
-| 2 | An announcement opens its own page | Not done | Phase 3, News |
+| 1 | News card with a cover image | Done on `redesign/news`, waits for review: a card list with the cover shown whole | Phase 3, News |
+| 2 | An announcement opens its own page | Done on `redesign/news`, waits for review: `/en/news/<slug>` and `/tr/duyurular/<slug>`, no deploy needed for a new one | Phase 3, News |
 | 3 | Black background with stars | Done (pull request 58) | |
 | 4 | Quasar opening animation | Done (pull request 58) | |
 | 5 | About text in both languages | Not done | Phase 3, About and Join |
@@ -79,6 +79,10 @@ Phase 2, merged into `main` as pull request 58:
   been exercised by turning WebGL off.
 - The Tier B suites for pages not yet redesigned (schedule, events, summit, news, alumni,
   timeline, project platform) have not been run against the new shell.
+- News is redesigned on `redesign/news` and waits for review. It moves `dynamicParams =
+  false` from the locale layout to each page, the same change the Summit branch makes, so
+  the two merge cleanly in either order. The one published announcement has "Dil: Tr" as
+  its excerpt and `announcement` as its slug; both are CMS content for the team to fix.
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
 

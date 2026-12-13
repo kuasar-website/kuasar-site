@@ -27,6 +27,7 @@ function homePath(locale: Locale): string {
 }
 
 export const dynamic = "error";
+export const dynamicParams = false;
 export const revalidate = false;
 
 export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
