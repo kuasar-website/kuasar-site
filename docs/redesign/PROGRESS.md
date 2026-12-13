@@ -157,6 +157,38 @@ Home page at `origin/main` after pull request 61, before any motion work.
 - "Before" screenshots at 375, 768 and 1440 px in both languages are in
   `docs/redesign/screenshots/home-motion/phase-0/` (ignored by git).
 
+### The CSS list, built 2026-12-13 (step 2 below)
+
+No library, no rule change, no budget change. What each item became:
+
+| Item | Built as | Level | Reduced motion | Phone |
+| --- | --- | --- | --- | --- |
+| Staggered reveals | Each piece of a section rises on its own scroll position, offset by `--order` where pieces share a line | L2 | Not animated | Same order, half the rise |
+| Hero reacts to scroll | The picture dims and falls behind, the text leaves more slowly, over the hero's exit | L2, the page's one parallax | Not animated | Same |
+| Mission patches | The patch's frame turns and scales into place; the hover tilt stays on the image | L2 | Not animated | Same |
+| Count-up | `components/home/count-up.tsx`. **Rendered nowhere**: the figures have to come from the team | L3 | Final value, no count | Same |
+| Line drawing | List rules, the section label rule and the summit label rule draw from the left | L2 | Not animated | Same |
+| Hover states | Text links: underline sweep and a longer arrow nudge | L3 | Instant | No hover |
+| Starfield drift | A second, fainter star layer drifting one tile per 300 s | Ambient | Not shown | Not shown |
+
+Where this differs from the list:
+
+- The home page has no time rail. The agenda's row rules stand in for it.
+- "Image zoom inside its frame" on hover was not built: the only framed image on the page,
+  the speaker portrait, is not a link. Instead the portrait eases back inside its frame as
+  it scrolls into view.
+- The staggers need scroll timelines. A browser without them shows the section's single
+  fade-and-rise as before; the per-piece order has no `IntersectionObserver` fallback.
+- Three shared files changed, each by one small rule: `components/ui/section.module.css`
+  (the label rule draws), `components/ui/action-link.module.css` (the text-link hover) and
+  `components/shell/site-shell.module.css` (the drift layer). All three apply on every
+  route. `--duration-drift` is new in `globals.css` and `design/tokens.md`.
+
+Measured the same way as the baseline: first-load 145.0 KB (was 144.9), deferred 3.8 KB
+(unchanged), Largest Contentful Paint 3.5 s median of five (unchanged; runs 3.5, 3.5, 3.4,
+3.5, 3.5). Screenshots are in `docs/redesign/screenshots/home-motion/phase-1/` and
+`phase-1-reduced/`.
+
 Order of work, one pull request each:
 
 1. Baseline: record first-load size, deferred size and Largest Contentful Paint for home as

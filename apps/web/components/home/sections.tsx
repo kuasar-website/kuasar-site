@@ -133,21 +133,22 @@ export function MissionsSection({ locale }: SectionProps) {
       id="missions"
       label={copy.label}
       lede={copy.lede}
-     
     >
       <ol className={styles.rows}>
         {missions.map((mission) => (
           <li className={styles.row} key={mission.id}>
             {/* Site artwork (docs/adr/0007): a plain image, not the media-host loader. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              alt=""
-              className={styles.patch}
-              height={480}
-              loading="lazy"
-              src={mission.facts.patch}
-              width={480}
-            />
+            <span className={styles["patch-frame"]}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                alt=""
+                className={styles.patch}
+                height={480}
+                loading="lazy"
+                src={mission.facts.patch}
+                width={480}
+              />
+            </span>
             <h3 className={styles["row-name"]} lang="en">
               <Link href={mission.href}>{mission.name}</Link>
             </h3>

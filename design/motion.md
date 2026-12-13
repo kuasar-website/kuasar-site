@@ -125,7 +125,18 @@ section size, 450ms reads as a twitch.
   own line, tied to scroll position (`components/ui/section.module.css`). It is part of
   the same one reveal, not a second one, and exists only where the browser has scroll
   timelines; elsewhere the headline is simply there.
-- **At most one light parallax per page** (a photograph or a patch).
+- **Inside a section the pieces arrive in order** on the home page: rules draw from the
+  left, then text, rows and cards rise, and a mission patch turns and settles into its row
+  (`components/home/home.module.css`). Each piece is tied to its own scroll position, so
+  it is still one reveal per piece and nothing plays off screen. It exists only where the
+  browser has scroll timelines; elsewhere the section's single reveal is all there is.
+- **At most one light parallax per page** (a photograph or a patch). On the home page it is
+  the hero: as it is scrolled away the picture dims and falls behind and the text leaves a
+  little more slowly (`components/hero/hero.module.css`).
+- **One ambient loop, site-wide**: a second, fainter layer of stars drifts over the static
+  starfield, one tile per `--duration-drift` (`components/shell/site-shell.module.css`).
+  Only at 48rem and wider, never under reduced motion. It is the only animation on the
+  site that loops without being asked, and there is not to be a second one.
 - **CSS only**: a scroll-driven animation where the browser has it, an
   `IntersectionObserver` fallback where it does not. No library.
 - A page is complete with every reveal switched off. Under reduced motion the section is
@@ -140,7 +151,7 @@ defect, not a variation.
 | --- | --- | --- |
 | **Primary CTA** | Explore Missions, Join KUASAR, Register | Fill lightens to `--color-cta-hover` |
 | **Secondary, outline** | Discover Galactic Summit | Border brightens |
-| **Text link with arrow** | Learn more → | Arrow shifts ~2px |
+| **Text link with arrow** | Learn more → | The underline sweeps in from the left at full strength; the arrow shifts ~4px |
 
 Hover stays minimal: arrow shift, slight scale, or border change. Nothing else.
 
