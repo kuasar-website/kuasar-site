@@ -79,6 +79,10 @@ Phase 2, merged into `main` as pull request 58:
   been exercised by turning WebGL off.
 - The Tier B suites for pages not yet redesigned (schedule, events, summit, news, alumni,
   timeline, project platform) have not been run against the new shell.
+- Schedule is redesigned on `redesign/schedule` and waits for review: the event types sit
+  at the calendar's right, the agenda is hairline rows. Its suite passed without a change.
+  `tier-b-schedule.yml` runs on pushes to `change/schedule-calendar` and on pull requests
+  that touch the schedule's files.
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
 

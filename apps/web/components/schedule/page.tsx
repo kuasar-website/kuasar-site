@@ -5,6 +5,7 @@ import { sectionAlternates } from "../../lib/i18n/metadata";
 import { loadSchedule, scheduleConfigured } from "./content";
 import { SCHEDULE_COPY } from "./copy";
 import { ScheduleCalendar } from "./schedule-calendar";
+import styles from "./schedule.module.css";
 
 export type SchedulePageProps = { params: Promise<{ locale: string }> };
 export function scheduleParams(locale: string, expected: Locale) {
@@ -18,8 +19,12 @@ export async function scheduleMetadata(params: SchedulePageProps["params"], expe
 export async function SchedulePage({ params, locale }: SchedulePageProps & { locale: Locale }) {
   if ((await params).locale !== locale || !scheduleConfigured()) notFound();
   const events = await loadSchedule(locale);
+  const copy = SCHEDULE_COPY[locale];
   return <>
-    <h1 className="px-6 pt-16 text-4xl font-semibold text-ink">{SCHEDULE_COPY[locale].heading}</h1>
+    <header className={styles.head}>
+      <p className={styles.kicker}>{copy.kicker}</p>
+      <h1 className={styles.h1}>{copy.heading}</h1>
+    </header>
     <ScheduleCalendar locale={locale} events={events} />
   </>;
 }
