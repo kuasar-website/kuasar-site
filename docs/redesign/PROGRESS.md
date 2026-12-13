@@ -286,8 +286,8 @@ the headlines stay plain. Recordings are in
 
 ### The Lenis trial, built 2026-12-13 (step 5 below)
 
-**A trial: the owner keeps or removes it at the closing pass, and if nobody decides it is
-removed** (ADR 0008).
+**Decided 2026-12-13: the owner keeps it.** ADR 0008 allowed it as a trial to be kept or
+removed at the closing pass; the decision is recorded in `design/motion.md`.
 
 - **One module, one call site:** `components/home/patch-scene/smooth-scroll.ts`, called
   once from `patch-scene.tsx` when the page loads. Removing the trial is deleting that
