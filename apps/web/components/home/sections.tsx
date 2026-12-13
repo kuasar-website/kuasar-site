@@ -201,7 +201,11 @@ export async function EventsSection({ locale }: SectionProps) {
         label={copy.label}
         lede={copy.lede}
       >
-        <article className={styles.talk} lang={latest.contentLocale}>
+        <article
+          className={styles.talk}
+          data-split-headline=""
+          lang={latest.contentLocale}
+        >
           {latest.speakerPortrait ? (
             <div className={styles.portrait}>
               <MediaImage
@@ -269,7 +273,7 @@ export async function ProjectsSection({ locale }: SectionProps) {
   return (
     <Reveal>
       <Section headline={copy.headline} label={copy.label} lede={copy.lede}>
-        <ol className={styles.projects} data-split-headline="">
+        <ol className={styles.projects}>
           {projects.map(({ project, group }) => (
             <li key={project.id} lang={project.contentLocale}>
               <p className={styles.kicker} lang={locale}>
