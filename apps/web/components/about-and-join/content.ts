@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n/segments";
  * WHOSE WORDS ARE THESE
  * - The team's own, word for word: the three Turkish paragraphs in ABOUT_COPY.tr.mission.paragraphs.
  * - Facts from the team: founded in 2022; a first year of research, team formation and
- *   preparation; first competition in 2023; two teams (Roket Takımı, Hibrit Roket Motoru
+ *   preparation; first competition TEKNOFEST 2024, with ORIJIN-3C48; two teams (Roket Takımı, Hibrit Roket Motoru
  *   Takımı) and three units (sosyal medya, finans, etkinlik); TEKNOFEST and Spaceport America Cup.
  * - Written during the December 2026 redesign and NOT yet checked by the team: all of the
  *   English, every label, headline and kicker, the story steps, and the one-line description
@@ -110,7 +110,7 @@ export const ABOUT_COPY: Readonly<Record<Locale, AboutCopy>> = {
       headline: "Since 2022",
       steps: [
         { when: "2022", title: "One rocket team", body: "KUASAR is founded at Koç University. The first year goes to research, forming the team and preparing." },
-        { when: "2023", title: "First competition", body: "The team enters its first competition." },
+        { when: "2024", title: "First competition", body: "The team enters TEKNOFEST, its first competition, with the rocket ORIJIN-3C48." },
         { when: "Today", title: "Two teams, three units", body: "The Rocket Team and the Hybrid Rocket Engine Team build the vehicles and the engines. Social media, finance and events hold the community together." },
       ],
     },
@@ -146,7 +146,7 @@ export const ABOUT_COPY: Readonly<Record<Locale, AboutCopy>> = {
       headline: "2022'den beri",
       steps: [
         { when: "2022", title: "Tek bir roket takımı", body: "KUASAR, Koç Üniversitesi'nde kuruldu. İlk yıl araştırma, ekip kurma ve hazırlıkla geçti." },
-        { when: "2023", title: "İlk yarışma", body: "Takım ilk yarışmasına katıldı." },
+        { when: "2024", title: "İlk yarışma", body: "Takım, ORIJIN-3C48 roketiyle ilk yarışması olan TEKNOFEST'e katıldı." },
         { when: "Bugün", title: "İki takım, üç birim", body: "Roket Takımı ve Hibrit Roket Motoru Takımı roketleri ve motorları üretiyor. Sosyal medya, finans ve etkinlik birimleri topluluğu bir arada tutuyor." },
       ],
     },
