@@ -30,7 +30,10 @@ export function startSmoothScroll() {
         // `anchors` keeps in-page links working; without it Lenis swallows them.
         // `allowNestedScroll` leaves the wheel to a scroll area under the pointer (the
         // menu panel, the timeline strip).
+        // `content` is the body because the root element has a fixed height here, so
+        // Lenis would not see the page grow when the scene adds its pinned distance.
         lenis = new Lenis({
+          content: document.body,
           anchors: true,
           allowNestedScroll: true,
           autoRaf: true,
