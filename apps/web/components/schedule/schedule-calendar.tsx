@@ -156,13 +156,16 @@ export function ScheduleCalendar({ locale, events }: { locale: Locale; events: r
         <button type="button" className={control}
           onClick={() => { setChosenDay(null); setNavigation({ follow: true }); }}><span>{copy.today}</span></button>
       </div>
-      <ul className={styles.legend} aria-label={copy.legend}>
-        {SCHEDULE_EVENT_TYPES.map((type) => <li key={type} className={styles["legend-item"]}>
-          <span className={styles.swatch} data-type={type} aria-hidden="true" />
-          <span className={styles.mark} aria-hidden="true">{copy.typeMarks[type]}</span>
-          <span>{copy.types[type]}</span>
-        </li>)}
-      </ul>
+      <div className={styles.key}>
+        <p id="schedule-legend" className={styles["key-label"]}>{copy.legend}</p>
+        <ul className={styles.legend} aria-labelledby="schedule-legend">
+          {SCHEDULE_EVENT_TYPES.map((type) => <li key={type} className={styles["legend-item"]}>
+            <span className={styles.swatch} data-type={type} aria-hidden="true" />
+            <span className={styles.mark} aria-hidden="true">{copy.typeMarks[type]}</span>
+            <span>{copy.types[type]}</span>
+          </li>)}
+        </ul>
+      </div>
       <table ref={grid} className={styles.grid}>
         <caption className={styles.caption}>{monthLabel}</caption>
         <thead><tr>{longNames.map((name, i) => <th key={name} scope="col" className={styles.weekday}>

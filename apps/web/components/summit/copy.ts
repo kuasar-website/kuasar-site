@@ -1,9 +1,12 @@
 import type { Locale } from "../../lib/i18n/segments";
 
 /**
- * Every fixed Galactic Summit string, verbatim from the "Bilingual interface
- * copy" requirement in openspec/changes/galactic-summit/specs (approved in
- * bilingual review, tasks.md 4.3, 2026-10-01). Brand names stay English in
+ * Every fixed Galactic Summit string. The strings from `brand` to `contact` and `empty`
+ * are verbatim from the "Bilingual interface copy" requirement in
+ * openspec/changes/galactic-summit/specs (approved in bilingual review, 2026-10-01).
+ * `sponsors` to `allEditions` were added by the December 2026 redesign and have not had
+ * that review; `intro` is adapted from the team's own Schedule entry for the Summit.
+ * Brand names stay English in
  * both locales and are rendered with lang="en" by the components. Change
  * wording here only.
  */
@@ -23,8 +26,12 @@ export type SummitCopy = {
   speakers: string;
   photos: string;
   contact: string;
-  archive: string;
-  archivePhotos: (year: number) => string;
+  sponsors: string;
+  sponsorsNote: string;
+  kicker: string;
+  intro: string;
+  editions: string;
+  allEditions: string;
   empty: string;
 };
 
@@ -45,8 +52,12 @@ export const SUMMIT_COPY: Readonly<Record<Locale, SummitCopy>> = {
     speakers: "Speakers",
     photos: "Photos",
     contact: "Contact",
-    archive: "Other editions",
-    archivePhotos: (year) => `Photos from Galactic Summit ${year}`,
+    sponsors: "Sponsors",
+    sponsorsNote: "Sponsor logos will appear here once each sponsor has approved their use.",
+    kicker: "Space and aviation summit",
+    intro: "Koç University's space and aviation summit. For one day, students, academics and people from the industry meet over talks, panels and interactive sessions.",
+    editions: "Editions",
+    allEditions: "All editions",
     empty: "Details of the next Galactic Summit will be announced soon.",
   },
   tr: {
@@ -65,8 +76,12 @@ export const SUMMIT_COPY: Readonly<Record<Locale, SummitCopy>> = {
     speakers: "Konuşmacılar",
     photos: "Fotoğraflar",
     contact: "İletişim",
-    archive: "Diğer yıllar",
-    archivePhotos: (year) => `Galactic Summit ${year} fotoğrafları`,
+    sponsors: "Sponsorlar",
+    sponsorsNote: "Sponsor logoları, her sponsorun kullanım onayı alındıktan sonra burada yer alacak.",
+    kicker: "Uzay ve havacılık zirvesi",
+    intro: "Koç Üniversitesi'nin uzay ve havacılık zirvesi. Öğrenciler, akademisyenler ve sektörden isimler bir gün boyunca söyleşilerde, panellerde ve interaktif oturumlarda buluşuyor.",
+    editions: "Zirveler",
+    allEditions: "Tüm zirveler",
     empty: "Bir sonraki Galactic Summit'in ayrıntıları yakında duyurulacak.",
   },
 };

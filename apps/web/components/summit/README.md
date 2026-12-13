@@ -1,20 +1,45 @@
 # Galactic Summit
 
-`/en/galactic-summit` and `/tr/galactic-summit` (the brand segment is the same in both
-locales, so one route file serves both). The contract is `openspec/changes/galactic-summit/`
-until it is archived, and then `openspec/specs/galactic-summit/spec.md`.
+Two pages, the same in both locales (the brand segment is not translated):
 
-## Editions: exactly one current
+- `/<locale>/galactic-summit`: the index. What the Summit is, then one row per published
+  edition, newest year first, with the emblem, date, place and the edition's purpose as its
+  summary. `SummitIndexView`.
+- `/<locale>/galactic-summit/<year>`: that edition's own page. `SummitEditionView`.
 
-One Strapi entry per year. Adding a year is a **data operation**: publish the new edition,
-mark it `isCurrent`, and unmark the old one. No code changes.
+The design is the December 2026 redesign (`docs/redesign/DIRECTION.md`, "a different room
+in the same building"). `openspec/changes/galactic-summit/` is the history of the first
+build and still explains the data rules below.
+
+## Editions: a new year is a CMS entry
+
+One Strapi entry per year. Adding a year is a **data operation**: publish the edition. Its
+row appears on the index and its page exists at `/galactic-summit/<year>`, **without a
+deploy**. Nothing in the code names a year.
 
 | Published editions | Result |
 | --- | --- |
-| none | Both routes show "Details of the next Galactic Summit will be announced soon." |
-| one or more, exactly one `isCurrent` | The current edition in full, then "Other editions", newest year first |
+| none | The index shows "Details of the next Galactic Summit will be announced soon." No year page exists |
+| one or more, exactly one `isCurrent` | The index lists them all; each has its page |
 | one or more, **none** `isCurrent` | **Build fails**, listing every year and documentId |
 | more than one `isCurrent` | **Build fails**, listing the current years and documentIds |
+
+`isCurrent` no longer changes the layout. It still must be set on exactly one edition (the
+home page's Summit banner shows that one), so the rule and its build failure stay.
+
+**How a new year appears without a deploy.** `[year]/page.tsx` sets `dynamicParams = true`,
+so a year that was not in the last build is rendered on first request and then cached like
+any other page. The page answers 404 for anything that is not a published edition's year.
+This only works because the root layout does **not** set `dynamicParams = false` (one
+closed segment closes the whole route); every other page sets it for itself. See the note
+in `app/[locale]/layout.tsx`. As with every CMS page here, the first request after a
+publish can still show the old state (`lib/strapi/README.md`, "Known gap").
+
+**The emblem** is the drawing from the official lockup (clock tower and dish) without the
+lettering, `public/brand/galactic-summit-mark.webp`, built by
+`scripts/brand/build-artwork.mjs`. Every edition uses it and the year is set in type, which
+is why a new year needs no artwork and no code. A per-edition emblem would be a new CMS
+field: a content-model change, not made here.
 
 **Editor fix:** open the editions named in the message in the Strapi admin, leave exactly
 one marked current, and publish. The page never guesses, and the last good deployment
@@ -25,13 +50,15 @@ keeps serving while the build is failing.
 Only `accentToken` (aurora / ion / violet / ember), `heroTreatment` (still / wash /
 gradient) and `backgroundImage` vary. There is one layout for every year.
 - **The accent:** `data-accent` maps to an existing `--color-summit-*` token. It is used
-  only on the hero frame and the short heading rule.
+  only on the year page's image frame and the short rule under its title. The index uses
+  no accent.
 - **Ember guard:** buttons, links, focus rings, the Upcoming/Live badge and text never use
   the accent. A browser test checks every accent × treatment combination for this.
 - **Treatments:**
   - `still`: the image, unmodified;
   - `wash`: the image under an accent wash;
-  - `gradient`: an accent gradient, over the image if there is one.
+  - `gradient`: an accent gradient, over the image if there is one; without an image it is
+    a thin band of the accent.
 - **Images are required for still and wash.** For the current edition, `still` or `wash`
   without a `backgroundImage` fails the build. Choose `gradient` or add the image.
 - **Adding a new accent or treatment value** is a code change (a token plus this CSS),
@@ -49,17 +76,24 @@ gradient) and `backgroundImage` vary. There is one layout for every year.
     JavaScript the link still works, and only the event is lost.
   - With no PDF attached, nothing renders.
 - **Registration:**
-  - With `registrationUrl` set, "Register" / "Kayıt ol" is the page's single Primary CTA
-    and opens in a new tab.
+  - With `registrationUrl` set, "Register" / "Kayıt ol" is the year page's single Primary
+    CTA and opens in a new tab.
   - With it null, the plain text "Registration opens soon" / "Kayıtlar yakında" is shown.
     It is never a disabled button.
+  - **After the Summit's day neither is shown.** Editors rarely clear the form link the day
+    after. The server HTML still carries the Register link (the page works without
+    scripts); the browser removes it once its clock says the day has passed. "Opens soon"
+    is the other way round: with a date it appears only in the browser, before the day.
+    An edition without a date shows either as a plain fact.
 
-## Sponsors: deliberately absent
+## Sponsors: a placeholder, never a name or a logo
 
-The CMS relates editions to sponsors, but the sponsors showcase is **held until trademark
-permission is recorded per sponsor**. This page never requests `sponsors` (the populate
-list omits it) and never renders sponsor names or logos. The relation's existence is not
-permission. Sponsor display belongs to sponsors-showcase.
+The CMS relates editions to sponsors, but sponsor display is **held until trademark
+permission is recorded per sponsor**. The loader never requests `sponsors` (the populate
+list omits it), so the page cannot render a name or a logo. The year page has a Sponsors
+section with four empty, `aria-hidden` slots and one sentence saying logos appear once
+each sponsor has approved their use. The relation's existence is not permission. When
+permission is recorded, this section is where sponsors go.
 
 ## Time
 
@@ -78,14 +112,15 @@ merged.
 
 ## Locale behaviour
 
-On `/tr/galactic-summit`, a Turkish publication replaces the English one per document.
+On the Turkish pages, a Turkish publication replaces the English one per document.
 English-only editions fall back with `lang="en"` on their purpose, programme and contact
-text. The English route shows English publications only. "Galactic Summit" stays English
+text, so every year has a page in both languages. The English pages show English
+publications only. "Galactic Summit" stays English
 in both locales.
 
 ## Environment and publishing handoff
 
-- `STRAPI_URL`: server-only CMS origin. Without it, no Summit route is generated, and a
+- `STRAPI_URL`: server-only CMS origin. Without it, no Summit page is generated, and a
   Vercel production build fails explicitly.
 - `STRAPI_API_TOKEN`: an optional server-only read token.
 - `NEXT_PUBLIC_SITE_URL`: the site origin, used by the metadata and the sitemap.
@@ -109,20 +144,23 @@ From the repository root, after `npm ci` and `npm ci --prefix tests/summit`:
 - `npm --prefix tests/summit test` (after
   `npm exec --prefix tests/summit -- playwright install chromium firefox`). Runs in
   Chromium and Firefox, in both locales, and covers:
-  - the no-JS baseline, hydration, and Upcoming → Live → none across Istanbul midnight
-    under three device zones;
-  - registration as a link or label, the partner link present or absent, and the
-    analytics event (stubbed `window.va`);
-  - every accent × treatment with the ember guard, and sponsor absence;
-  - zero and sparse editions, keyboard focus, reduced motion, 320px, and axe before and
-    after mount.
+  - the no-JS baseline of both pages, hydration, and Upcoming → Live → none across
+    Istanbul midnight under three device zones;
+  - registration as a link or label and neither after the day, the partner link present
+    or absent, and the analytics event (stubbed `window.va`);
+  - every accent × treatment with the ember guard, and the sponsor placeholder holding no
+    name, logo or link;
+  - zero, one, sparse and many editions, keyboard focus, reduced motion, 320px, and axe
+    before and after mount.
 - `node tests/summit/check-routes.mjs` runs real production builds against a synthetic
   Strapi. It covers:
   - the build failing for none-current, two-current, a bad PDF host, and still without an
     image;
-  - 0, 1 and 4 editions;
+  - 0, 1 and 4 editions, on the index and on each year page;
   - prerendering without revalidation, and zero CMS requests while serving;
-  - the sitemap, switcher, sponsors absent, and budgets.
+  - the sitemap, switcher, sponsors absent, and budgets;
+  - unknown years, unknown locales and unknown pages all answering 404;
+  - a 2027 edition published after the build appearing through the webhook alone.
 
 CI runs all three in `.github/workflows/tier-b-summit.yml`. Live image, resizing, alt-text
 admin, CLS, real PDF, Vercel analytics and publish-to-live checks are manual acceptance
