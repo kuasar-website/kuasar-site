@@ -1,0 +1,12 @@
+/* While the scroll sequence runs, the strip stops being a scroll area: the page's own
+   scroll moves the list. `clip` rather than `hidden`, so the browser cannot scroll the
+   strip by itself when an entry takes focus. Everyone else keeps timeline.module.css. */
+
+.sequence {
+  min-inline-size: 0;
+}
+
+.sequence[data-sequence="on"] [role="region"] {
+  overflow-x: clip;
+  scroll-snap-type: none;
+}

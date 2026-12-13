@@ -334,7 +334,14 @@ Order of work, one pull request each:
   list of guesses is in the pull request.
 - With the strip rendering on home, a horizontal wheel inside it scrolls the strip and a
   vertical wheel scrolls the page while Lenis runs (checked by script at 1440 px).
-- Next: the scroll sequence, in `apps/web/app/[locale]/(timeline)/_signature/`.
+- **The scroll sequence is built** on `redesign/timeline-sequence`, waiting for review, in
+  `apps/web/app/[locale]/(timeline)/_signature/`. On a wide screen with motion allowed the
+  page holds while scrolling down moves the strip into the past. Phones, reduced motion,
+  a link to one entry and a window too short for the strip keep the plain page and
+  download nothing. 43.9 KB deferred; the limit is now 45 KB. No Lenis on this route.
+- The sequence reuses the approach of pull request 37 (check first, then download; move
+  the list by its overflow). That pull request can be closed once this one is merged; ask
+  the owner first.
 
 ## Left over from the triage
 

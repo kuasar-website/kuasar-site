@@ -79,6 +79,8 @@ export function Timeline({ id, locale, entries, viewMoreHref, headingLevel = 2 }
         <Heading className={headingLevel === 1 ? styles["page-title"] : viewMoreHref ? styles["sr-only"] : styles.title} id={`${id}-title`}>{labels.title}</Heading>
         {viewMoreHref && <a href={viewMoreHref}>{labels.more} <span aria-hidden="true">→</span></a>}
       </header>
+      {/* The part the scroll sequence holds in place: (timeline)/_signature finds it by this mark. */}
+      <div data-timeline-stage="">
       <p className={styles.direction}>{labels.now} · {labels.direction}</p>
       <p className={styles.instruction} id={`${id}-instructions`}>{labels.instruction}</p>
       <div className={styles.scroller} role="region" tabIndex={0}
@@ -105,6 +107,7 @@ export function Timeline({ id, locale, entries, viewMoreHref, headingLevel = 2 }
             </li>
           ))}
         </ol>
+      </div>
       </div>
     </section>
   );
