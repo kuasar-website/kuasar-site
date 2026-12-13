@@ -10,7 +10,7 @@ type Trigger = typeof import("gsap/ScrollTrigger").ScrollTrigger;
  * that call and the `lenis` dependency.
  *
  * Lenis's own stylesheet is not imported: its rules cover a fixed page height, stopping
- * the scroll, nested scroll areas and iframes, and the home page has none of them.
+ * the scroll, marked scroll areas and iframes, and the home page uses none of them.
  */
 export async function startSmoothScroll(gsap: Gsap, ScrollTrigger: Trigger) {
   if (
@@ -23,7 +23,9 @@ export async function startSmoothScroll(gsap: Gsap, ScrollTrigger: Trigger) {
 
   const { default: Lenis } = await import("lenis");
   // `anchors` keeps in-page links working; without it Lenis swallows them.
-  const lenis = new Lenis({ anchors: true });
+  // `allowNestedScroll` leaves the wheel to a scroll area under the pointer (the menu
+  // panel, the timeline strip).
+  const lenis = new Lenis({ anchors: true, allowNestedScroll: true });
   const tick = (time: number) => lenis.raf(time * 1000);
 
   lenis.on("scroll", ScrollTrigger.update);

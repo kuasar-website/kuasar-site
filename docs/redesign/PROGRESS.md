@@ -300,7 +300,11 @@ removed** (ADR 0008).
   because that is when GSAP arrives. The top of the page scrolls natively. This follows
   from the ADR's "only after GSAP has loaded" and is the main thing to judge by hand.
 - **Lenis's stylesheet is not imported.** Its rules cover a fixed page height, stopping
-  the scroll, nested scroll areas and iframes; the home page has none.
+  the scroll, marked scroll areas and iframes; the home page uses none. The two scroll
+  areas a visitor can meet (the menu panel, the timeline strip) are handled by Lenis's
+  `allowNestedScroll` instead; that was not tried by hand, because the timeline strip
+  does not render with today's content.
+- Switching reduced motion on while the page is open stops Lenis along with the scene.
 - **Enforcement changed:** the home deferred limit went from 55 to 60 KB: the measurement,
   57.3 KB, rounded up to the next 5 KB.
 
@@ -313,7 +317,8 @@ removed** (ADR 0008).
 Checked by script on a production build at 1440 by 900 with Lenis running: Page Down,
 Space, the arrow keys, End and Home scroll the page; a link to `#events` lands with the
 Events section at the top of the screen; focusing a mission link shows it; the scene pins
-and the page heights match the run without Lenis. The `tests/events`, `tests/hero` and
+and the page heights match the run without Lenis; the hero's dimming at a given scroll
+position is the same with and without it. The `tests/events`, `tests/hero` and
 `tests/home` suites pass. Recordings with Lenis are in
 `docs/redesign/screenshots/home-motion/phase-4/`, without it in `phase-3/`; they are
 scripted wheel steps, so the feel has to be judged with a real mouse and trackpad. Not
