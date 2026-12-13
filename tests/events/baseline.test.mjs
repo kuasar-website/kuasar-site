@@ -22,6 +22,7 @@ for (const locale of ['tr', 'en']) {
     const html = render(locale, 1, 1, true);
     assert.doesNotMatch(html, /<a |<blockquote|<cite|<time/);
     assert.equal((html.match(/<img /g) ?? []).length, 1);
+    assert.match(html, /aria-hidden="true">01</, 'a talk without a portrait shows its number in the portrait column');
     assert.ok(html.includes(locale === 'tr' ? 'Tarih açıklanacak' : 'Date to be announced'));
   });
 }

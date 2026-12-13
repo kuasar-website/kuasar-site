@@ -87,6 +87,10 @@ Phase 2, merged into `main` as pull request 58:
   different emblem per year would need a new CMS field.
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
+- Events is redesigned on `redesign/events` and waits for review. Its suite passed against
+  the new design without changes. On 2026-12-13 the real CMS held four Stellar Talks and no
+  Nebula Night, so the film nights have only been seen with mock content. The uploaded
+  portraits are small (91 to 301 pixels wide) and not cropped for a 4:5 frame.
 
 ## Home page motion, noted for a follow-up
 
