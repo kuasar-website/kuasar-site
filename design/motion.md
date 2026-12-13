@@ -245,7 +245,8 @@ does.
 **Lenis is a trial** ([ADR 0008](../docs/adr/0008-motion-library-scope.md)). Smooth
 scrolling, under these limits:
 
-- Only on routes that load GSAP, after GSAP has loaded. It counts toward the deferred limit.
+- Only on routes that load GSAP. It starts with the page, as deferred code, and counts
+  toward the deferred limit.
 - Only for a mouse or trackpad (`pointer: fine`). Touch scrolling stays native.
 - Not created at all under reduced motion.
 - Anchor links, the keyboard and "find in page" behave as they do without it.

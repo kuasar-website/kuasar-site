@@ -290,15 +290,16 @@ the headlines stay plain. Recordings are in
 removed** (ADR 0008).
 
 - **One module, one call site:** `components/home/patch-scene/smooth-scroll.ts`, called
-  once from `patch-scene.tsx` after GSAP has loaded. Removing the trial is deleting that
+  once from `patch-scene.tsx` when the page loads. Removing the trial is deleting that
   file, that call and the `lenis` dependency, and putting the home deferred limit back to
   55 KB.
-- **Who gets it:** a mouse or trackpad (`pointer: fine`) with motion allowed, and only
-  where the patch scene runs. Lenis is not downloaded on a phone, a touch tablet, under
-  reduced motion, or on a deep link below the list.
-- **It starts part of the way down the page**, about two screens before the mission list,
-  because that is when GSAP arrives. The top of the page scrolls natively. This follows
-  from the ADR's "only after GSAP has loaded" and is the main thing to judge by hand.
+- **Who gets it:** a mouse or trackpad (`pointer: fine`) with motion allowed, at any
+  window width, whether or not the patch scene runs. Lenis is not downloaded on a phone,
+  a touch tablet or under reduced motion.
+- **It starts with the page.** The first build started it when GSAP arrived, about two
+  screens above the mission list, as ADR 0008 then required; the owner found the change
+  of scroll feel mid-page odd, and approved editing that line of the ADR in place. Lenis
+  runs its own frame loop and the scene listens to it once GSAP is there.
 - **Lenis's stylesheet is not imported.** Its rules cover a fixed page height, stopping
   the scroll, marked scroll areas and iframes; the home page uses none. The two scroll
   areas a visitor can meet (the menu panel, the timeline strip) are handled by Lenis's
