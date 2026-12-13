@@ -158,7 +158,7 @@ try {
     // The slug segment is open to published announcements only. Before the redesign there were no
     // per-announcement pages and /en/news/en-news-0 was asserted to be a 404.
     for (const path of ['/tr/news', '/en/duyurular', '/en/news/draft', '/tr/duyurular/draft', '/en/news/no-such-news', '/tr/duyurular/no-such-news',
-      '/en/news/tr-news-0', '/en/news/en-news-0/extra', 
+      '/en/news/tr-news-0', '/en/news/en-news-0/extra',
       // The placeholder newsDetailParams returns for the other locale is built, and must be a 404.
       '/en/duyurular/_', '/tr/news/_', '/en/news/_', '/tr/duyurular/_', ...(count ? [] : ['/en/news/en-news-0'])]) {
       assert.equal((await get(path)).status, 404, `${path} is not a route`);
