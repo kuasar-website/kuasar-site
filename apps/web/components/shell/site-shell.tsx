@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 
@@ -140,7 +141,19 @@ export function SiteShell({ children, locale }: SiteShellProps) {
               {SOCIAL_LINKS.map((link) => (
                 <li key={link.name}>
                   <a href={link.href} rel="noreferrer" target="_blank">
-                    <SocialIcon name={link.name} />
+                    {"mark" in link ? (
+                      <Image
+                        alt=""
+                        aria-hidden="true"
+                        className={styles["social-mark"]}
+                        height={40}
+                        src={link.mark}
+                        unoptimized
+                        width={40}
+                      />
+                    ) : (
+                      <SocialIcon name={link.platform} />
+                    )}
                     <span lang="en">{link.name}</span>
                     <span className={styles["visually-hidden"]}> ({copy.opensInNewTab})</span>
                   </a>

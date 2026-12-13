@@ -73,17 +73,34 @@ export const SHELL_COPY: Readonly<Record<Locale, ShellCopy>> = {
   },
 };
 
-/** Team accounts, supplied by the owner on 2026-12-11. Tracking parameters removed. */
+/** Team accounts, supplied by the owner. Tracking parameters removed. */
 export const SOCIAL_LINKS = [
-  { name: "YouTube", href: "https://www.youtube.com/@kuasar_rocket" },
-  { name: "Instagram", href: "https://www.instagram.com/kuasarocket/" },
+  {
+    name: "YouTube",
+    platform: "YouTube",
+    href: "https://www.youtube.com/@kuasar_rocket",
+  },
+  {
+    name: "KUASAR Instagram",
+    platform: "Instagram",
+    href: "https://www.instagram.com/kuasarocket/",
+    mark: "/brand/kuasar-social.webp",
+  },
   {
     name: "LinkedIn",
+    platform: "LinkedIn",
     href: "https://www.linkedin.com/company/kuasar-koc-university-space-rocketry/",
   },
   {
     name: "Spotify",
+    platform: "Spotify",
     href: "https://open.spotify.com/user/31u5rwldmh5rw2j3hvzjuaytqjcm",
+  },
+  {
+    name: "Galactic Summit Instagram",
+    platform: "Instagram",
+    href: "https://www.instagram.com/galacticsummit/",
+    mark: "/brand/galactic-summit-social.webp",
   },
 ] as const;
 
