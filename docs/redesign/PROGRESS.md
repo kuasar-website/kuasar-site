@@ -99,8 +99,8 @@ there is one fade-and-rise per section. Candidates, all CSS and inside
 
 Decided 2026-12-13, in [ADR 0008](../adr/0008-motion-library-scope.md): the home page may
 also load GSAP for one scroll sequence (the mission patches), headline text may be
-choreographed on routes that load GSAP, and Lenis may be tried. The patch scene and the
-headlines are built (below); the Lenis trial is not.
+choreographed on routes that load GSAP, and Lenis may be tried. The patch scene, the
+headlines and the Lenis trial are built (below).
 
 ### Baseline, measured 2026-12-13 (step 1 below)
 
@@ -259,6 +259,41 @@ The six scene cases were run again: same pins, same page heights, still no GSAP 
 a headline was split shows the other language's headline. In Firefox the scene pins and
 the headlines stay plain. Recordings are in
 `docs/redesign/screenshots/home-motion/phase-3/`. Not tried in Safari.
+
+### The Lenis trial, built 2026-12-13 (step 5 below)
+
+**A trial: the owner keeps or removes it at the closing pass, and if nobody decides it is
+removed** (ADR 0008).
+
+- **One module, one call site:** `components/home/patch-scene/smooth-scroll.ts`, called
+  once from `patch-scene.tsx` after GSAP has loaded. Removing the trial is deleting that
+  file, that call and the `lenis` dependency, and putting the home deferred limit back to
+  55 KB.
+- **Who gets it:** a mouse or trackpad (`pointer: fine`) with motion allowed, and only
+  where the patch scene runs. Lenis is not downloaded on a phone, a touch tablet, under
+  reduced motion, or on a deep link below the list.
+- **It starts part of the way down the page**, about two screens before the mission list,
+  because that is when GSAP arrives. The top of the page scrolls natively. This follows
+  from the ADR's "only after GSAP has loaded" and is the main thing to judge by hand.
+- **Lenis's stylesheet is not imported.** Its rules cover a fixed page height, stopping
+  the scroll, nested scroll areas and iframes; the home page has none.
+- **Enforcement changed:** the home deferred limit went from 55 to 60 KB: the measurement,
+  57.3 KB, rounded up to the next 5 KB.
+
+| | After the headlines | With Lenis |
+| --- | --- | --- |
+| First-load JS | 146.0 KB | 146.2 KB (limit 160) |
+| Deferred | 51.1 KB | 57.3 KB (limit 60) |
+| Largest Contentful Paint, median of five | 3.5 s | 3.5 s |
+
+Checked by script on a production build at 1440 by 900 with Lenis running: Page Down,
+Space, the arrow keys, End and Home scroll the page; a link to `#events` lands with the
+Events section at the top of the screen; focusing a mission link shows it; the scene pins
+and the page heights match the run without Lenis. The `tests/events`, `tests/hero` and
+`tests/home` suites pass. Recordings with Lenis are in
+`docs/redesign/screenshots/home-motion/phase-4/`, without it in `phase-3/`; they are
+scripted wheel steps, so the feel has to be judged with a real mouse and trackpad. Not
+checked: find-in-page by hand, Safari, a real trackpad.
 
 Order of work, one pull request each:
 

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { startSmoothScroll } from "./smooth-scroll";
+
 type Gsap = typeof import("gsap").gsap;
 type Split = typeof import("gsap/SplitText").SplitText;
 
@@ -93,7 +95,16 @@ export function PatchScene({ children, className }: PatchSceneProps) {
             );
           }, root);
 
+          // The Lenis trial's one call site.
+          let stopSmoothScroll: (() => void) | undefined;
+
+          void startSmoothScroll(gsap, ScrollTrigger).then((stop) => {
+            if (cancelled) stop?.();
+            else stopSmoothScroll = stop;
+          });
+
           revert = () => {
+            stopSmoothScroll?.();
             media.revert();
             context.revert();
           };
