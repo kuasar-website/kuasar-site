@@ -81,9 +81,6 @@ Phase 2, merged into `main` as pull request 58:
 - The Tier B suites for pages not yet redesigned (schedule, events, news, alumni,
   timeline, project platform) have not been run against the new shell. The summit suite
   was rewritten with its page.
-- `.github/workflows/tier-b-summit.yml` only runs on a branch named
-  `change/galactic-summit`, so the summit suite does not run in CI for any other branch.
-  It was run by hand for the redesign.
 - The Summit's sponsors section is four empty slots and a note. It fills in when sponsor
   permission is recorded; the loader still never requests sponsors.
 - The Summit emblem is the drawing from the official lockup, the same for every year. A
