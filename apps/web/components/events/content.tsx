@@ -4,7 +4,7 @@ import { cache } from "react";
 import type { Locale } from "../../lib/i18n/segments";
 import { fetchEventsData } from "../../lib/events/data";
 import { MediaImage } from "../media/media-image";
-import { EventsShowcase, type NebulaNightView } from "./events-showcase";
+import { EventsShowcase, newestFirst, type NebulaNightView } from "./events-showcase";
 
 /** No placeholder CMS or fabricated records when an environment is not connected. */
 export function eventsConfigured() {
@@ -22,15 +22,17 @@ export const loadEvents = cache(async (locale: Locale) => {
   });
 });
 
-/** DEV 2 may compose this server component directly; it returns null when empty. */
+/** The Events page's content; it returns null when empty. The home page has its own, shorter block. */
 export async function EventsSection({ locale }: { locale: Locale }) {
   const data = await loadEvents(locale);
+  // The first portrait is the largest thing on a phone's first screen, so it loads eagerly.
+  const first = newestFirst(data.talks)[0]?.id;
   const talks = data.talks.map(talk => ({ ...talk, speakerPortrait: talk.speakerPortrait
-    ? <MediaImage image={talk.speakerPortrait} sizes="(min-width: 768px) 288px, 100vw" /> : null }));
+    ? <MediaImage image={talk.speakerPortrait} aspectRatio="4 / 5" sizes="(min-width: 48rem) 26rem, 100vw" eager={talk.id === first} /> : null }));
   const nights: NebulaNightView[] = data.nights.map(night => {
     const [first, ...rest] = night.photos;
     if (!first) throw new Error(`Nebula Night ${night.id}: photo missing after validation`);
-    const view = (photo: typeof first) => ({ id: photo.id, element: <MediaImage image={photo.image} sizes={night.photos.length === 1 ? "100vw" : "(min-width: 768px) 50vw, 100vw"} /> });
+    const view = (photo: typeof first) => ({ id: photo.id, element: <MediaImage image={photo.image} sizes={night.photos.length === 1 ? "(min-width: 80rem) 80rem, 100vw" : "(min-width: 48rem) 50vw, 100vw"} /> });
     return { ...night, photos: [view(first), ...rest.map(view)] };
   });
   return <EventsShowcase locale={locale} talks={talks} nights={nights} />;

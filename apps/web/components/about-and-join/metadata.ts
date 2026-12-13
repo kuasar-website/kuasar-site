@@ -12,24 +12,24 @@ const METADATA_COPY: Readonly<
     en: {
       title: "About KUASAR",
       description:
-        "Meet KUASAR, Koç University's student rocketry team, and connect with the team.",
+        "Who KUASAR is: Koç University's student rocketry community, its story since 2022, and how it works.",
     },
     tr: {
       title: "KUASAR Hakkında",
       description:
-        "Koç Üniversitesi öğrenci roket takımı KUASAR'ı tanıyın ve ekiple iletişime geçin.",
+        "KUASAR kimdir: Koç Üniversitesi'nin öğrenci roket topluluğu, 2022'den bugüne hikâyesi ve çalışma biçimi.",
     },
   },
   join: {
     en: {
       title: "Join KUASAR",
       description:
-        "Explore KUASAR's four sub-teams and apply through the club's Join Us form.",
+        "See KUASAR's teams and units, and apply through the club's Join Us form.",
     },
     tr: {
       title: "KUASAR'a Katıl",
       description:
-        "KUASAR'ın dört alt takımını tanıyın ve kulübün Bize Katıl formundan başvurun.",
+        "KUASAR'ın takımlarını ve birimlerini tanıyın, kulübün Bize Katıl formundan başvurun.",
     },
   },
 };

@@ -22,8 +22,9 @@
  * Events and the first Announcement mirror what the team published (the `content-snapshots`
  * branch). EVERYTHING ELSE IS FICTIONAL sample data: the Nebula Nights, alumni, Project
  * Platform, platform projects, sponsors, the summit's speakers, programme and photos, the
- * second announcement, the two schedule events dated relative to today, and every
- * translation the team has not published (marked "mock translation" below).
+ * whole 2027 summit edition, the second announcement, the two schedule events dated
+ * relative to today, and every translation the team has not published (marked "mock
+ * translation" below).
  *
  * Images are generated placeholder SVGs served from this process. `next dev` shows an image
  * that is not on media.kuasar.org unoptimised, with a warning (apps/web/lib/media/image.ts);
@@ -202,6 +203,12 @@ function content(origin, now) {
           ["10:30", "Açılış sunumu: Öğrenci takımıyla fırlatma aracı geliştirmek", "Örnek madde. Üç sezonluk test uçuşlarının bize öğrettikleri."],
           ["13:00", "Panel: Uzay ve havacılıkta kariyer", "Örnek madde. Dört konuşmacı, bir moderatör ve sizin sorularınız."],
           ["15:30", "Kapanış ve tanışma saati", "Örnek madde. Konuşmacılarla ve ekiplerle tanışın."]]) } });
+  // --- Galactic Summit 2027: a sample of an edition announced before anything is decided. ---
+  const nextSummit = doc("mocksummit2027aaaaaaaaaaa",
+    { year: 2027, date: null, location: null, isCurrent: false, accentToken: "ion", heroTreatment: "gradient", sponsorshipPdf: null,
+      registrationUrl: null, backgroundImage: null, speakers: [], photos: [], sponsors: [] },
+    { en: { purpose: "Sample record. The second Galactic Summit is being planned; the date and the programme will be announced.", contactAddress: null, programme: [] },
+      tr: { purpose: "Örnek kayıt. İkinci Galactic Summit planlanıyor; tarih ve program duyurulacak.", contactAddress: null, programme: [] } });
 
   // --- Announcements: the published one (Turkish) plus fictional ones. ---
   const announcements = [
@@ -266,7 +273,7 @@ function content(origin, now) {
   return {
     collections: {
       "stellar-talks": stellarTalks, "nebula-nights": nebulaNights, "schedule-events": scheduleEvents,
-      "galactic-summits": galacticSummits, announcements, alumni, "platform-projects": platformProjects, sponsors,
+      "galactic-summits": [...galacticSummits, ...nextSummit], announcements, alumni, "platform-projects": platformProjects, sponsors,
     },
     singles: { "project-platform": projectPlatform },
   };

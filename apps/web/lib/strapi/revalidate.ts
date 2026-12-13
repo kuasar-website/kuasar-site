@@ -7,8 +7,8 @@ import { secretMatches } from "./secrets.ts";
  * query-string secret is never accepted. Revalidation is the Next 16 two-argument
  * `revalidateTag(tag, 'max')` for every tag the registry maps to the changed type.
  *
- * Deliberately NO `revalidatePath`: on the current fallback-false localized routes
- * (`[locale]` + `dynamicParams = false`) a hard path/tag expiry makes Next 16.3.1 return
+ * Deliberately NO `revalidatePath`: on the fallback-false localized routes (a page
+ * under `[locale]` with `dynamicParams = false`) a hard path/tag expiry makes Next 16.3.1 return
  * a persistent 404 (NoFallbackError) — see design.md D2 and tasks.md 6.1. With `'max'`
  * the change is stale-while-revalidate: the first request after a publish may still be
  * stale (a KNOWN, unresolved acceptance gap — not claimed as met). No cron, no timers.
