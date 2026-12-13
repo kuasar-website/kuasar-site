@@ -5,6 +5,7 @@ import {
   type LocalePageProps,
 } from "@/components/about-and-join/route";
 
+export const dynamicParams = false;
 export const metadata = pageMetadata("about", "en");
 
 export default async function EnglishAboutPage({ params }: LocalePageProps) {

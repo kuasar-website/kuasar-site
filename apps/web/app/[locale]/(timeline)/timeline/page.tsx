@@ -1,5 +1,7 @@
 import { TimelinePage, timelineMetadata, type TimelinePageProps } from "@/components/timeline/page";
 
+export const dynamicParams = false;
+
 export function generateMetadata({ params }: TimelinePageProps) {
   return timelineMetadata(params, "en");
 }

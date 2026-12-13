@@ -5,6 +5,7 @@ import {
   type LocalePageProps,
 } from "@/components/about-and-join/route";
 
+export const dynamicParams = false;
 export const metadata = pageMetadata("join", "tr");
 
 export default async function TurkishJoinPage({ params }: LocalePageProps) {
