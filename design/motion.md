@@ -5,20 +5,22 @@ motion and narrative motion answer to different authorities, different durations
 different limits. Merging them is how a marketing site ends up with a 600ms dropdown, or a
 hero sequence built out of button transitions.
 
-- **Last updated:** 2026-12-11
-- **Related:** [../docs/adr/0006-motion-and-budgets.md](../docs/adr/0006-motion-and-budgets.md)
+- **Last updated:** 2026-12-13
+- **Related:** [../docs/adr/0008-motion-library-scope.md](../docs/adr/0008-motion-library-scope.md)
+  (which amends 0006),
+  [../docs/adr/0006-motion-and-budgets.md](../docs/adr/0006-motion-and-budgets.md)
   (which supersedes [0003](../docs/adr/0003-motion-stack.md)),
   [../docs/adr/0004-verification.md](../docs/adr/0004-verification.md),
   [tokens.md](tokens.md)
 
 | | Interface motion | Narrative motion |
 | --- | --- | --- |
-| **Covers** | Nav, buttons, cards, forms, hovers, focus, section reveals | The signature hero, the Missions rocket assembly, the Timeline |
-| **Authority** | `emilkowalski/skill` | This document + [ADR 0006](../docs/adr/0006-motion-and-budgets.md) |
+| **Covers** | Nav, buttons, cards, forms, hovers, focus, section reveals | The signature hero and every designed scroll sequence |
+| **Authority** | `emilkowalski/skill` | This document + ADRs [0006](../docs/adr/0006-motion-and-budgets.md) and [0008](../docs/adr/0008-motion-library-scope.md) |
 | **Tiers** | L3, L2 | L1 |
-| **Library** | Never | GSAP, dynamically imported, on Missions and Timeline only. The home hero uses none |
+| **Library** | Never | GSAP, dynamically imported, on routes with a designed sequence. The home hero uses none |
 | **Duration ceiling** | 300ms (one section reveal: 600ms) | No fixed ceiling; a weight budget instead |
-| **Where it lives** | Everywhere | Three routes, total |
+| **Where it lives** | Everywhere | The routes listed below |
 
 ---
 
@@ -46,8 +48,10 @@ build it.** "It looks cool" is a reason to stop, not a purpose.
 
 `emilkowalski/skill`'s tool table ends with a motion library for springs, gesture-driven
 values and layout animations. **On this project that row is unavailable.**
-[ADR 0006](../docs/adr/0006-motion-and-budgets.md) permits a library at L1 only, and interface
-motion is never L1.
+ADRs [0006](../docs/adr/0006-motion-and-budgets.md) and
+[0008](../docs/adr/0008-motion-library-scope.md) permit a library at L1 only, and interface
+motion is never L1. That holds on a route that already loads GSAP too: it does not drive a
+hover or a section reveal there.
 
 So when the skill's decision procedure arrives at "reach for a spring," the correct
 response here is **to choose a simpler interaction**, not to import a library. A gesture
@@ -180,33 +184,60 @@ transitions that aid comprehension, remove movement and position change.
 
 # Budget 2 — Narrative motion
 
-The signature hero, the Missions rocket assembly, and the Timeline. This is the site's
-reason for being animation-forward, and it is confined to three routes.
+The signature hero and the designed scroll sequences. This is the site's reason for being
+animation-forward, and it is confined to the routes in the table below.
 
 ## Where it may exist
 
-**Exactly three L1 routes, site-wide** ([ADR 0006](../docs/adr/0006-motion-and-budgets.md)):
+**The routes with a designed sequence** (ADRs
+[0006](../docs/adr/0006-motion-and-budgets.md) and
+[0008](../docs/adr/0008-motion-library-scope.md)). This table is the list the lint rule's
+allowed zone follows:
 
-| Route | Sequence | Technique | Library |
-| --- | --- | --- | --- |
-| `/[locale]` (home) | A black hole becomes a quasar | One hand-written fragment shader on a `<canvas>` | **None** |
-| `/[locale]/missions` (`/gorevler`) | A rocket assembles as the page scrolls, ignites and leaves | Inline SVG, scroll-linked | GSAP + ScrollTrigger |
-| `/[locale]/timeline` (`/zaman-cizelgesi`) | Vertical scroll moves the timeline sideways | Scroll-linked pin | GSAP + ScrollTrigger |
+| Route | Sequence | Technique | Library | State |
+| --- | --- | --- | --- | --- |
+| `/[locale]` (home) | A black hole becomes a quasar | One hand-written fragment shader on a `<canvas>` | **None** | Built |
+| `/[locale]` (home) | The mission patches arrive and settle into their row as the section is reached | Scroll-linked, one pin | GSAP + ScrollTrigger | Planned |
+| `/[locale]/missions` (`/gorevler`) | A rocket assembles as the page scrolls, ignites and leaves | Inline SVG, scroll-linked | GSAP + ScrollTrigger | Planned |
+| `/[locale]/timeline` (`/zaman-cizelgesi`) | Vertical scroll moves the timeline sideways | Scroll-linked pin | GSAP + ScrollTrigger | Planned |
 
-Both locales of an L1 route are that route: `/tr/gorevler` has the Missions budget, not the
+Both locales of a route are that route: `/tr/gorevler` has the Missions budget, not the
 default one.
 
-**A fourth L1 requires its own ADR.** So does a second animation library.
+**Adding a route does not need an ADR.** The pull request that builds the sequence adds its
+row here, adds the route's folder to the lint zone, sets its deferred limit in
+`apps/web/budgets.json` from a measurement, and meets the four obligations below.
+
+**At most one pinned section per page.** The home page may have one GSAP sequence below the
+hero, and no more.
+
+**Text choreography.** On a route that already loads GSAP, it may also animate headline text
+(SplitText). At most three headlines per page. The headline is server-rendered plain text,
+readable before the library arrives, and stays one string to a screen reader. A route may
+not load GSAP for text alone.
 
 **What may import what:**
 
-- `gsap` and its plugins: only by dynamic import, only from the Missions and Timeline route
-  folders.
-- **`@gsap/react` is not used.** The two sequences need only `gsap.context()` with
-  `revert()` on unmount, which the lint rule accepts.
+- `gsap` and its plugins: only by dynamic import, only from the folders of the routes in the
+  table above. Allowed plugins: ScrollTrigger, SplitText, DrawSVG, Flip, MotionPath.
+  ScrollSmoother is not used.
+- **`@gsap/react` is not used.** `gsap.context()` with `revert()` on unmount is enough, and
+  the lint rule accepts it.
 - The hero's engine is imported dynamically by a small launcher. Nothing else may import a
   WebGL library.
 - Never call GSAP during server rendering.
+- GSAP never drives a section reveal or a hover, on any route.
+
+**Lenis is a trial** ([ADR 0008](../docs/adr/0008-motion-library-scope.md)). Smooth
+scrolling, under these limits:
+
+- Only on routes that load GSAP, after GSAP has loaded. It counts toward the deferred limit.
+- Only for a mouse or trackpad (`pointer: fine`). Touch scrolling stays native.
+- Not created at all under reduced motion.
+- Anchor links, the keyboard and "find in page" behave as they do without it.
+- One module, one call site, so removing it is deleting that module.
+- **Not yet built, and not yet decided.** The owner keeps or removes it at the redesign's
+  closing pass; the result is recorded here. If nobody decides, it is removed.
 
 Note the IA consequence first recorded in [ADR 0003](../docs/adr/0003-motion-stack.md): the
 Timeline has its own route, so it moves from "sections with no detail page" into the
@@ -266,6 +297,12 @@ Two things make these numbers work:
     built. 50 KB leaves about 6 KB for a sequence's own code, which is tight on purpose.
     The Missions number is re-measured when that sequence is built; if it needs more, the
     number changes in the ADR, with the measurement.
+- **From 2026-12-13 a limit is set by measurement, per route**
+  ([ADR 0008](../docs/adr/0008-motion-library-scope.md)): the measured size of the route's
+  deferred animation code, rounded up to the next 5 KB, set in the pull request that builds
+  the sequence. A route without a sequence stays at 0. GSAP core, ScrollTrigger and the
+  hero's shader are 47.9 KB together, so the home limit rises above 45 KB when its GSAP
+  sequence is built. SplitText and Lenis have not been measured in this project.
 
 **three.js is not used, and the reason is that nothing needs it.** The earlier version of
 this document expected the hero to need GSAP or three.js and noted that three.js, at about
@@ -292,7 +329,7 @@ that last row is a target someone has to check by hand.
 
 ## The baseline ships first, always
 
-**Non-negotiable, and it applies to all three L1 sequences.**
+**Non-negotiable, and it applies to every L1 sequence.**
 
 The un-animated version is built, reviewed and shipped before any enhancement. It is not a
 fallback added afterwards; it is the product, and the animation is progressive enhancement

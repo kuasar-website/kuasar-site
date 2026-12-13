@@ -82,6 +82,37 @@ Phase 2, merged into `main` as pull request 58:
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
 
+## Home page motion, noted for a follow-up
+
+The owner finds the home page too static below the hero (2026-12-13). Today the only motion
+there is one fade-and-rise per section. Candidates, all CSS and inside
+[ADR 0006](../adr/0006-motion-and-budgets.md) as it stands:
+
+- Staggered reveals: heading, then text, then cards or rows, not one block.
+- The hero reacts to scroll: the quasar dims and drifts and the title moves more slowly. This
+  is the page's one allowed parallax.
+- Mission patches scale and settle as their row enters; a slight tilt on hover.
+- Figures count up once when they come into view. Needs real numbers from the team.
+- Divider lines and the schedule's time rail draw themselves in.
+- Stronger hover states: underline sweep, arrow nudge, image zoom inside its frame.
+- A very slow starfield drift.
+
+Decided 2026-12-13, in [ADR 0008](../adr/0008-motion-library-scope.md): the home page may
+also load GSAP for one scroll sequence (the mission patches), headline text may be
+choreographed on routes that load GSAP, and Lenis may be tried. Nothing is built yet; the
+lint zone and `budgets.json` still hold ADR 0006's lists until the first sequence is built.
+
+Order of work, one pull request each:
+
+1. Baseline: record first-load size, deferred size and Largest Contentful Paint for home as
+   it is, and read what pull request 60 changed in the shared shell.
+2. The CSS list above. No library, no rule change.
+3. The mission-patch sequence with GSAP: install it, add home to the lint zone, measure, set
+   the home deferred limit in `budgets.json`, mark the row in `design/motion.md` as built.
+   **Stop and show the owner a recording before going on.**
+4. Headline text choreography, at most three headlines.
+5. The Lenis trial, with a recording with and without it.
+
 ## Left over from the triage
 
 - Pull requests 55, 56 and 43 are merged.

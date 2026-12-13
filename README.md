@@ -85,8 +85,8 @@ you want it. A fresh clone having none of it is intentional.
 - **[CLAUDE.md](CLAUDE.md)** — instructions for AI agents working in this repository.
 
 Three things that look like bugs and are not: dates are computed in the browser rather than
-on the server ([0001](docs/adr/0001-stack.md)), most of the site is forbidden from using the
-animation library ([0006](docs/adr/0006-motion-and-budgets.md)), and this repository is public on
+on the server ([0001](docs/adr/0001-stack.md)), a page may load the
+animation library only for a designed sequence ([0008](docs/adr/0008-motion-library-scope.md)), and this repository is public on
 purpose — it is what makes branch protection and unlimited CI free
 ([0005](docs/adr/0005-repository-visibility.md)). All three are deliberate.
 

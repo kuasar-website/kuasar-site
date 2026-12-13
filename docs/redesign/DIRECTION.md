@@ -273,6 +273,10 @@ Added by this proposal:
 
 ## Changes to repository rules
 
+The GSAP scope in this table was widened on 2026-12-13 by
+[ADR 0008](../adr/0008-motion-library-scope.md): any route with a designed sequence, not a
+fixed list. The table is left as it was proposed.
+
 Each row becomes part of a new ADR in Phase 2. Old ADRs are marked superseded and left in
 place; none is rewritten.
 

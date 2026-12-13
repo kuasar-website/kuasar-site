@@ -50,10 +50,11 @@ Read the one that covers your task. Do not summarise them back into this file.
 | [docs/adr/0001-stack.md](docs/adr/0001-stack.md) | Framework, hosting, rendering rule, client-derived time state, repo layout, analytics |
 | [docs/adr/0002-cms.md](docs/adr/0002-cms.md) | CMS, database, media, backups, the git/CMS content split, KVKK debt |
 | [docs/adr/0003-motion-stack.md](docs/adr/0003-motion-stack.md) | Which animations may use a library and which may not. Superseded by 0006; kept for its reasoning |
-| [docs/adr/0004-verification.md](docs/adr/0004-verification.md) | What CI checks and what it deliberately does not. Amended by 0005 and 0006 |
+| [docs/adr/0004-verification.md](docs/adr/0004-verification.md) | What CI checks and what it deliberately does not. Amended by 0005, 0006 and 0008 |
 | [docs/adr/0005-repository-visibility.md](docs/adr/0005-repository-visibility.md) | Why the repository is public, and what that costs. Amends 0004 |
 | [docs/adr/0006-motion-and-budgets.md](docs/adr/0006-motion-and-budgets.md) | The three signature routes, what each may load, and the weight limits. Supersedes 0003, amends 0004 |
 | [docs/adr/0007-design-system-and-site-artwork.md](docs/adr/0007-design-system-and-site-artwork.md) | Typefaces, where the palette comes from, which artwork may be committed, individually designed mission pages |
+| [docs/adr/0008-motion-library-scope.md](docs/adr/0008-motion-library-scope.md) | Which routes may load GSAP, the home page's second sequence, the Lenis trial, how a deferred limit is set. Amends 0006 and 0004 |
 | [docs/principles.md](docs/principles.md) | Nothing new. The non-negotiable rules on one page, each pointing at the document that argues it |
 | [docs/redesign/](docs/redesign/) | The December 2026 redesign: `AUDIT.md` (what existed and why it fell short), `DIRECTION.md` (what was chosen and why), `PROGRESS.md` (what is done and what is next) |
 | [docs/ops/cms-runbook.md](docs/ops/cms-runbook.md) | Operating and restoring the CMS and media |
@@ -109,9 +110,10 @@ Two consequences worth knowing:
 - `gsap-skills` is the authority for GSAP. `emilkowalski/skill` governs **interface** motion
   only, never narrative motion. The two motion budgets stay separate — see
   [design/motion.md](design/motion.md).
-- GSAP may be imported only on the Missions and Timeline routes. The home hero is a
-  hand-written WebGL shader with no library. three.js is not used: the hero is one object,
-  which a few kilobytes of shader draw and three.js would spend about 150 KB on. See
-  [docs/adr/0006-motion-and-budgets.md](docs/adr/0006-motion-and-budgets.md).
+- GSAP may be imported only on a route with a designed sequence listed in
+  [design/motion.md](design/motion.md), and only dynamically. Section reveals and hovers stay
+  CSS on every route. The home hero is a hand-written WebGL shader with no library. three.js
+  is not used. See [docs/adr/0006-motion-and-budgets.md](docs/adr/0006-motion-and-budgets.md)
+  and [docs/adr/0008-motion-library-scope.md](docs/adr/0008-motion-library-scope.md).
 - Inter is the body face on purpose, recorded in [design/brand.md](design/brand.md). Do not
   re-open it on every critique run.
