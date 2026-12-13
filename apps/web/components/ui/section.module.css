@@ -6,10 +6,11 @@
 }
 
 .label {
+  position: relative;
   display: flex;
   gap: 1rem;
   padding-block-end: 1rem;
-  border-block-end: 1px solid var(--color-border);
+  border-block-end: 1px solid transparent;
   margin: 0;
   color: var(--color-ink-muted);
   font-family: var(--font-label);
@@ -17,6 +18,18 @@
   letter-spacing: 0.16em;
   line-height: 1.6;
   text-transform: uppercase;
+}
+
+/* The rule under the label is its own element so it can draw itself in from the left as
+   the section enters; the transparent border above keeps its pixel of height. */
+.label::after {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  block-size: 1px;
+  content: "";
+  background: var(--color-border);
+  transform-origin: 0 50%;
 }
 
 .label span::before {
@@ -65,6 +78,12 @@
       animation-timeline: view(block);
     }
 
+    .label::after {
+      animation: label-rule var(--duration-reveal) var(--ease-out) both;
+      animation-range: cover 0% cover 25%;
+      animation-timeline: view(block);
+    }
+
     .word:nth-of-type(2) span { --order: 1; }
     .word:nth-of-type(3) span { --order: 2; }
     .word:nth-of-type(4) span { --order: 3; }
@@ -78,8 +97,15 @@
   }
 }
 
+@keyframes label-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .word span {
+  .word span,
+  .label::after {
     animation: none;
   }
 }

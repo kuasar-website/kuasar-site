@@ -112,6 +112,42 @@
   .telemetry { --order: 10; }
 }
 
+/* The page's one parallax: as the hero is scrolled away the picture dims and falls
+   behind, and the text leaves a little more slowly than the page. Tied to scroll
+   position; browsers without scroll timelines scroll the hero away as plain content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero {
+      view-timeline: --hero block;
+    }
+
+    .stage,
+    .body {
+      animation: hero-recede var(--duration-narrative) linear both;
+      animation-range: exit 0% exit 100%;
+      animation-timeline: --hero;
+    }
+
+    .body {
+      animation-name: hero-linger;
+    }
+  }
+}
+
+@keyframes hero-recede {
+  to {
+    opacity: 0.3;
+    transform: translateY(16%);
+  }
+}
+
+@keyframes hero-linger {
+  to {
+    opacity: 0.4;
+    transform: translateY(3.5rem);
+  }
+}
+
 @keyframes hero-letter {
   from {
     transform: translateY(105%);
@@ -216,6 +252,8 @@
     transition: none;
   }
 
+  .stage,
+  .body,
   .title span,
   .subtitle,
   .lede,
