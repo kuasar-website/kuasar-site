@@ -115,8 +115,8 @@ there is one fade-and-rise per section. Candidates, all CSS and inside
 
 Decided 2026-12-13, in [ADR 0008](../adr/0008-motion-library-scope.md): the home page may
 also load GSAP for one scroll sequence (the mission patches), headline text may be
-choreographed on routes that load GSAP, and Lenis may be tried. The patch scene is built
-(below); headlines and the Lenis trial are not.
+choreographed on routes that load GSAP, and Lenis may be tried. The patch scene and the
+headlines are built (below); the Lenis trial is not.
 
 ### Baseline, measured 2026-12-13 (step 1 below)
 
@@ -242,6 +242,43 @@ Known limits: the section's headline is above the screen while the list is held,
 headline and list together are taller than a laptop screen. A window that starts narrow and
 is widened later keeps the CSS entrance until the page is reloaded. Not tried in Safari or
 Firefox.
+
+### Headline text, built 2026-12-13 (step 4 below)
+
+Every section headline already rose word by word in CSS (pull request 61), so this step
+does less than the plan expected: where the patch scene runs, up to three headlines arrive
+letter by letter instead, each letter rising out of its word's clip, once, as the headline
+enters the screen.
+
+- **Which headlines:** the mission section's own ("Flight archive"), and the headline of
+  any section holding an element marked `data-split-headline`: Projects and the closing
+  "Build it with us". With the current content the Projects section does not render, so
+  two headlines play.
+- **Not the ones the owner picked first.** The Galactic Summit title is visually hidden
+  (the logo stands in for it), and the first headline under the hero has already played
+  its CSS reveal by the time GSAP arrives, two screens before the mission list. Taking it
+  over would mean downloading GSAP at page load for text alone, which ADR 0008 rules out.
+- **Who gets it:** exactly the visitors who get the patch scene. Everyone else (phones,
+  reduced motion, short windows, deep links below the list) keeps the CSS word reveal and
+  downloads nothing. A headline already on screen when the library arrives also keeps it.
+- **Screen readers:** SplitText puts the whole headline on the `h2` as its label and hides
+  the letters; checked in Turkish and English. Turkish letters keep their marks, and the
+  headline's box is the same size before and after the split at 768 and 1440 px.
+- **No shared file changed.** The CSS word reveal is switched off from the script, per
+  headline, so `components/ui/section` is untouched.
+- **Enforcement changed:** the home deferred limit went from 50 to 55 KB: the measurement,
+  51.1 KB, rounded up to the next 5 KB.
+
+| | After the patch scene | After the headlines |
+| --- | --- | --- |
+| First-load JS | 145.8 KB | 146.0 KB (limit 160) |
+| Deferred | 47.8 KB | 51.1 KB (limit 55) |
+| Largest Contentful Paint, median of five | 3.5 s | 3.5 s (3.0 to 3.7) |
+
+The six scene cases were run again: same pins, same page heights, still no GSAP request at
+390 px, under reduced motion, at 1440 by 700 and on `/en#events`. Switching language after
+a headline was split shows the other language's headline. Recordings are in
+`docs/redesign/screenshots/home-motion/phase-3/`. Not tried in Safari or Firefox.
 
 Order of work, one pull request each:
 

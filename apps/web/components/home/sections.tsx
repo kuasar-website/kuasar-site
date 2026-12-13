@@ -273,7 +273,7 @@ export async function ProjectsSection({ locale }: SectionProps) {
   return (
     <Reveal>
       <Section headline={copy.headline} label={copy.label} lede={copy.lede}>
-        <ol className={styles.projects}>
+        <ol className={styles.projects} data-split-headline="">
           {projects.map(({ project, group }) => (
             <li key={project.id} lang={project.contentLocale}>
               <p className={styles.kicker} lang={locale}>
@@ -317,7 +317,7 @@ export function ConnectSection({ locale }: SectionProps) {
   return (
     <Reveal>
       <Section headline={copy.headline} label={copy.label}>
-        <div className={styles.connect}>
+        <div className={styles.connect} data-split-headline="">
           {(
             [
               [copy.join, FORM_LINKS.join, "primary"],
