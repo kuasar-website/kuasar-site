@@ -181,7 +181,8 @@ try {
 
     // The year segment is open (a new edition needs no deploy); everything else stays closed.
     for (const path of ['/de/galactic-summit', '/de/galactic-summit/2026', '/en/galactic-summit/1999', '/en/galactic-summit/abcd',
-      '/en/galactic-summit/2026/extra', '/de', '/de/about', '/xx/timeline', '/en/nope']) {
+      '/en/galactic-summit/2026/extra', '/de', '/de/about', '/xx/timeline', '/en/nope',
+      '/de/missions', '/de/events', '/de/schedule', '/de/news', '/de/alumni', '/de/projects', '/de/join']) {
       assert.equal(await status(path), 404, `${path} is not a page`);
     }
     assert.equal(requests, atBuild, 'a year that does not exist is answered from the cached CMS data');
