@@ -78,17 +78,20 @@ Phase 2, merged into `main` as pull request 58:
   and canonical links are relative without `NEXT_PUBLIC_SITE_URL`.
 - Not measured on a real phone. The hero's slow-device fallback is written but has only
   been exercised by turning WebGL off.
-- The Tier B suites for pages not yet redesigned (schedule, events, news, alumni,
-  timeline, project platform) have not been run against the new shell. The summit suite
-  was rewritten with its page.
+- The Tier B suites for pages not yet redesigned (news, alumni, timeline, project platform)
+  have not been run against the new shell. The Summit suite was rewritten with its page;
+  the Events and Schedule suites passed against their redesigned pages.
+- Schedule is redesigned: the event types sit at the calendar's right and the agenda is
+  made of hairline rows. `tier-b-schedule.yml` runs on pushes to
+  `change/schedule-calendar` and on pull requests that touch the schedule's files.
 - The Summit's sponsors section is four empty slots and a note. It fills in when sponsor
   permission is recorded; the loader still never requests sponsors.
 - The Summit emblem is the drawing from the official lockup, the same for every year. A
   different emblem per year would need a new CMS field.
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
-- Events is redesigned on `redesign/events` and waits for review. Its suite passed against
-  the new design without changes. On 2026-12-13 the real CMS held four Stellar Talks and no
+- Events is redesigned. Its suite passed against the new design without changes. On
+  2026-12-13 the real CMS held four Stellar Talks and no
   Nebula Night, so the film nights have only been seen with mock content. The uploaded
   portraits are small (91 to 301 pixels wide) and not cropped for a 4:5 frame.
 
