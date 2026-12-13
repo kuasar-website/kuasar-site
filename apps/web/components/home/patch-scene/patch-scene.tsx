@@ -106,8 +106,14 @@ function buildScene(gsap: Gsap, root: HTMLElement) {
   );
   const list = rows[0]?.parentElement;
 
-  // Checked again here because this also runs after a resize.
-  if (!section || !list || list.offsetHeight > window.innerHeight * 0.92) {
+  // Checked again here because this also runs after a resize or a rotation, when the
+  // visitor may be anywhere on the page.
+  if (
+    !section ||
+    !list ||
+    list.offsetHeight > window.innerHeight * 0.92 ||
+    root.getBoundingClientRect().top < window.innerHeight
+  ) {
     return;
   }
 
@@ -132,6 +138,10 @@ function buildScene(gsap: Gsap, root: HTMLElement) {
     if (!patch) return;
 
     const text = Array.from(row.children).filter((child) => child !== patch);
+    // The arrow has its own hover movement in CSS, so it only fades.
+    const moving = text.filter(
+      (child) => child.getAttribute("aria-hidden") !== "true",
+    );
     const place = index - (rows.length - 1) / 2;
 
     timeline
@@ -153,13 +163,30 @@ function buildScene(gsap: Gsap, root: HTMLElement) {
       )
       .fromTo(
         text,
-        { autoAlpha: 0, x: 24 },
-        { autoAlpha: 1, x: 0, duration: 0.5, ease: "power2.out" },
+        { opacity: 0 },
+        { opacity: 1, duration: 0.5, ease: "power2.out" },
+        index * 0.6 + 0.6,
+      )
+      .fromTo(
+        moving,
+        { x: 24 },
+        { x: 0, duration: 0.5, ease: "power2.out" },
         index * 0.6 + 0.6,
       );
   });
 
+  // The links stay focusable while their rows are still transparent. Reaching one by
+  // keyboard takes the page to the end of the scene, where every row is shown.
+  const showAll = () => {
+    const end = timeline.scrollTrigger?.end;
+
+    if (end !== undefined && window.scrollY < end) window.scrollTo(0, end);
+  };
+
+  root.addEventListener("focusin", showAll);
+
   return () => {
+    root.removeEventListener("focusin", showAll);
     delete root.dataset.scene;
   };
 }

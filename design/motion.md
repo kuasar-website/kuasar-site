@@ -299,9 +299,11 @@ Two things make these numbers work:
   was imported statically that should not have been.
 - **The deferred numbers are measured, not estimated**
   ([ADR 0006](../docs/adr/0006-motion-and-budgets.md)):
-  - **Home, 45 KB.** The hero's engine is **3.9 KB** gzipped and uses no library, so the
-    original limit stands with room to spare. First-load JavaScript with the hero's
-    launcher on the page measured 138.9 KB against the 160 KB limit.
+  - **Home, 50 KB.** The hero's engine is **3.9 KB** gzipped and uses no library. With the
+    mission-patch scene the route's deferred chunks measured **47.8 KB** on 2026-12-13
+    (GSAP core, ScrollTrigger, the hero engine and the scene's own code), rounded up to
+    50 KB as ADR 0008 sets out; it was 45 KB before a sequence existed. First-load
+    JavaScript measured 145.8 KB against the 160 KB limit.
   - **Missions and Timeline, 50 KB.** Pull request #37 measured the timeline's bundle at
     46.1 KB: GSAP core is 26.9 KB and ScrollTrigger 17.1 KB, which is 44.0 KB before a line
     of our own code. The earlier 45 KB figure was an estimate made before anything was
