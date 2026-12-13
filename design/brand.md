@@ -99,8 +99,12 @@ the team's archive, not in the repository.
   (`--color-koc-burgundy`) or ink**. It is the only place that burgundy appears.
 - **The Galactic Summit logo** is the "KU Galactic Summit '26" lockup
   (`galactic-summit-logo` in the team's assets).
+- **The social-profile marks** are the team's current circular account artwork:
+  `kuasar-social.webp` and `galactic-summit-social.webp`. They appear only beside their
+  respective Instagram links; neither replaces the primary KUASAR wordmark or the Galactic
+  Summit lockup elsewhere on the site.
 
-Like the wordmark, both are artwork, not type.
+Like the wordmark, all of these marks are artwork, not type.
 
 ## Typography
 
