@@ -18,16 +18,16 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 
 | # | Item | State | Where it gets done |
 | --- | --- | --- | --- |
-| 1 | News card with a cover image | Done on `redesign/news`, waits for review: a card list with the cover shown whole | Phase 3, News |
-| 2 | An announcement opens its own page | Done on `redesign/news`, waits for review: `/en/news/<slug>` and `/tr/duyurular/<slug>`, no deploy needed for a new one | Phase 3, News |
+| 1 | News card with a cover image | Done (pull request 65): a card list with the cover shown whole | Phase 3, News |
+| 2 | An announcement opens its own page | Done (pull request 65): `/en/news/<slug>` and `/tr/duyurular/<slug>`, no deploy needed for a new one | Phase 3, News |
 | 3 | Black background with stars | Done (pull request 58) | |
 | 4 | Quasar opening animation | Done (pull request 58) | |
-| 5 | About text in both languages | Not done | Phase 3, About and Join |
+| 5 | About text in both languages | Done in pull request 66. The Turkish mission text is the team's; the English and every heading were written in the redesign and wait for the team's check (see the note at the top of `apps/web/components/about-and-join/content.ts`) | Phase 3, About and Join |
 | 6 | Missions page animation | Not done | Phase 3, Missions |
 | 7 | Project Platform page | Half: the page is live (pull request 56) in the old design | Phase 3, Projects and Resources |
 | 8 | Documents and trainings page | Not done; the CMS type exists | Phase 3, Projects and Resources |
 | 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58) | |
-| 10 | Summit index and a page per year | Done on `redesign/summit`, waiting for review: an index of every edition and a page per year, and a new year is a CMS entry with no deploy | |
+| 10 | Summit index and a page per year | Done (pull request 62): an index of every edition and a page per year, and a new year is a CMS entry with no deploy | |
 
 ## Done
 
