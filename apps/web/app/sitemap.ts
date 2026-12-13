@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { loadEvents } from "../components/events/content";
 import { loadNews } from "../components/news/content";
 import { loadProjectPlatform } from "../components/project-platform/content";
+import { loadResources } from "../components/resources/content";
 import { scheduleConfigured } from "../components/schedule/content";
 import { loadSummit, summitConfigured } from "../components/summit/content";
 import { editionPath, editionsOf } from "../components/summit/summit-page";
@@ -37,7 +38,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const platform = await Promise.all(LOCALES.map(locale => loadProjectPlatform(locale)));
   const platformLanguages = Object.fromEntries(LOCALES.map(locale => [locale, new URL(sectionPath("projects", locale), siteUrl).href]));
   const platformUrls = LOCALES.filter((_, i) => hasProjectPlatformContent(platform[i])).map(locale => ({ url: platformLanguages[locale], alternates: { languages: platformLanguages } }));
-  const cmsUrls = [...eventUrls, ...scheduleUrls, ...summitUrls, ...summitYearUrls, ...newsUrls, ...platformUrls];
+  // Resources is listed per locale only once it has a published resource.
+  const resources = await Promise.all(LOCALES.map(locale => loadResources(locale)));
+  const resourceLanguages = Object.fromEntries(LOCALES.map(locale => [locale, new URL(sectionPath("resources", locale), siteUrl).href]));
+  const resourceUrls = LOCALES.filter((_, i) => resources[i].length).map(locale => ({ url: resourceLanguages[locale], alternates: { languages: resourceLanguages } }));
+  const cmsUrls = [...eventUrls, ...scheduleUrls, ...summitUrls, ...summitYearUrls, ...newsUrls, ...platformUrls, ...resourceUrls];
   if (loadTimelineEntries().length === 0) return cmsUrls;
   const languages = Object.fromEntries(LOCALES.map((locale) => [locale, new URL(sectionPath("timeline", locale), siteUrl).href]));
   return [...cmsUrls, ...LOCALES.map((locale) => ({

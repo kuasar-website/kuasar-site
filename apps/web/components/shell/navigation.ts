@@ -130,6 +130,7 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { section: "alumni", label: { en: "Alumni", tr: "Mezunlar" } },
   { section: "join", label: { en: "Join", tr: "Bize Katıl" } },
   { section: "news", label: { en: "News", tr: "Duyurular" } },
+  { section: "resources", label: { en: "Resources", tr: "Kaynaklar" } },
 ];
 
 export function navigationFor(locale: Locale) {

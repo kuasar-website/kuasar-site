@@ -25,7 +25,7 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 | 5 | About text in both languages | Not done | Phase 3, About and Join |
 | 6 | Missions page animation | Not done | Phase 3, Missions |
 | 7 | Project Platform page | Half: the page is live (pull request 56) in the old design | Phase 3, Projects and Resources |
-| 8 | Documents and trainings page | Not done; the CMS type exists | Phase 3, Projects and Resources |
+| 8 | Documents and trainings page | Done on `redesign/resources`, waiting for review: the Resources page lists files from the CMS. It stays empty until a Super Admin lets the Public role read Resource | Phase 3, Projects and Resources |
 | 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58) | |
 | 10 | Summit index and a page per year | Done on `redesign/summit`, waiting for review: an index of every edition and a page per year, and a new year is a CMS entry with no deploy | |
 
@@ -87,6 +87,9 @@ Phase 2, merged into `main` as pull request 58:
   different emblem per year would need a new CMS field.
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
+- Resources: the page is linked from the footer and the phone menu. The home page does not
+  link to it yet. The Public role has no `find` on Resource, so the live page shows its empty
+  state; the steps are in `apps/web/components/resources/README.md`.
 
 ## Home page motion, noted for a follow-up
 
