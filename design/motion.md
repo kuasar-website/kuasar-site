@@ -250,6 +250,8 @@ scrolling, under these limits:
 - Not created at all under reduced motion.
 - Anchor links, the keyboard and "find in page" behave as they do without it.
 - One module, one call site, so removing it is deleting that module.
+- On trial on the home page since 2026-12-13: `components/home/patch-scene/smooth-scroll.ts`,
+  6.2 KB deferred. Keep or remove is decided at the redesign's closing pass.
 - **Not yet built, and not yet decided.** The owner keeps or removes it at the redesign's
   closing pass; the result is recorded here. If nobody decides, it is removed.
 
@@ -267,7 +269,7 @@ disagree, the JSON is right and this file needs updating.
 
 | Route | First-load JS (gzipped) | Deferred animation chunk |
 | --- | --- | --- |
-| `/[locale]` (home) | **≤ 160 KB** | ≤ 55 KB (measured 51.1 KB, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
+| `/[locale]` (home) | **≤ 160 KB** | ≤ 60 KB (measured 57.3 KB with the Lenis trial, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
 | Missions | ≤ 175 KB | ≤ 50 KB |
 | Timeline | ≤ 175 KB | ≤ 50 KB |
 | Every other route | ≤ 175 KB | **0 KB** |
@@ -302,11 +304,12 @@ Two things make these numbers work:
   was imported statically that should not have been.
 - **The deferred numbers are measured, not estimated**
   ([ADR 0006](../docs/adr/0006-motion-and-budgets.md)):
-  - **Home, 55 KB.** The hero's engine is **3.9 KB** gzipped and uses no library. With the
+  - **Home, 60 KB.** The hero's engine is **3.9 KB** gzipped and uses no library. With the
     mission-patch scene the route's deferred chunks measured **47.8 KB** on 2026-12-13
     (GSAP core, ScrollTrigger, the hero engine and the scene's own code), rounded up to
     50 KB as ADR 0008 sets out; it was 45 KB before a sequence existed. SplitText, for the
-    headlines, added 3.3 KB the same day: **51.1 KB**, rounded up to 55 KB. First-load
+    headlines, added 3.3 KB the same day (51.1 KB) and the Lenis trial 6.2 KB: **57.3 KB**,
+    rounded up to 60 KB. If the trial is removed the limit goes back to 55 KB. First-load
     JavaScript measured 145.8 KB against the 160 KB limit.
   - **Missions and Timeline, 50 KB.** Pull request #37 measured the timeline's bundle at
     46.1 KB: GSAP core is 26.9 KB and ScrollTrigger 17.1 KB, which is 44.0 KB before a line
@@ -319,7 +322,7 @@ Two things make these numbers work:
   deferred animation code, rounded up to the next 5 KB, set in the pull request that builds
   the sequence. A route without a sequence stays at 0. GSAP core, ScrollTrigger and the
   hero's shader are 47.9 KB together, so the home limit rises above 45 KB when its GSAP
-  sequence is built. SplitText measured 3.3 KB on the home route; Lenis has not been measured in this project.
+  sequence is built. SplitText measured 3.3 KB and Lenis 6.2 KB on the home route.
 
 **three.js is not used, and the reason is that nothing needs it.** The earlier version of
 this document expected the hero to need GSAP or three.js and noted that three.js, at about
