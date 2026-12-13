@@ -15,8 +15,14 @@ import "../globals.css";
 // Next.js 16 internationalization pattern (node_modules/next/dist/docs/01-app/
 // 02-guides/internationalization.md, "Static Rendering"). There is deliberately no
 // app/layout.tsx above it: that would own <html> and could only ever say one language.
-// generateStaticParams + dynamicParams = false keep every route statically prerendered
-// for exactly LOCALES; "/" never reaches a layout (next.config.ts redirects it to /en).
+// generateStaticParams keeps every route statically prerendered for exactly LOCALES, and
+// the layout answers any other locale with notFound(); "/" never reaches a layout
+// (next.config.ts redirects it to /en).
+// `dynamicParams = false` is NOT set here on purpose. Next treats a route as closed when
+// any of its segments says false, so setting it on this layout would also close the
+// routes whose pages come from the CMS (a Summit year published after the last deploy
+// would 404 until the next one). Every page sets `dynamicParams = false` itself instead;
+// a new page must do the same unless it has that kind of CMS-driven segment.
 // A URL no locale route matches is served by app/global-not-found.tsx instead.
 
 /**
@@ -63,8 +69,6 @@ type LocaleLayoutProps = {
   readonly children: ReactNode;
   readonly params: Promise<{ readonly locale: string }>;
 };
-
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));

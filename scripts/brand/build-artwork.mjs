@@ -25,6 +25,10 @@ const out = (...parts) => {
 const MARKS = [
   ["kocbası-sticker3.png", ["brand", "kocbasi-mark.webp"], 320],
   ["galactic-summit-logo.png", ["brand", "galactic-summit-26.webp"], 1100],
+  // The lockup's drawing alone (clock tower and dish), without the year: the emblem of every edition.
+  // The dish overhangs the first letter, so the crop also paints out the lettering's corner (`blank`).
+  ["galactic-summit-logo.png", ["brand", "galactic-summit-mark.webp"], 420,
+    { left: 50, top: 60, width: 730, height: 1300 }, { left: 690, top: 600, width: 200, height: 400 }],
 ];
 // [source, mission id, circle as fractions of the width (centre x, centre y, radius)]
 const PATCHES = [
@@ -34,8 +38,13 @@ const PATCHES = [
   ["rethink-food-challenge.png", "rethink-food-challenge", [0.5, 0.497, 0.447]],
 ];
 
-for (const [file, target, width] of MARKS) {
-  const { data, info } = await sharp(join(source, file))
+for (const [file, target, width, crop, blank] of MARKS) {
+  let whole = sharp(join(source, file));
+  if (blank) {
+    const paint = { create: { width: blank.width, height: blank.height, channels: 3, background: "#fff" } };
+    whole = sharp(await whole.composite([{ input: paint, left: blank.left, top: blank.top }]).png().toBuffer());
+  }
+  const { data, info } = await sharp(crop ? await whole.extract(crop).png().toBuffer() : join(source, file))
     .ensureAlpha()
     .trim()
     .resize({ width })
