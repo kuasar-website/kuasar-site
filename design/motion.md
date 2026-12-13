@@ -242,7 +242,7 @@ does.
 - Never call GSAP during server rendering.
 - GSAP never drives a section reveal or a hover, on any route.
 
-**Lenis is a trial** ([ADR 0008](../docs/adr/0008-motion-library-scope.md)). Smooth
+**Lenis was a trial, and is kept** ([ADR 0008](../docs/adr/0008-motion-library-scope.md)). Smooth
 scrolling, under these limits:
 
 - Only on routes that load GSAP. It starts with the page, as deferred code, and counts
@@ -251,10 +251,10 @@ scrolling, under these limits:
 - Not created at all under reduced motion.
 - Anchor links, the keyboard and "find in page" behave as they do without it.
 - One module, one call site, so removing it is deleting that module.
-- On trial on the home page since 2026-12-13: `components/home/patch-scene/smooth-scroll.ts`,
-  6.2 KB deferred. Keep or remove is decided at the redesign's closing pass.
-- **Not yet built, and not yet decided.** The owner keeps or removes it at the redesign's
-  closing pass; the result is recorded here. If nobody decides, it is removed.
+- **Kept.** Tried on the home page on 2026-12-13
+  (`components/home/patch-scene/smooth-scroll.ts`, 6.2 KB deferred) and the owner decided
+  the same day to keep it. On a trackpad its effect is small, because the system already
+  smooths scrolling; it shows most with a wheel mouse. Other routes do not have it.
 
 Note the IA consequence first recorded in [ADR 0003](../docs/adr/0003-motion-stack.md): the
 Timeline has its own route, so it moves from "sections with no detail page" into the
@@ -310,7 +310,7 @@ Two things make these numbers work:
     (GSAP core, ScrollTrigger, the hero engine and the scene's own code), rounded up to
     50 KB as ADR 0008 sets out; it was 45 KB before a sequence existed. SplitText, for the
     headlines, added 3.3 KB the same day (51.1 KB) and the Lenis trial 6.2 KB: **57.3 KB**,
-    rounded up to 60 KB. If the trial is removed the limit goes back to 55 KB. First-load
+    rounded up to 60 KB. If Lenis is ever removed the limit goes back to 55 KB. First-load
     JavaScript measured 145.8 KB against the 160 KB limit.
   - **Missions and Timeline, 50 KB.** Pull request #37 measured the timeline's bundle at
     46.1 KB: GSAP core is 26.9 KB and ScrollTrigger 17.1 KB, which is 44.0 KB before a line
