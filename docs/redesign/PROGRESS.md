@@ -82,6 +82,25 @@ Phase 2, merged into `main` as pull request 58:
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
 
+## Home page motion, noted for a follow-up
+
+The owner finds the home page too static below the hero (2026-12-13). Today the only motion
+there is one fade-and-rise per section. Candidates, all CSS and inside
+[ADR 0006](../adr/0006-motion-and-budgets.md) as it stands:
+
+- Staggered reveals: heading, then text, then cards or rows, not one block.
+- The hero reacts to scroll: the quasar dims and drifts and the title moves more slowly. This
+  is the page's one allowed parallax.
+- Mission patches scale and settle as their row enters; a slight tilt on hover.
+- Figures count up once when they come into view. Needs real numbers from the team.
+- Divider lines and the schedule's time rail draw themselves in.
+- Stronger hover states: underline sweep, arrow nudge, image zoom inside its frame.
+- A very slow starfield drift.
+
+Open question, the owner's call: whether the home page may also load an animation library
+for one designed scroll moment. That needs an ADR amending 0006 (the home route's deferred
+limit is 45 KB and the hero uses 3.9 KB of it). Not decided.
+
 ## Left over from the triage
 
 - Pull requests 55, 56 and 43 are merged.
