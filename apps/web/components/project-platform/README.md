@@ -65,12 +65,17 @@ drops the WhatsApp button; an `applicationUrl` that is not an absolute HTTPS URL
 - **Apply / Başvur:** only on a current project with a valid `applicationUrl`. A past project
   never has one.
 - **Covers:** through `toMediaImage`/`MediaImage`, alt text in the visitor's locale, shown
-  whole. Without a cover the card is text only: no slot, no placeholder.
+  whole and unframed at the end of the row. Without a cover the row is text only: no slot,
+  no placeholder.
 - **Turkish fallback:** on `/tr`, the entry and each project use their Turkish version or,
   silently, the English one, marked `lang="en"`. `/en` never shows Turkish-only content.
 - **Sitemap:** a locale's page is listed only once it has an entry or a project. The page is
   indexable and always in the navigation.
-- No client component and no motion: the route ships only the shared shell's JS.
+- **Layout:** the redesign's inner-page pattern (`docs/redesign/DIRECTION.md`): a page head,
+  then numbered sections of hairline rows, not cards. Editor text is never uppercased in CSS.
+  The WhatsApp button is the page's one primary action; Apply is secondary.
+- **Motion:** one CSS reveal per section through `components/ui/reveal`, the page's only
+  client component. No library, and nothing moves under `prefers-reduced-motion`.
 
 ## Tests
 

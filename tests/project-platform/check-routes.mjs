@@ -263,12 +263,11 @@ try {
     assert.ok(!(await drafted.text()).includes('DRAFT-ONLY-SECRET'), `${path}: still no draft under Draft Mode`);
   }
   await run(resolve(root, 'scripts/checks/budgets.mjs'), [], root);
-  // No client JS of its own: the route loads exactly the chunks News does (another static,
-  // server-only CMS page using MediaImage). Importing through the components/ui barrel once
-  // pulled the Reveal client component in here; this catches that kind of regression.
+  // No client JS of its own beyond the section reveal: the route loads exactly the chunks
+  // About does (another static page whose only client component is Reveal, about 1 KB).
   const bundles = Object.fromEntries(JSON.parse(await readFile(resolve(webRoot, '.next/diagnostics/route-bundle-stats.json'), 'utf8')).map(r => [r.route, new Set(r.firstLoadChunkPaths)]));
   for (const route of ['/[locale]/projects', '/[locale]/projeler']) {
-    assert.deepEqual([...bundles[route]].sort(), [...bundles['/[locale]/news']].sort(), `${route} ships no client JS beyond what News ships`);
+    assert.deepEqual([...bundles[route]].sort(), [...bundles['/[locale]/about']].sort(), `${route} ships no client JS beyond what About ships`);
   }
   await stop();
 
