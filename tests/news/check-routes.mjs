@@ -158,7 +158,9 @@ try {
     // The slug segment is open to published announcements only. Before the redesign there were no
     // per-announcement pages and /en/news/en-news-0 was asserted to be a 404.
     for (const path of ['/tr/news', '/en/duyurular', '/en/news/draft', '/tr/duyurular/draft', '/en/news/no-such-news', '/tr/duyurular/no-such-news',
-      '/en/news/tr-news-0', '/en/news/en-news-0/extra', ...(count ? [] : ['/en/news/en-news-0'])]) {
+      '/en/news/tr-news-0', '/en/news/en-news-0/extra', 
+      // The placeholder newsDetailParams returns for the other locale is built, and must be a 404.
+      '/en/duyurular/_', '/tr/news/_', '/en/news/_', '/tr/duyurular/_', ...(count ? [] : ['/en/news/en-news-0'])]) {
       assert.equal((await get(path)).status, 404, `${path} is not a route`);
     }
     const nav = await (await get('/tr')).text();
@@ -166,6 +168,7 @@ try {
     const sitemap = await (await get('/sitemap.xml')).text();
     assert.equal(sitemap.includes(`${SITE}/en/news`), count > 0, 'News is in the sitemap only once populated');
     for (const path of details) assert.ok(sitemap.includes(`<loc>${SITE}${path}</loc>`), `${path} is in the sitemap`);
+    assert.ok(!sitemap.includes('/_<'), 'the placeholder is not in the sitemap');
     assert.equal(requests, atBuild, 'visiting built pages must not fetch Strapi');
     // An editor previewing another section carries a Draft Mode cookie. News has no preview
     // and must still serve published content to them: 200, no draft, no error.
@@ -189,6 +192,8 @@ try {
     await run(resolve(root, 'scripts/checks/budgets.mjs'), [], root);
     if (count) {
       // An editor publishes an announcement. No build, no deploy: the webhook alone must bring its page.
+      // Asked for before it exists, so the 404 is cached: the publish must replace that too.
+      assert.equal((await get('/en/news/en-late-news')).status, 404, 'not published yet');
       late = true;
       const hook = await fetch(`http://127.0.0.1:${PORT}/api/revalidate`, { method: 'POST',
         headers: { Authorization: `Bearer ${REVALIDATE_SECRET}`, 'Content-Type': 'application/json' },

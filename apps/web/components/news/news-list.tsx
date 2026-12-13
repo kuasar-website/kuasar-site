@@ -38,7 +38,7 @@ export function NewsList({ locale, items }: { locale: Locale; items: readonly Ne
   if (!items.length) return <p className={styles.empty}>{copy.empty}</p>;
   return (
     <ol className={styles.list}>
-      {items.map((item) => (
+      {items.map((item, index) => (
         <li key={item.id}>
           <article
             id={item.slug}
@@ -47,7 +47,7 @@ export function NewsList({ locale, items }: { locale: Locale; items: readonly Ne
           >
             {item.coverImage && (
               <div className={styles.cover}>
-                <MediaImage image={item.coverImage} sizes="(min-width: 48rem) 20rem, calc(100vw - 2.5rem)" />
+                <MediaImage image={item.coverImage} eager={index === 0} sizes="(min-width: 48rem) 20rem, calc(100vw - 2.5rem)" />
               </div>
             )}
             <div className={styles.text}>
