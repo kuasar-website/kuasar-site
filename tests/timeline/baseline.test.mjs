@@ -28,7 +28,7 @@ for (const locale of ['en', 'tr']) {
   });
   test(`${locale}: one entry has direction, neutral date and no image placeholder`, () => {
     const html = render(locale, [entry(0)]);
-    assert.match(html, /<time dateTime="2022-01-01">2022-01-01<\/time>/);
+    assert.match(html, /<time dateTime="2022-01-01">2022<\/time>/);
     assert.ok(html.includes(locale === 'tr' ? 'Bugünden → Geçmişe' : 'Present → Past'));
     assert.ok(html.includes(locale === 'tr' ? 'Şimdi' : 'Now'));
     assert.match(html, /role="region" tabindex="0"/);
