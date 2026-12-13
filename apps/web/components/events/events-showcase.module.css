@@ -230,9 +230,8 @@
   color: var(--color-event-screening);
   font-family: var(--font-label);
   font-size: 0.6875rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.08em;
   line-height: 1.6;
-  text-transform: uppercase;
 }
 
 .film cite {

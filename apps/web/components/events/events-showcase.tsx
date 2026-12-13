@@ -38,13 +38,15 @@ const copy = {
 
 /** The site's section pattern: a numbered label over a hairline, then the series name, large. */
 function Series({ id, name, label, children }: { id: string; name: string; label: string; children: ReactElement }) {
-  return <Reveal>
-    <section className={styles.section} aria-labelledby={id}>
+  // Only the head is revealed. The list can be any length, and a reveal around something
+  // taller than a few screens never completes (components/ui/reveal.tsx needs 10% of it in view).
+  return <section className={styles.section} aria-labelledby={id}>
+    <Reveal>
       <p className={styles.label}><span />{label}</p>
       <h2 id={id} className={styles.heading} lang="en">{name}</h2>
-      {children}
-    </section>
-  </Reveal>;
+    </Reveal>
+    {children}
+  </section>;
 }
 
 export function newestFirst<T extends { date?: string | null }>(entries: readonly T[]): T[] {

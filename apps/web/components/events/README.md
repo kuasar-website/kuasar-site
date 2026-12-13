@@ -52,7 +52,9 @@ set large beside it; a talk without a portrait shows its number in the portrait'
 the column never collapses. A Nebula Night is its words, then its photographs: one photo
 runs full width, two or three share a row, more wrap. Speaker names and night titles are
 not uppercased, because they come from the CMS and Turkish casing would turn the "i" of a
-foreign name into "İ". Motion is one CSS reveal per series (`components/ui/reveal`).
+foreign name into "İ"; film titles likewise. Motion is one CSS reveal per series, on its
+head only: the lists can be any length, and a reveal around something taller than a few
+screens never completes (`components/ui/reveal`).
 
 ## Verification
 
