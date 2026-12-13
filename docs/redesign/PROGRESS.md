@@ -21,7 +21,7 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 | 2 | An announcement opens its own page | Not done | Phase 3, News |
 | 3 | Black background with stars | Done (pull request 58) | |
 | 4 | Quasar opening animation | Done (pull request 58) | |
-| 5 | About text in both languages | Not done | Phase 3, About and Join |
+| 5 | About text in both languages | Done on `redesign/about-join`, waits for review. The Turkish mission text is the team's; the English and every heading were written in the redesign and wait for the team's check (see the note at the top of `apps/web/components/about-and-join/content.ts`) | Phase 3, About and Join |
 | 6 | Missions page animation | Not done | Phase 3, Missions |
 | 7 | Project Platform page | Half: the page is live (pull request 56) in the old design | Phase 3, Projects and Resources |
 | 8 | Documents and trainings page | Not done; the CMS type exists | Phase 3, Projects and Resources |
