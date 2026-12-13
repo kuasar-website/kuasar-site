@@ -18,8 +18,8 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 
 | # | Item | State | Where it gets done |
 | --- | --- | --- | --- |
-| 1 | News card with a cover image | Half: the layout bug is fixed (pull request 50), the list is not redesigned | Phase 3, News |
-| 2 | An announcement opens its own page | Not done | Phase 3, News |
+| 1 | News card with a cover image | Done on `redesign/news`, waits for review: a card list with the cover shown whole | Phase 3, News |
+| 2 | An announcement opens its own page | Done on `redesign/news`, waits for review: `/en/news/<slug>` and `/tr/duyurular/<slug>`, no deploy needed for a new one | Phase 3, News |
 | 3 | Black background with stars | Done (pull request 58) | |
 | 4 | Quasar opening animation | Done (pull request 58) | |
 | 5 | About text in both languages | Not done | Phase 3, About and Join |
@@ -78,9 +78,12 @@ Phase 2, merged into `main` as pull request 58:
   and canonical links are relative without `NEXT_PUBLIC_SITE_URL`.
 - Not measured on a real phone. The hero's slow-device fallback is written but has only
   been exercised by turning WebGL off.
-- The Tier B suites for pages not yet redesigned (news, alumni, timeline, project platform)
-  have not been run against the new shell. The Summit suite was rewritten with its page;
-  the Events and Schedule suites passed against their redesigned pages.
+- The Tier B suites for pages not yet redesigned (alumni, timeline, project platform) have
+  not been run against the new shell. The Summit suite was rewritten with its page; the
+  Events, Schedule and News suites passed against their redesigned pages.
+- News is redesigned. It moves `dynamicParams = false` from the locale layout to each page,
+  the same change already used by Summit. The one published announcement has "Dil: Tr" as
+  its excerpt and `announcement` as its slug; both are CMS content for the team to fix.
 - Schedule is redesigned: the event types sit at the calendar's right and the agenda is
   made of hairline rows. `tier-b-schedule.yml` runs on pushes to
   `change/schedule-calendar` and on pull requests that touch the schedule's files.

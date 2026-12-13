@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { loadEvents } from "../components/events/content";
 import { loadNews } from "../components/news/content";
+import { newsDetailPath } from "../components/news/news-list";
 import { loadProjectPlatform } from "../components/project-platform/content";
 import { scheduleConfigured } from "../components/schedule/content";
 import { loadSummit, summitConfigured } from "../components/summit/content";
@@ -32,7 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // News is listed only once it has a published announcement; the empty page is not indexed.
   const news = await Promise.all(LOCALES.map(locale => loadNews(locale)));
   const newsLanguages = Object.fromEntries(LOCALES.map(locale => [locale, new URL(sectionPath("news", locale), siteUrl).href]));
-  const newsUrls = LOCALES.filter((_, i) => news[i].length).map(locale => ({ url: newsLanguages[locale], alternates: { languages: newsLanguages } }));
+  // Each announcement's own page, in every locale that has one (an announcement written only in Turkish has no English page).
+  const newsDetailUrls = LOCALES.flatMap((locale, i) => news[i].map(item => {
+    const languages = Object.fromEntries(LOCALES.flatMap((other, j) => news[j].filter(twin => twin.id === item.id).map(twin => [other, new URL(newsDetailPath(other, twin.slug), siteUrl).href])));
+    return { url: languages[locale], alternates: { languages } };
+  }));
+  const newsUrls = [...LOCALES.filter((_, i) => news[i].length).map(locale => ({ url: newsLanguages[locale], alternates: { languages: newsLanguages } })), ...newsDetailUrls];
   // Project Platform is listed per locale only once it has content (a page entry or a project).
   const platform = await Promise.all(LOCALES.map(locale => loadProjectPlatform(locale)));
   const platformLanguages = Object.fromEntries(LOCALES.map(locale => [locale, new URL(sectionPath("projects", locale), siteUrl).href]));
