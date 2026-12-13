@@ -1,4 +1,4 @@
-import { SummitView, type RenderImage } from "../../apps/web/components/summit/summit-page";
+import { SummitEditionView, SummitIndexView, type RenderImage } from "../../apps/web/components/summit/summit-page";
 import type { SummitData, SummitEdition } from "../../apps/web/lib/summit/data";
 
 // Synthetic editions exist only in tests. Production editions come from Strapi via lib/summit/data.ts.
@@ -39,6 +39,11 @@ const renderImage: RenderImage = (img, { aspectRatio }) => aspectRatio
   ? <span style={{ display: "block", aspectRatio }}><img src={img.src} alt={img.alt} style={{ inlineSize: "100%", blockSize: "100%", objectFit: "cover" }} /></span>
   : <img src={img.src} alt={img.alt} width={img.width} height={img.height} />;
 
-export function Fixture({ locale, data }: { locale: Locale; data: SummitData }) {
-  return <main lang={locale}><SummitView locale={locale} data={data} renderImage={renderImage} /></main>;
+export type View = "index" | "edition";
+
+/** "edition" draws the current edition's own page; "index" (and a dataset without a current edition) the list of editions. */
+export function Fixture({ locale, data, view }: { locale: Locale; data: SummitData; view: View }) {
+  return <main lang={locale}>{view === "edition" && data.current
+    ? <SummitEditionView locale={locale} edition={data.current} renderImage={renderImage} />
+    : <SummitIndexView locale={locale} data={data} />}</main>;
 }
