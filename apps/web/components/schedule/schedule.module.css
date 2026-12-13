@@ -1,7 +1,7 @@
 /* Schedule (docs/redesign/DIRECTION.md): the month grid with its event-type key at the
    right, and the agenda as hairline rows. Tokens only (design/tokens.md). Nothing here
    moves: month and state changes are instant, and tests/schedule asserts it. Orange is
-   used for an event that is live, and nowhere else. */
+   used for the date of a live or upcoming event, and nowhere else. */
 
 .head,
 .schedule {
@@ -150,7 +150,7 @@
 /* Client-derived state only; the server never emits data-time-state, so the neutral
    row above is what a visitor without scripts keeps. */
 .event[data-time-state="live"] .when { color: var(--color-state-live); }
-.event[data-time-state="upcoming"] .when { color: var(--color-ink); }
+.event[data-time-state="upcoming"] .when { color: var(--color-state-upcoming); }
 .event[data-time-state="past"] .title { color: var(--color-ink-body); }
 .event[data-time-state="past"] .when { color: var(--color-state-past); }
 

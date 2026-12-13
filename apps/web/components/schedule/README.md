@@ -28,9 +28,9 @@ Decided in the December 2026 redesign (`docs/redesign/DIRECTION.md`); the styles
 - **A type is a small dot in its colour plus its name.** The colour never stands alone:
   a day cell shows the type's name (or its letter mark on a phone), and the key pairs each
   letter with its name.
-- **Orange means live.** A live event has an orange date and badge. An upcoming event keeps
-  full-strength text and a past one is dimmed. Before the browser clock is read, every row
-  is neutral.
+- **Orange is for time.** A live event has an orange date and badge, an upcoming one a
+  lighter orange date (`design/content-model.md`), and a past one is dimmed. Before the
+  browser clock is read, every row is neutral.
 - **Today** is the day number in a thin blue ring.
 - **The space for the grid is reserved** before it mounts (`.grid-slot`), sized for a
   five-week month, so the agenda below does not jump.
