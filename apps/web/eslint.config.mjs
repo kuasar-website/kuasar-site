@@ -23,7 +23,7 @@ import gsapReducedMotion from "./eslint-rules/gsap-reduced-motion.mjs";
 // `gsap/ScrollTrigger`), never separate npm packages, so `gsap/*` covers
 // "any GSAP plugin" without naming each one.
 const GSAP_RESTRICTED_MESSAGE =
-  "gsap and GSAP plugins may only be dynamically imported, and only from the Missions and Timeline signature folders. See docs/adr/0006-motion-and-budgets.md.";
+  "gsap and GSAP plugins may only be dynamically imported, and only from the folder of a designed sequence listed in design/motion.md. See docs/adr/0008-motion-library-scope.md.";
 
 // Matches an ImportExpression (`import(...)`) whose literal source is
 // `gsap`, `gsap/<plugin>`, or `@gsap/react`.
@@ -68,11 +68,13 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // The "path zone" exception (docs/adr/0006-motion-and-budgets.md): GSAP may be
-    // imported dynamically only from the private folders of the two scroll-linked
-    // signature routes, Missions and Timeline. The home hero is a hand-written shader
-    // and imports no library, so the home route is not in this list.
+    // The "path zone" exception (docs/adr/0008-motion-library-scope.md): GSAP may be
+    // imported dynamically only from the folder of a designed sequence listed in
+    // design/motion.md: the home page's mission-patch scene, and the private folders of
+    // the Missions and Timeline routes. The home hero is a hand-written shader and
+    // imports no library.
     files: [
+      "components/home/patch-scene/**/*.{js,jsx,ts,tsx}",
       "app/\\[locale\\]/\\(missions\\)/_assembly/**/*.{js,jsx,ts,tsx}",
       "app/\\[locale\\]/\\(timeline\\)/_signature/**/*.{js,jsx,ts,tsx}",
     ],

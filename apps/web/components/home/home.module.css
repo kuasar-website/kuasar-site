@@ -640,6 +640,12 @@
   }
 }
 
+/* While the pinned patch scene runs (components/home/patch-scene) it owns the rows. */
+.scene[data-scene] .row,
+.scene[data-scene] .patch-frame {
+  animation: none;
+}
+
 @keyframes home-rise {
   from {
     opacity: 0;

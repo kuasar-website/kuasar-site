@@ -115,8 +115,8 @@ there is one fade-and-rise per section. Candidates, all CSS and inside
 
 Decided 2026-12-13, in [ADR 0008](../adr/0008-motion-library-scope.md): the home page may
 also load GSAP for one scroll sequence (the mission patches), headline text may be
-choreographed on routes that load GSAP, and Lenis may be tried. Nothing is built yet; the
-lint zone and `budgets.json` still hold ADR 0006's lists until the first sequence is built.
+choreographed on routes that load GSAP, and Lenis may be tried. The patch scene is built
+(below); headlines and the Lenis trial are not.
 
 ### Baseline, measured 2026-12-13 (step 1 below)
 
@@ -188,6 +188,49 @@ Measured the same way as the baseline: first-load 145.0 KB (was 144.9), deferred
 (unchanged), Largest Contentful Paint 3.5 s median of five (unchanged; runs 3.5, 3.5, 3.4,
 3.5, 3.5). Screenshots are in `docs/redesign/screenshots/home-motion/phase-1/` and
 `phase-1-reduced/`.
+
+### The mission-patch scene, built 2026-12-13 (step 3 below)
+
+`components/home/patch-scene/patch-scene.tsx`, the first GSAP on the home page. Reaching
+the mission list, the page holds for about 0.3 of a screen per mission while the patches
+leave a cluster in the middle of the list and settle into their rows one after another,
+each row's text arriving as its patch lands. Level 1.
+
+- **Static first.** The server renders the finished list. The scene only wraps it.
+- **Who gets it:** 48rem and wider, motion allowed, the list fits in 92% of the screen
+  height, and the visitor reaches the list from above. Everyone else keeps the CSS entrance
+  from step 2 and **does not download GSAP**: phones, reduced motion, short windows, and
+  anyone who arrives below the list (a deep link such as `/en#events`, a restored scroll
+  position), because adding the pin's distance above them would move the page under them.
+- **Phones** therefore get the "shorter, unpinned version" as CSS, at no download cost. The
+  plan asked for a GSAP version; this was chosen because most visitors are on phones and
+  Largest Contentful Paint is already over target.
+- **Off screen** nothing runs: the timeline is scrubbed by scroll position and has no loop.
+  The library is requested when the list is two screens away.
+- **Cleanup:** `gsap.context()` and `gsap.matchMedia()`, both reverted on unmount.
+  `@gsap/react` is not used, as ADR 0008 says. The pull-request template still asks for
+  `useGSAP`; it should be changed to match the ADR.
+- **Enforcement changed:** the lint zone in `apps/web/eslint.config.mjs` now includes
+  `components/home/patch-scene/**` and its message names ADR 0008. The home deferred limit
+  in `apps/web/budgets.json` went from 45 to 50 KB: the measurement, 47.8 KB, rounded up to
+  the next 5 KB.
+
+| | Baseline | After the CSS list | After the patch scene |
+| --- | --- | --- | --- |
+| First-load JS | 144.9 KB | 145.0 KB | 145.7 KB (limit 160) |
+| Deferred | 3.8 KB | 3.8 KB | 47.8 KB (limit 50) |
+| Largest Contentful Paint, median of five | 3.5 s | 3.5 s | 3.5 s |
+
+Checked with `docs/redesign/screenshots/home-motion/scene.mjs` (ignored by git) against a
+production build: pinned at 1440 by 900 in both languages, page 810 px longer; not pinned and
+no GSAP request at 390 px, under reduced motion, at 1440 by 700 and on `/en#events`, where
+the page height and the position of the Events section did not change. Recordings are in
+`docs/redesign/screenshots/home-motion/phase-2/`.
+
+Known limits: the section's headline is above the screen while the list is held, because
+headline and list together are taller than a laptop screen. A window that starts narrow and
+is widened later keeps the CSS entrance until the page is reloaded. Not tried in Safari or
+Firefox.
 
 Order of work, one pull request each:
 

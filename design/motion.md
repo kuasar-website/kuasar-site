@@ -208,7 +208,7 @@ allowed zone follows:
 | Route | Sequence | Technique | Library | State |
 | --- | --- | --- | --- | --- |
 | `/[locale]` (home) | A black hole becomes a quasar | One hand-written fragment shader on a `<canvas>` | **None** | Built |
-| `/[locale]` (home) | The mission patches arrive and settle into their row as the section is reached | Scroll-linked, one pin | GSAP + ScrollTrigger | Planned |
+| `/[locale]` (home) | The mission patches arrive and settle into their row as the section is reached | Scroll-linked, one pin (`components/home/patch-scene`) | GSAP + ScrollTrigger | Built. 47.8 KB deferred, measured 2026-12-13 |
 | `/[locale]/missions` (`/gorevler`) | A rocket assembles as the page scrolls, ignites and leaves | Inline SVG, scroll-linked | GSAP + ScrollTrigger | Planned |
 | `/[locale]/timeline` (`/zaman-cizelgesi`) | Vertical scroll moves the timeline sideways | Scroll-linked pin | GSAP + ScrollTrigger | Planned |
 
@@ -264,7 +264,7 @@ disagree, the JSON is right and this file needs updating.
 
 | Route | First-load JS (gzipped) | Deferred animation chunk |
 | --- | --- | --- |
-| `/[locale]` (home) | **≤ 160 KB** | ≤ 45 KB |
+| `/[locale]` (home) | **≤ 160 KB** | ≤ 50 KB (measured 47.8 KB, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
 | Missions | ≤ 175 KB | ≤ 50 KB |
 | Timeline | ≤ 175 KB | ≤ 50 KB |
 | Every other route | ≤ 175 KB | **0 KB** |
@@ -435,8 +435,10 @@ An animation that cannot answer all three is not finished.
 # What CI checks, and what it cannot
 
 [ADR 0004](../docs/adr/0004-verification.md), as amended by
-[ADR 0006](../docs/adr/0006-motion-and-budgets.md), enforces: the import-graph rule (no
-animation library outside the Missions and Timeline routes), per-route first-load JS,
+[ADR 0006](../docs/adr/0006-motion-and-budgets.md) and
+[ADR 0008](../docs/adr/0008-motion-library-scope.md), enforces: the import-graph rule (no
+animation library outside the folder of a designed sequence: the home page's patch scene
+and the Missions and Timeline routes), per-route first-load JS,
 reduced-motion paths exist, GSAP cleanup on unmount, no animation of a property outside the
 allowed list, durations reference tokens, and motion determinism as computed-value
 assertions at fixed timeline progress.
