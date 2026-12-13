@@ -3,7 +3,7 @@
 Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) says why and
 [DIRECTION.md](DIRECTION.md) says what.
 
-- **Last updated:** 2026-12-12
+- **Last updated:** 2026-12-13
 - **Phase:** 2 of 3 is finished and merged; Phase 3 (the other pages) has not started
 - **Waiting on:** CAD renders of the rocket, payload and circuit boards from the club
   president, for the Missions page and its assembly animation (owner, 2026-12-12). Missions
@@ -25,7 +25,7 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 | 6 | Missions page animation | Not done | Phase 3, Missions |
 | 7 | Project Platform page | Half: the page is live (pull request 56) in the old design | Phase 3, Projects and Resources |
 | 8 | Documents and trainings page | Not done; the CMS type exists | Phase 3, Projects and Resources |
-| 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58) | |
+| 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58); a second Instagram link for Galactic Summit and two account marks added by pull request 60 | |
 | 10 | Summit index and a page per year | Not done | Phase 3, Galactic Summit |
 
 ## Done
@@ -101,6 +101,45 @@ Decided 2026-12-13, in [ADR 0008](../adr/0008-motion-library-scope.md): the home
 also load GSAP for one scroll sequence (the mission patches), headline text may be
 choreographed on routes that load GSAP, and Lenis may be tried. Nothing is built yet; the
 lint zone and `budgets.json` still hold ADR 0006's lists until the first sequence is built.
+
+### Baseline, measured 2026-12-13 (step 1 below)
+
+Home page at `origin/main` after pull request 61, before any motion work.
+
+| What | Measured | Limit |
+| --- | --- | --- |
+| First-load JavaScript (gzipped) | 144.9 KB | 160 KB |
+| Deferred animation code (the hero's shader) | 3.8 KB | 45 KB |
+| Largest Contentful Paint, simulated slow phone | 3.5 s median (3.4, 3.4, 3.5, 3.5, 3.9) | 2.5 s target |
+| First Contentful Paint | 1.4 s | |
+| Layout shift | 0 | 0.1 |
+| Lighthouse performance | 91 (one run of 87) | 90 |
+
+- **How, so later numbers compare:** `STRAPI_URL=<the real CMS> npm run build --workspace
+  apps/web`, then `npm run check:budgets` for the two sizes. For the paint numbers, serve the
+  build on port 3101 and run Lighthouse 12 five times on `/en`:
+  `npx lighthouse@12 http://localhost:3101/en --only-categories=performance
+  --form-factor=mobile --chrome-flags="--headless=new"`. Report the median. Same machine,
+  nothing else building.
+- **The Largest Contentful Paint element is the hero's seed still**
+  (`/hero/quasar-seed-tall.webp`). It is requested with high priority but is found only when
+  the HTML is parsed; there is no preload. That is the first thing to try in the closing
+  pass. Not changed here.
+- **First-load JavaScript was 138.9 KB when ADR 0006 measured it.** Pull request 60 is not
+  the cause: the same build with its three shell files reverted measures 145.3 KB. The
+  growth came earlier, between the prototype and pull request 58.
+- **Pull request 60 (branded social links), read against the redesign.** It costs nothing in
+  first-load JavaScript, keeps a 44 px touch target, and updated `design/brand.md`. Three
+  things do not fit, reported to the owner and not changed:
+  1. The Follow list now mixes two icon systems: three line glyphs drawn for the site and two
+     photographic account marks. The KUASAR mark is a white disc, the brightest object in
+     the footer; the Galactic Summit mark is too dark to read at 40 px.
+  2. The two marked rows are taller (50 px against 44 px) and their labels wrap to two lines,
+     so the list's rhythm is uneven. The two Instagram links are not adjacent.
+  3. The marks use `next/image` with `unoptimized`; everywhere else site artwork is a plain
+     `<img>` (ADR 0007). No measurable cost, only a second convention.
+- "Before" screenshots at 375, 768 and 1440 px in both languages are in
+  `docs/redesign/screenshots/home-motion/phase-0/` (ignored by git).
 
 Order of work, one pull request each:
 
