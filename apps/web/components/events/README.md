@@ -1,7 +1,8 @@
 # Events showcase
 
-`EventsSection({ locale })` is the Server Component handoff for DEV 2 home composition.
-It loads published Strapi events and returns no block when both collections are empty.
+`EventsSection({ locale })` is the Events page's content. It loads published Strapi events
+and returns no block when both collections are empty. The home page does not use it: it has
+its own shorter block in `components/home/sections.tsx`, fed by the same `loadEvents`.
 `EventsShowcase` remains the independently testable presentation; adding CMS records
 never requires changing its layout. The public pages are `/en/events` and
 `/tr/etkinlikler`, with the shared shell, language switcher, metadata and sitemap.
@@ -43,6 +44,15 @@ page. Fixed dates sort newest first, undated entries last, without reading the s
 clock. Shared DateTime enhances neutral server dates after hydration. Speaker names,
 film titles and event brands remain unchanged. Nights require at least one validated
 photo; talk portraits/links are optional. Synthetic records exist only in tests.
+
+## How it looks (December 2026 redesign)
+
+Each series is a numbered section. A Stellar Talk is a 4:5 portrait with the speaker's name
+set large beside it; a talk without a portrait shows its number in the portrait's place, so
+the column never collapses. A Nebula Night is its words, then its photographs: one photo
+runs full width, two or three share a row, more wrap. Speaker names and night titles are
+not uppercased, because they come from the CMS and Turkish casing would turn the "i" of a
+foreign name into "İ". Motion is one CSS reveal per series (`components/ui/reveal`).
 
 ## Verification
 
