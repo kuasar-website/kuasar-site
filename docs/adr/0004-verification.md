@@ -10,6 +10,9 @@
 - **Amended by:** [0006-motion-and-budgets.md](0006-motion-and-budgets.md) — the route list
   of the import rule, the list of properties that may animate, one new static check (a file
   that creates a WebGL context must read `prefers-reduced-motion`), and the budgets.
+- **Amended by:** [0008-motion-library-scope.md](0008-motion-library-scope.md) — the route
+  list of the import rule is no longer fixed: it is the list of routes with a designed
+  sequence in `design/motion.md`.
 - **Related:** [0001-stack.md](0001-stack.md), [0003-motion-stack.md](0003-motion-stack.md),
   [../../design/motion.md](../../design/motion.md),
   [../../.github/PULL_REQUEST_TEMPLATE.md](../../.github/PULL_REQUEST_TEMPLATE.md)

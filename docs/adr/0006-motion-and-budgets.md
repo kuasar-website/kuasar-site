@@ -1,7 +1,12 @@
 # 0006 — Motion policy and budgets after the redesign
 
-- **Status:** Accepted
+- **Status:** Accepted, amended 2026-12-13
 - **Date:** 2026-12-11
+- **Amended by:** [0008-motion-library-scope.md](0008-motion-library-scope.md) — GSAP may load
+  on any route with a designed sequence, the home page may have a second sequence, Lenis may
+  be tried, and deferred limits are set from measurements. **The three levels, the
+  first-load limits and the four obligations of every sequence stand.** The original text is
+  left in place.
 - **Supersedes:** [0003-motion-stack.md](0003-motion-stack.md)
 - **Amends:** [0004-verification.md](0004-verification.md) (the import rule's route list, the
   motion property list, one new static check)

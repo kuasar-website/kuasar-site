@@ -97,9 +97,21 @@ there is one fade-and-rise per section. Candidates, all CSS and inside
 - Stronger hover states: underline sweep, arrow nudge, image zoom inside its frame.
 - A very slow starfield drift.
 
-Open question, the owner's call: whether the home page may also load an animation library
-for one designed scroll moment. That needs an ADR amending 0006 (the home route's deferred
-limit is 45 KB and the hero uses 3.9 KB of it). Not decided.
+Decided 2026-12-13, in [ADR 0008](../adr/0008-motion-library-scope.md): the home page may
+also load GSAP for one scroll sequence (the mission patches), headline text may be
+choreographed on routes that load GSAP, and Lenis may be tried. Nothing is built yet; the
+lint zone and `budgets.json` still hold ADR 0006's lists until the first sequence is built.
+
+Order of work, one pull request each:
+
+1. Baseline: record first-load size, deferred size and Largest Contentful Paint for home as
+   it is, and read what pull request 60 changed in the shared shell.
+2. The CSS list above. No library, no rule change.
+3. The mission-patch sequence with GSAP: install it, add home to the lint zone, measure, set
+   the home deferred limit in `budgets.json`, mark the row in `design/motion.md` as built.
+   **Stop and show the owner a recording before going on.**
+4. Headline text choreography, at most three headlines.
+5. The Lenis trial, with a recording with and without it.
 
 ## Left over from the triage
 

@@ -53,15 +53,18 @@ To change a rule, write a new ADR that supersedes the one behind it, then update
 
 ## Motion
 
-- Three tiers. L3 micro: CSS only, no exceptions. L2 section: no library. L1 signature: three
-  routes only, home, missions and timeline. A fourth needs its own ADR.
-  [ADR 0006](adr/0006-motion-and-budgets.md), [design/motion.md](../design/motion.md)
+- Three tiers. L3 micro: CSS only, no exceptions. L2 section: no library. L1 signature: a
+  designed sequence, on a route listed in design/motion.md. At most one pinned section per
+  page. [ADR 0006](adr/0006-motion-and-budgets.md),
+  [ADR 0008](adr/0008-motion-library-scope.md), [design/motion.md](../design/motion.md)
 - The home hero is a hand-written WebGL shader with no library. GSAP may be imported only on
-  the missions and timeline routes, dynamically. A second animation library needs its own
-  ADR. [ADR 0006](adr/0006-motion-and-budgets.md)
-- Deferred animation code: at most 45 KB on home, 50 KB on missions and timeline, none
-  elsewhere. The first-load JavaScript limits are unchanged.
-  [ADR 0006](adr/0006-motion-and-budgets.md), [design/motion.md](../design/motion.md)
+  a route with a designed sequence, dynamically, and never for a section reveal or a hover.
+  Lenis is a trial: mouse and trackpad only, never under reduced motion.
+  [ADR 0008](adr/0008-motion-library-scope.md)
+- Deferred animation code: each route's limit is its measured size rounded up to the next
+  5 KB, and none on a route without a sequence. The first-load JavaScript limits are
+  unchanged. [ADR 0008](adr/0008-motion-library-scope.md),
+  [design/motion.md](../design/motion.md)
 - The un-animated version ships first and stays as the fallback. Every animation has a real
   non-animated reduced-motion path and a phone fallback. A canvas does not start under
   reduced motion, and a static image shows first. [ADR 0006](adr/0006-motion-and-budgets.md)
