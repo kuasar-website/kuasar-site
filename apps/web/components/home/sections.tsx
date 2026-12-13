@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 import { FORM_LINKS } from "@/components/about-and-join/form-links";
 import { loadEvents } from "@/components/events/content";
@@ -136,7 +137,10 @@ export function MissionsSection({ locale }: SectionProps) {
       lede={copy.lede}
     >
       <PatchScene className={styles.scene}>
-        <ol className={styles.rows}>
+        <ol
+          className={styles.rows}
+          style={{ "--rows": missions.length } as CSSProperties}
+        >
           {missions.map((mission) => (
             <li className={styles.row} data-patch-row="" key={mission.id}>
               {/* Site artwork (docs/adr/0007): a plain image, not the media-host loader. */}

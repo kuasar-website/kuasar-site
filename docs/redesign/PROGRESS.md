@@ -202,6 +202,14 @@ each row's text arriving as its patch lands. Level 1.
   from step 2 and **does not download GSAP**: phones, reduced motion, short windows, and
   anyone who arrives below the list (a deep link such as `/en#events`, a restored scroll
   position), because adding the pin's distance above them would move the page under them.
+- **Row height follows the window height** from 64rem up: the patch column and the row
+  padding shrink so the whole list fits in 82% of the window, down to a 5.5rem patch. The
+  first build kept the rows at full size, which needed about 846 px of page height for
+  three missions and left ordinary laptop windows without the scene; every check then
+  had run at 900 px. Checked after the change: the scene pins at 1440 by 800, 1440 by
+  720, 1280 by 650 and 1100 by 600 with three missions, and at 1440 by 900 and 1440 by
+  720 with four. Between 48rem and 64rem the rows are not resized, so a short window that
+  narrow (900 by 700) keeps the CSS entrance.
 - **Phones** therefore get the "shorter, unpinned version" as CSS, at no download cost. The
   plan asked for a GSAP version; this was chosen because most visitors are on phones and
   Largest Contentful Paint is already over target.
