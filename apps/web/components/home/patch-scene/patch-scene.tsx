@@ -90,21 +90,24 @@ export function PatchScene({ children, className }: PatchSceneProps) {
                   ...marked.map((mark) => splitHeadline(gsap, SplitText, mark)),
                 ];
 
-                return () => undo.forEach((step) => step?.());
+                // The Lenis trial's one call site. Inside this branch, so it stops
+                // when reduced motion is switched on.
+                let ended = false;
+
+                void startSmoothScroll(gsap, ScrollTrigger).then((stop) => {
+                  if (ended) stop?.();
+                  else undo.push(stop);
+                });
+
+                return () => {
+                  ended = true;
+                  undo.forEach((step) => step?.());
+                };
               },
             );
           }, root);
 
-          // The Lenis trial's one call site.
-          let stopSmoothScroll: (() => void) | undefined;
-
-          void startSmoothScroll(gsap, ScrollTrigger).then((stop) => {
-            if (cancelled) stop?.();
-            else stopSmoothScroll = stop;
-          });
-
           revert = () => {
-            stopSmoothScroll?.();
             media.revert();
             context.revert();
           };
