@@ -1,7 +1,7 @@
 {
   "default": { "firstLoadKb": 175, "deferredAnimationKb": 0 },
   "routes": {
-    "home": { "firstLoadKb": 160, "deferredAnimationKb": 50 },
+    "home": { "firstLoadKb": 160, "deferredAnimationKb": 55 },
     "missions": { "firstLoadKb": 175, "deferredAnimationKb": 50 },
     "timeline": { "firstLoadKb": 175, "deferredAnimationKb": 50 }
   }

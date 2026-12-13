@@ -208,7 +208,7 @@ allowed zone follows:
 | Route | Sequence | Technique | Library | State |
 | --- | --- | --- | --- | --- |
 | `/[locale]` (home) | A black hole becomes a quasar | One hand-written fragment shader on a `<canvas>` | **None** | Built |
-| `/[locale]` (home) | The mission patches arrive and settle into their row as the section is reached | Scroll-linked, one pin (`components/home/patch-scene`) | GSAP + ScrollTrigger | Built. 47.8 KB deferred, measured 2026-12-13 |
+| `/[locale]` (home) | The mission patches arrive and settle into their row as the section is reached | Scroll-linked, one pin (`components/home/patch-scene`) | GSAP + ScrollTrigger + SplitText | Built, with the letter-level headlines. 51.1 KB deferred, measured 2026-12-13 |
 | `/[locale]/missions` (`/gorevler`) | A rocket assembles as the page scrolls, ignites and leaves | Inline SVG, scroll-linked | GSAP + ScrollTrigger | Planned |
 | `/[locale]/timeline` (`/zaman-cizelgesi`) | Vertical scroll moves the timeline sideways | Scroll-linked pin | GSAP + ScrollTrigger | Planned |
 
@@ -225,7 +225,10 @@ hero, and no more.
 **Text choreography.** On a route that already loads GSAP, it may also animate headline text
 (SplitText). At most three headlines per page. The headline is server-rendered plain text,
 readable before the library arrives, and stays one string to a screen reader. A route may
-not load GSAP for text alone.
+not load GSAP for text alone. On the home page the headline of the mission section, and of
+any section marked `data-split-headline`, arrives letter by letter in place of the CSS word
+reveal; the code is in `components/home/patch-scene` and runs only when the patch scene
+does.
 
 **What may import what:**
 
@@ -264,7 +267,7 @@ disagree, the JSON is right and this file needs updating.
 
 | Route | First-load JS (gzipped) | Deferred animation chunk |
 | --- | --- | --- |
-| `/[locale]` (home) | **≤ 160 KB** | ≤ 50 KB (measured 47.8 KB, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
+| `/[locale]` (home) | **≤ 160 KB** | ≤ 55 KB (measured 51.1 KB, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
 | Missions | ≤ 175 KB | ≤ 50 KB |
 | Timeline | ≤ 175 KB | ≤ 50 KB |
 | Every other route | ≤ 175 KB | **0 KB** |
@@ -299,10 +302,11 @@ Two things make these numbers work:
   was imported statically that should not have been.
 - **The deferred numbers are measured, not estimated**
   ([ADR 0006](../docs/adr/0006-motion-and-budgets.md)):
-  - **Home, 50 KB.** The hero's engine is **3.9 KB** gzipped and uses no library. With the
+  - **Home, 55 KB.** The hero's engine is **3.9 KB** gzipped and uses no library. With the
     mission-patch scene the route's deferred chunks measured **47.8 KB** on 2026-12-13
     (GSAP core, ScrollTrigger, the hero engine and the scene's own code), rounded up to
-    50 KB as ADR 0008 sets out; it was 45 KB before a sequence existed. First-load
+    50 KB as ADR 0008 sets out; it was 45 KB before a sequence existed. SplitText, for the
+    headlines, added 3.3 KB the same day: **51.1 KB**, rounded up to 55 KB. First-load
     JavaScript measured 145.8 KB against the 160 KB limit.
   - **Missions and Timeline, 50 KB.** Pull request #37 measured the timeline's bundle at
     46.1 KB: GSAP core is 26.9 KB and ScrollTrigger 17.1 KB, which is 44.0 KB before a line
@@ -315,7 +319,7 @@ Two things make these numbers work:
   deferred animation code, rounded up to the next 5 KB, set in the pull request that builds
   the sequence. A route without a sequence stays at 0. GSAP core, ScrollTrigger and the
   hero's shader are 47.9 KB together, so the home limit rises above 45 KB when its GSAP
-  sequence is built. SplitText and Lenis have not been measured in this project.
+  sequence is built. SplitText measured 3.3 KB on the home route; Lenis has not been measured in this project.
 
 **three.js is not used, and the reason is that nothing needs it.** The earlier version of
 this document expected the hero to need GSAP or three.js and noted that three.js, at about

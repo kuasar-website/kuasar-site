@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 type Gsap = typeof import("gsap").gsap;
+type Split = typeof import("gsap/SplitText").SplitText;
 
 type PatchSceneProps = {
   readonly children: ReactNode;
@@ -22,6 +23,11 @@ const SCENE_QUERY =
  * The server renders the finished list. This component only wraps it; it expects rows
  * marked `data-patch-row`, each holding one element marked `data-patch`, and works for
  * any number of rows.
+ *
+ * Headline text rides on the same download (the ADR's "text choreography"): the
+ * section's own headline, and the headline of any section holding an element marked
+ * `data-split-headline`, arrive letter by letter in place of the CSS word reveal. At
+ * most three per page.
  */
 export function PatchScene({ children, className }: PatchSceneProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -56,28 +62,42 @@ export function PatchScene({ children, className }: PatchSceneProps) {
 
         if (!stillBelow() || !fits()) return;
 
-        void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-          ([{ gsap }, { ScrollTrigger }]) => {
-            if (cancelled || !stillBelow()) return;
+        void Promise.all([
+          import("gsap"),
+          import("gsap/ScrollTrigger"),
+          import("gsap/SplitText"),
+        ]).then(([{ gsap }, { ScrollTrigger }, { SplitText }]) => {
+          if (cancelled || !stillBelow()) return;
 
-            gsap.registerPlugin(ScrollTrigger);
+          gsap.registerPlugin(ScrollTrigger, SplitText);
 
-            const media = gsap.matchMedia();
-            const context = gsap.context(() => {
-              // The same query as SCENE_QUERY, written out because the lint rule
-              // (eslint-rules/gsap-reduced-motion.mjs) reads it from this call.
-              media.add(
-                "(min-width: 48rem) and (prefers-reduced-motion: no-preference)",
-                () => buildScene(gsap, root),
-              );
-            }, root);
+          const media = gsap.matchMedia();
+          const context = gsap.context(() => {
+            // The same query as SCENE_QUERY, written out because the lint rule
+            // (eslint-rules/gsap-reduced-motion.mjs) reads it from this call.
+            media.add(
+              "(min-width: 48rem) and (prefers-reduced-motion: no-preference)",
+              () => {
+                const marked = Array.from(
+                  document.querySelectorAll("[data-split-headline]"),
+                );
+                // Top to bottom, so each trigger is placed after the pin above it.
+                const undo = [
+                  splitHeadline(gsap, SplitText, root),
+                  buildScene(gsap, root),
+                  ...marked.map((mark) => splitHeadline(gsap, SplitText, mark)),
+                ];
 
-            revert = () => {
-              media.revert();
-              context.revert();
-            };
-          },
-        );
+                return () => undo.forEach((step) => step?.());
+              },
+            );
+          }, root);
+
+          revert = () => {
+            media.revert();
+            context.revert();
+          };
+        });
       },
       // Start the download two screens before the list arrives.
       { rootMargin: "0px 0px 200% 0px" },
@@ -189,4 +209,33 @@ function buildScene(gsap: Gsap, root: HTMLElement) {
     root.removeEventListener("focusin", showAll);
     delete root.dataset.scene;
   };
+}
+
+function splitHeadline(gsap: Gsap, SplitText: Split, inside: Element) {
+  const headline = inside.closest("section")?.querySelector("h2");
+
+  // A headline already on screen has played its CSS reveal and keeps it.
+  if (!headline || headline.getBoundingClientRect().top < window.innerHeight) {
+    return;
+  }
+
+  // The CSS word reveal (components/ui/section.module.css) is switched off, so the two
+  // never move the same text. The words keep their clip, which masks the letters.
+  gsap.set(headline.querySelectorAll(":scope > span > span"), {
+    animation: "none",
+  });
+
+  // The default `aria: "auto"` keeps the headline one string to a screen reader.
+  const split = SplitText.create(headline, { type: "chars", tag: "span" });
+
+  gsap.set(split.chars, { display: "inline-block" });
+  gsap.from(split.chars, {
+    yPercent: 115,
+    duration: 0.6,
+    ease: "power3.out",
+    stagger: 0.03,
+    scrollTrigger: { trigger: headline, start: "top 88%", once: true },
+  });
+
+  return () => split.revert();
 }
