@@ -191,6 +191,8 @@ each row's text arriving as its patch lands. Level 1.
   Largest Contentful Paint is already over target.
 - **Off screen** nothing runs: the timeline is scrubbed by scroll position and has no loop.
   The library is requested when the list is two screens away.
+- **Keyboard:** the mission links stay focusable while their rows are still transparent;
+  focusing one takes the page to the end of the scene, where every row is shown.
 - **Cleanup:** `gsap.context()` and `gsap.matchMedia()`, both reverted on unmount.
   `@gsap/react` is not used, as ADR 0008 says. The pull-request template still asks for
   `useGSAP`; it should be changed to match the ADR.
@@ -201,12 +203,13 @@ each row's text arriving as its patch lands. Level 1.
 
 | | Baseline | After the CSS list | After the patch scene |
 | --- | --- | --- | --- |
-| First-load JS | 144.9 KB | 145.0 KB | 145.7 KB (limit 160) |
+| First-load JS | 144.9 KB | 145.0 KB | 145.8 KB (limit 160) |
 | Deferred | 3.8 KB | 3.8 KB | 47.8 KB (limit 50) |
 | Largest Contentful Paint, median of five | 3.5 s | 3.5 s | 3.5 s |
 
 Checked with `docs/redesign/screenshots/home-motion/scene.mjs` (ignored by git) against a
-production build: pinned at 1440 by 900 in both languages, page 810 px longer; not pinned and
+production build: pinned at 1440 by 900 in both languages (page 810 px longer) and at 768
+by 1024; not pinned and
 no GSAP request at 390 px, under reduced motion, at 1440 by 700 and on `/en#events`, where
 the page height and the position of the Events section did not change. Recordings are in
 `docs/redesign/screenshots/home-motion/phase-2/`.
