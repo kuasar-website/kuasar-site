@@ -76,15 +76,21 @@ export const SHELL_COPY: Readonly<Record<Locale, ShellCopy>> = {
 /** Team accounts, supplied by the owner. Tracking parameters removed. */
 export const SOCIAL_LINKS = [
   {
-    name: "YouTube",
-    platform: "YouTube",
-    href: "https://www.youtube.com/@kuasar_rocket",
-  },
-  {
     name: "KUASAR Instagram",
     platform: "Instagram",
     href: "https://www.instagram.com/kuasarocket/",
     mark: "/brand/kuasar-social.webp",
+  },
+  {
+    name: "Galactic Summit Instagram",
+    platform: "Instagram",
+    href: "https://www.instagram.com/galacticsummit/",
+    mark: "/brand/galactic-summit-social.webp",
+  },
+  {
+    name: "YouTube",
+    platform: "YouTube",
+    href: "https://www.youtube.com/@kuasar_rocket",
   },
   {
     name: "LinkedIn",
@@ -95,12 +101,6 @@ export const SOCIAL_LINKS = [
     name: "Spotify",
     platform: "Spotify",
     href: "https://open.spotify.com/user/31u5rwldmh5rw2j3hvzjuaytqjcm",
-  },
-  {
-    name: "Galactic Summit Instagram",
-    platform: "Instagram",
-    href: "https://www.instagram.com/galacticsummit/",
-    mark: "/brand/galactic-summit-social.webp",
   },
 ] as const;
 

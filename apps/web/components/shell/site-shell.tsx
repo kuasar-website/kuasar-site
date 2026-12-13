@@ -146,10 +146,10 @@ export function SiteShell({ children, locale }: SiteShellProps) {
                         alt=""
                         aria-hidden="true"
                         className={styles["social-mark"]}
-                        height={40}
+                        height={28}
                         src={link.mark}
                         unoptimized
-                        width={40}
+                        width={28}
                       />
                     ) : (
                       <SocialIcon name={link.platform} />
