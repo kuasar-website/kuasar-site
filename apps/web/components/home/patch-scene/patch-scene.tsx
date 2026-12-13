@@ -37,12 +37,16 @@ export function PatchScene({ children, className }: PatchSceneProps) {
   useEffect(() => {
     const root = rootRef.current;
 
+    if (!root) return;
+
+    // The Lenis trial's one call site. It starts with the page, not with the scene.
+    const smooth = startSmoothScroll();
+
     if (
-      !root ||
       !("IntersectionObserver" in window) ||
       !window.matchMedia(SCENE_QUERY).matches
     ) {
-      return;
+      return smooth.stop;
     }
 
     let cancelled = false;
@@ -74,6 +78,7 @@ export function PatchScene({ children, className }: PatchSceneProps) {
           if (cancelled || !stillBelow()) return;
 
           gsap.registerPlugin(ScrollTrigger, SplitText);
+          smooth.onScroll(ScrollTrigger.update);
 
           const media = gsap.matchMedia();
           const context = gsap.context(() => {
@@ -92,19 +97,7 @@ export function PatchScene({ children, className }: PatchSceneProps) {
                   ...marked.map((mark) => splitHeadline(gsap, SplitText, mark)),
                 ];
 
-                // The Lenis trial's one call site. Inside this branch, so it stops
-                // when reduced motion is switched on.
-                let ended = false;
-
-                void startSmoothScroll(gsap, ScrollTrigger).then((stop) => {
-                  if (ended) stop?.();
-                  else undo.push(stop);
-                });
-
-                return () => {
-                  ended = true;
-                  undo.forEach((step) => step?.());
-                };
+                return () => undo.forEach((step) => step?.());
               },
             );
           }, root);
@@ -125,6 +118,7 @@ export function PatchScene({ children, className }: PatchSceneProps) {
       cancelled = true;
       observer.disconnect();
       revert?.();
+      smooth.stop();
     };
   }, []);
 
