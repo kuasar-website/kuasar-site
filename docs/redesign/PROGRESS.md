@@ -251,9 +251,8 @@ letter by letter instead, each letter rising out of its word's clip, once, as th
 enters the screen.
 
 - **Which headlines:** the mission section's own ("Flight archive"), and the headline of
-  any section holding an element marked `data-split-headline`: Projects and the closing
-  "Build it with us". With the current content the Projects section does not render, so
-  two headlines play.
+  any section holding an element marked `data-split-headline`: "Stellar Talks" and the
+  closing "Build it with us". Three, the limit; marking a fourth section breaks the rule.
 - **Not the ones the owner picked first.** The Galactic Summit title is visually hidden
   (the logo stands in for it), and the first headline under the hero has already played
   its CSS reveal by the time GSAP arrives, two screens before the mission list. Taking it
@@ -261,9 +260,13 @@ enters the screen.
 - **Who gets it:** exactly the visitors who get the patch scene. Everyone else (phones,
   reduced motion, short windows, deep links below the list) keeps the CSS word reveal and
   downloads nothing. A headline already on screen when the library arrives also keeps it.
+  A browser without scroll timelines (Firefox today) gets the patch scene but plain
+  headlines: the words only clip where the CSS reveal exists, and the letters need that
+  clip.
 - **Screen readers:** SplitText puts the whole headline on the `h2` as its label and hides
   the letters; checked in Turkish and English. Turkish letters keep their marks, and the
-  headline's box is the same size before and after the split at 768 and 1440 px.
+  headline's box is the same size before and after the split at 768 and 1440 px. Once the
+  letters have landed the split is undone, so the page holds plain text again.
 - **No shared file changed.** The CSS word reveal is switched off from the script, per
   headline, so `components/ui/section` is untouched.
 - **Enforcement changed:** the home deferred limit went from 50 to 55 KB: the measurement,
@@ -277,8 +280,9 @@ enters the screen.
 
 The six scene cases were run again: same pins, same page heights, still no GSAP request at
 390 px, under reduced motion, at 1440 by 700 and on `/en#events`. Switching language after
-a headline was split shows the other language's headline. Recordings are in
-`docs/redesign/screenshots/home-motion/phase-3/`. Not tried in Safari or Firefox.
+a headline was split shows the other language's headline. In Firefox the scene pins and
+the headlines stay plain. Recordings are in
+`docs/redesign/screenshots/home-motion/phase-3/`. Not tried in Safari.
 
 Order of work, one pull request each:
 

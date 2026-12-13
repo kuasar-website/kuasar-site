@@ -216,8 +216,14 @@ function buildScene(gsap: Gsap, root: HTMLElement) {
 function splitHeadline(gsap: Gsap, SplitText: Split, inside: Element) {
   const headline = inside.closest("section")?.querySelector("h2");
 
-  // A headline already on screen has played its CSS reveal and keeps it.
-  if (!headline || headline.getBoundingClientRect().top < window.innerHeight) {
+  // A headline already on screen has played its CSS reveal and keeps it. The words only
+  // clip where that reveal exists, and without the clip the letters would show below
+  // their line, so the same condition applies here.
+  if (
+    !headline ||
+    !CSS.supports("animation-timeline: view()") ||
+    headline.getBoundingClientRect().top < window.innerHeight
+  ) {
     return;
   }
 
@@ -237,6 +243,8 @@ function splitHeadline(gsap: Gsap, SplitText: Split, inside: Element) {
     ease: "power3.out",
     stagger: 0.03,
     scrollTrigger: { trigger: headline, start: "top 88%", once: true },
+    // One element per letter breaks find-in-page, so the plain text comes back.
+    onComplete: () => split.revert(),
   });
 
   return () => split.revert();
