@@ -81,33 +81,33 @@ export function Timeline({ id, locale, entries, viewMoreHref, headingLevel = 2 }
       </header>
       {/* The part the scroll sequence holds in place: (timeline)/_signature finds it by this mark. */}
       <div data-timeline-stage="">
-      <p className={styles.direction}>{labels.now} · {labels.direction}</p>
-      <p className={styles.instruction} id={`${id}-instructions`}>{labels.instruction}</p>
-      <div className={styles.scroller} role="region" tabIndex={0}
-        aria-labelledby={`${id}-title`} aria-describedby={`${id}-instructions`}>
-        <ol className={styles.entries} role="list">
-          {ordered.map((entry) => (
-            <li key={entry.id} id={timelineEntryId(id, entry.id)} className={styles.entry} tabIndex={0}>
-              {/* The year only: most days in content/timeline are not on record, and a full date would state them as fact. */}
-              <p className={styles.meta}><time dateTime={entry.date}>{entry.date.slice(0, 4)}</time> <span>{labels.kinds[entry.kind]}</span></p>
-              <EntryHeading lang={entry.contentLocale} className={styles["entry-title"]}>{entry.title}</EntryHeading>
-              {entry.image && (
-                // Native lazy images keep this presentation independent of routing/image configuration.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img lang={entry.contentLocale} src={entry.image.src} alt={entry.image.alt} width={entry.image.width}
-                  height={entry.image.height} loading="lazy" decoding="async" />
-              )}
-              <div lang={entry.contentLocale} className={styles.body}>{entry.body}</div>
-              {(entry.translationIncomplete || entry.availableTranslationHref) && (
-                <p className={styles.notice}>{labels.incomplete}{" "}
-                  {entry.availableTranslationHref && <a href={entry.availableTranslationHref}>{labels.translation}</a>}
-                </p>
-              )}
-              {entry.link && <a href={entry.link}>{labels.entry}<span lang={entry.contentLocale} className={styles["sr-only"]}>: {entry.title}</span> <span aria-hidden="true">→</span></a>}
-            </li>
-          ))}
-        </ol>
-      </div>
+        <p className={styles.direction}>{labels.now} · {labels.direction}</p>
+        <p className={styles.instruction} id={`${id}-instructions`}>{labels.instruction}</p>
+        <div className={styles.scroller} role="region" tabIndex={0}
+          aria-labelledby={`${id}-title`} aria-describedby={`${id}-instructions`}>
+          <ol className={styles.entries} role="list">
+            {ordered.map((entry) => (
+              <li key={entry.id} id={timelineEntryId(id, entry.id)} className={styles.entry} tabIndex={0}>
+                {/* The year only: most days in content/timeline are not on record, and a full date would state them as fact. */}
+                <p className={styles.meta}><time dateTime={entry.date}>{entry.date.slice(0, 4)}</time> <span>{labels.kinds[entry.kind]}</span></p>
+                <EntryHeading lang={entry.contentLocale} className={styles["entry-title"]}>{entry.title}</EntryHeading>
+                {entry.image && (
+                  // Native lazy images keep this presentation independent of routing/image configuration.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img lang={entry.contentLocale} src={entry.image.src} alt={entry.image.alt} width={entry.image.width}
+                    height={entry.image.height} loading="lazy" decoding="async" />
+                )}
+                <div lang={entry.contentLocale} className={styles.body}>{entry.body}</div>
+                {(entry.translationIncomplete || entry.availableTranslationHref) && (
+                  <p className={styles.notice}>{labels.incomplete}{" "}
+                    {entry.availableTranslationHref && <a href={entry.availableTranslationHref}>{labels.translation}</a>}
+                  </p>
+                )}
+                {entry.link && <a href={entry.link}>{labels.entry}<span lang={entry.contentLocale} className={styles["sr-only"]}>: {entry.title}</span> <span aria-hidden="true">→</span></a>}
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

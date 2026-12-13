@@ -94,6 +94,33 @@ for (const [locale, route] of Object.entries(routes)) {
     });
   }
 
+  test(`${locale}: a visitor who scrolls on before the library arrives keeps the plain strip`, async ({ page }) => {
+    let release = () => {};
+    let asked = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    const requested = new Promise<void>((resolve) => (asked = resolve));
+
+    await page.route("**/_next/static/chunks/**", async (route) => {
+      const response = await route.fetch();
+
+      if ((await response.text()).includes("scrollerProxy")) {
+        asked();
+        await held;
+      }
+      await route.fulfill({ response });
+    });
+    // Not "load": a browser may hold that event until the delayed script arrives.
+    await page.goto(route, { waitUntil: "domcontentloaded" });
+    await requested;
+    await page.evaluate(() => window.scrollTo(0, 600));
+    release();
+    await page.waitForLoadState("networkidle");
+
+    await expect(page.locator(".pin-spacer")).toHaveCount(0);
+    await expect(page.locator("[data-sequence]")).toHaveCount(0);
+    expect(await page.evaluate(() => scrollY)).toBe(600);
+  });
+
   test(`${locale}: turning reduced motion on mid-visit gives the plain strip back`, async ({ page }) => {
     await page.goto(route);
     await expect(page.locator(".pin-spacer")).toHaveCount(1);

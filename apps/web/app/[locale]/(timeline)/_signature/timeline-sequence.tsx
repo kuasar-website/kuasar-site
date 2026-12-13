@@ -5,6 +5,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./sequence.module.css";
 
 type Gsap = typeof import("gsap").gsap;
+type Trigger = typeof import("gsap/ScrollTrigger").ScrollTrigger;
 
 type TimelineSequenceProps = {
   readonly children: ReactNode;
@@ -61,7 +62,7 @@ export function TimelineSequence({ children, hint }: TimelineSequenceProps) {
           // (eslint-rules/gsap-reduced-motion.mjs) reads it from this call.
           media.add(
             "(min-width: 48rem) and (prefers-reduced-motion: no-preference)",
-            () => buildSequence(gsap, root, hint),
+            () => buildSequence(gsap, ScrollTrigger, root, hint),
           );
         }, root);
 
@@ -94,8 +95,8 @@ function parts(root: HTMLElement) {
 }
 
 /* Two entries or more, a list wider than its strip, a stage that fits the screen, and a
-   visitor who has not scrolled past it: the pin adds scroll distance, which is only safe
-   to add below where the visitor is. */
+   visitor who has not yet scrolled to where the hold begins (the stage's middle reaching
+   the screen's middle). Starting later would move the stage and the list under them. */
 function canRun(root: HTMLElement) {
   const found = parts(root);
 
@@ -104,11 +105,22 @@ function canRun(root: HTMLElement) {
     found.track.children.length > 1 &&
     found.track.scrollWidth > found.strip.clientWidth &&
     found.stage.offsetHeight <= window.innerHeight &&
-    found.stage.getBoundingClientRect().top >= 0
+    (window.scrollY === 0 || middle(found.stage) >= window.innerHeight / 2)
   );
 }
 
-function buildSequence(gsap: Gsap, root: HTMLElement, hint: string) {
+function middle(element: HTMLElement) {
+  const box = element.getBoundingClientRect();
+
+  return box.top + box.height / 2;
+}
+
+function buildSequence(
+  gsap: Gsap,
+  ScrollTrigger: Trigger,
+  root: HTMLElement,
+  hint: string,
+) {
   const found = parts(root);
 
   // Checked again because this also runs when the window crosses the breakpoint.
@@ -182,6 +194,11 @@ function buildSequence(gsap: Gsap, root: HTMLElement, hint: string) {
     delete root.dataset.sequence;
     if (note && plainNote != null) note.textContent = plainNote;
   }
+
+  // The hold begins at the stage's middle, and the web fonts change the stage's height.
+  void document.fonts.ready.then(() => {
+    if (!undone) ScrollTrigger.refresh();
+  });
 
   strip.addEventListener("focusin", onFocus);
   strip.addEventListener("keydown", onKey);

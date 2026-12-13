@@ -259,6 +259,12 @@ scrolling, under these limits:
   2026-12-14. The one module belongs to the home page, a second call site would break the
   rule above, and 6.2 KB would take the route past its limit. The sequence's `scrub`
   already eases the list after the wheel.
+- **One thing keeps running once GSAP has loaded**, on the home page and on the Timeline:
+  ScrollTrigger schedules an empty callback every frame for as long as it is registered.
+  It is the library's own workaround for uneven repaints, it cannot be turned off without
+  removing the triggers, and it does no work. No tween of ours runs while its section is
+  off screen. Measured on 2026-12-14: about 60 callbacks a second on both routes, none on
+  a route without GSAP or under reduced motion.
 
 Note the IA consequence first recorded in [ADR 0003](../docs/adr/0003-motion-stack.md): the
 Timeline has its own route, so it moves from "sections with no detail page" into the

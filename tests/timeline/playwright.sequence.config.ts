@@ -9,7 +9,10 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL: process.env.SEQUENCE_URL ?? "http://127.0.0.1:4176",
-    browserName: "chromium",
     viewport: { width: 1280, height: 800 },
   },
+  projects: [
+    { name: "chromium", use: { browserName: "chromium" } },
+    { name: "firefox", use: { browserName: "firefox" } },
+  ],
 });
