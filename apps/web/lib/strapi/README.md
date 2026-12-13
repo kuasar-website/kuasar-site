@@ -31,8 +31,9 @@ Draft Mode, and never a cron or a time-based `revalidate`.
 - **Auth:** `Authorization: Bearer <REVALIDATE_SECRET>` only (a query secret gets 401).
 - **What it calls:** `revalidateTag(tag, 'max')` for the uid's registry tags; media
   events revalidate all tags. Sponsor and unknown models are no-ops.
-- **Never `revalidatePath`:** on the fallback-false localized routes (`[locale]` +
-  `dynamicParams = false`) it produced persistent 404s.
+- **Never `revalidatePath`:** on the fallback-false localized routes (a page with
+  `dynamicParams = false`, which is every page except a CMS-driven segment such as the
+  Summit's `[year]`) it produced persistent 404s.
 - **Known gap:** with `'max'`, the first view after a publish can still be stale (the next
   one is fresh). It's tracked in the change's tasks (6.4) and needs a locale-routing
   decision.

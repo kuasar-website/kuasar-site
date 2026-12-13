@@ -3,8 +3,9 @@
 Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) says why and
 [DIRECTION.md](DIRECTION.md) says what.
 
-- **Last updated:** 2026-12-12
-- **Phase:** 2 of 3 is finished and merged; Phase 3 (the other pages) has not started
+- **Last updated:** 2026-12-13
+- **Phase:** 3 of 3, the other pages, one pull request each. Galactic Summit is built on
+  `redesign/summit` and waits for review; Events, Schedule, News, and About and Join follow
 - **Waiting on:** CAD renders of the rocket, payload and circuit boards from the club
   president, for the Missions page and its assembly animation (owner, 2026-12-12). Missions
   is blocked until they arrive; the other pages do not depend on them. The foundation and
@@ -26,7 +27,7 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 | 7 | Project Platform page | Half: the page is live (pull request 56) in the old design | Phase 3, Projects and Resources |
 | 8 | Documents and trainings page | Not done; the CMS type exists | Phase 3, Projects and Resources |
 | 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58) | |
-| 10 | Summit index and a page per year | Not done | Phase 3, Galactic Summit |
+| 10 | Summit index and a page per year | Done on `redesign/summit`, waiting for review: an index of every edition and a page per year, and a new year is a CMS entry with no deploy | |
 
 ## Done
 
@@ -77,14 +78,25 @@ Phase 2, merged into `main` as pull request 58:
   and canonical links are relative without `NEXT_PUBLIC_SITE_URL`.
 - Not measured on a real phone. The hero's slow-device fallback is written but has only
   been exercised by turning WebGL off.
-- The Tier B suites for pages not yet redesigned (schedule, events, summit, news, alumni,
-  timeline, project platform) have not been run against the new shell.
-- News is redesigned on `redesign/news` and waits for review. It moves `dynamicParams =
-  false` from the locale layout to each page, the same change the Summit branch makes, so
-  the two merge cleanly in either order. The one published announcement has "Dil: Tr" as
+- The Tier B suites for pages not yet redesigned (alumni, timeline, project platform) have
+  not been run against the new shell. The Summit suite was rewritten with its page; the
+  Events, Schedule and News suites passed against their redesigned pages.
+- News is redesigned. It moves `dynamicParams = false` from the locale layout to each page,
+  the same change already used by Summit. The one published announcement has "Dil: Tr" as
   its excerpt and `announcement` as its slug; both are CMS content for the team to fix.
+- Schedule is redesigned: the event types sit at the calendar's right and the agenda is
+  made of hairline rows. `tier-b-schedule.yml` runs on pushes to
+  `change/schedule-calendar` and on pull requests that touch the schedule's files.
+- The Summit's sponsors section is four empty slots and a note. It fills in when sponsor
+  permission is recorded; the loader still never requests sponsors.
+- The Summit emblem is the drawing from the official lockup, the same for every year. A
+  different emblem per year would need a new CMS field.
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
+- Events is redesigned. Its suite passed against the new design without changes. On
+  2026-12-13 the real CMS held four Stellar Talks and no
+  Nebula Night, so the film nights have only been seen with mock content. The uploaded
+  portraits are small (91 to 301 pixels wide) and not cropped for a 4:5 frame.
 
 ## Home page motion, noted for a follow-up
 
