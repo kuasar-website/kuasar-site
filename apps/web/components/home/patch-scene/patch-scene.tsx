@@ -54,7 +54,9 @@ export function PatchScene({ children, className }: PatchSceneProps) {
     const stillBelow = () =>
       root.getBoundingClientRect().top >= window.innerHeight;
     // A list taller than the screen cannot be held in view; it keeps the CSS entrance.
-    const fits = () => root.offsetHeight <= window.innerHeight * 0.92;
+    const fits = () =>
+      (root.firstElementChild as HTMLElement).offsetHeight <=
+      window.innerHeight * 0.92;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
