@@ -1,13 +1,15 @@
-import type { ReactElement } from "react";
-import type { Locale } from "../../lib/i18n/segments";
+import Link from "next/link";
+import type { ReactElement, ReactNode } from "react";
+import { sectionPath, type Locale } from "../../lib/i18n/segments";
 import type { MediaImageData } from "../../lib/media/image";
 import type { SummitData, SummitEdition } from "../../lib/summit/data";
 import { SUMMIT_TIME_ZONE } from "../../lib/summit/time";
 import { formatDate } from "../../lib/time/date";
 import { ActionLink } from "../ui/action-link";
+import { Reveal } from "../ui/reveal";
 import { SUMMIT_COPY } from "./copy";
 import { SponsorshipPdfLink } from "./sponsorship-pdf-link";
-import { SummitDayBadge } from "./summit-day-badge";
+import { BeforeSummitDay, SummitDayBadge, UntilSummitDayEnds } from "./summit-day-badge";
 import styles from "./summit.module.css";
 
 /**
@@ -16,109 +18,155 @@ import styles from "./summit.module.css";
  */
 export type RenderImage = (image: MediaImageData, options: { sizes: string; aspectRatio?: string; eager?: boolean }) => ReactElement;
 
-const Brand = ({ year }: { year: number }) => <><span lang="en">Galactic Summit</span> {year}</>;
+/** Every published edition, newest year first, whichever one is current. */
+export const editionsOf = (data: SummitData): SummitEdition[] =>
+  [data.current, ...data.others].filter((edition) => edition !== null).sort((a, b) => b.year - a.year);
+export const editionPath = (locale: Locale, year: number) => `${sectionPath("galactic-summit", locale)}/${year}`;
 
-function Facts({ edition, locale, badge }: { edition: SummitEdition; locale: Locale; badge: boolean }) {
+const Brand = ({ year }: { year: number }) => <span><span lang="en">Galactic Summit</span> {year}</span>;
+
+function Facts({ edition, locale, large = false }: { edition: SummitEdition; locale: Locale; large?: boolean }) {
   const copy = SUMMIT_COPY[locale];
-  return <dl className={styles.facts}>
+  return <dl className={styles.facts} data-large={large || undefined}>
     <div>
       <dt>{copy.dateLabel}</dt>
       <dd>
         {edition.date
           ? <time dateTime={edition.date}>{formatDate(edition.date, locale, SUMMIT_TIME_ZONE)}</time>
           : copy.noDate}
-        {badge && <> <SummitDayBadge date={edition.date} locale={locale} /></>}
+        <SummitDayBadge date={edition.date} locale={locale} />
       </dd>
     </div>
     {edition.location && <div><dt>{copy.locationLabel}</dt><dd>{edition.location}</dd></div>}
   </dl>;
 }
 
+/** One numbered section of the Summit room: the label line, a headline, the content. */
+function Block({ id, label, headline, children }: { id: string; label: ReactNode; headline: string; children: ReactNode }) {
+  return <Reveal><section className={styles.section} aria-labelledby={id}>
+    <p className={styles.label}><span />{label}</p>
+    <h2 id={id} className={styles.heading}>{headline}</h2>
+    {children}
+  </section></Reveal>;
+}
+
 /**
- * The Galactic Summit page body: one layout for every year. Per-year variation is
- * only data-accent, data-treatment and the background image (ADR 0002 decision 7;
- * openspec/changes/galactic-summit design.md D1–D9). Sponsors are deliberately
- * absent: the data never contains them.
+ * /galactic-summit: what the Summit is, then every edition as a row with the emblem and a
+ * summary. Each row opens that year's own page. Zero, one and many editions are all a
+ * finished page; nothing here names a year in code.
  */
-export function SummitView({ locale, data, renderImage }: { locale: Locale; data: SummitData; renderImage: RenderImage }) {
+export function SummitIndexView({ locale, data }: { locale: Locale; data: SummitData }) {
   const copy = SUMMIT_COPY[locale];
-  const { current, others } = data;
-  if (!current) {
-    return <div className={styles.summit}>
-      <h1 className={styles.title} lang="en">Galactic Summit</h1>
-      <p className={styles.empty}>{copy.empty}</p>
-    </div>;
-  }
-  const text = current.contentLocale;
-  return <div className={styles.summit} data-accent={current.accentToken} data-treatment={current.heroTreatment}>
-    <div className={styles.frame} data-treatment={current.heroTreatment}>
-      {current.backgroundImage && renderImage(current.backgroundImage, { sizes: "100vw", aspectRatio: "auto", eager: true })}
-    </div>
-    <header className={styles.intro}>
-      <span className={styles.rule} aria-hidden="true" />
-      <h1 className={styles.title}><Brand year={current.year} /></h1>
-      <Facts edition={current} locale={locale} badge />
-      {current.purpose && <p className={styles.purpose} lang={text}>{current.purpose}</p>}
-      <div className={styles.actions}>
-        {current.registrationUrl
-          ? <ActionLink variant="primary" href={current.registrationUrl} target="_blank" rel="noopener"
-            aria-label={copy.registerName(current.year)}>{copy.register} <span aria-hidden="true">↗</span></ActionLink>
-          : <p className={styles.soon}>{copy.registrationSoon}</p>}
-        {current.sponsorshipPdf && <SponsorshipPdfLink href={current.sponsorshipPdf}
-          label={copy.partner} accessibleName={copy.partnerName} />}
+  const editions = editionsOf(data);
+  return <div className={styles.room}>
+    <header className={styles.head}>
+      <span className={styles.mark} aria-hidden="true" />
+      <div className={styles.intro}>
+        <p className={styles.kicker}>{copy.kicker}</p>
+        <h1 className={styles.title} lang="en">Galactic Summit</h1>
+        <p className={styles.lede}>{copy.intro}</p>
+      </div>
+    </header>
+    <section className={styles.section} aria-labelledby="summit-editions">
+      <p className={styles.label}><span /><span lang="en">Galactic Summit</span></p>
+      <h2 id="summit-editions" className={styles.heading}>{copy.editions}</h2>
+      {editions.length === 0
+        ? <p className={styles.empty}>{copy.empty}</p>
+        : <ol className={styles.editions}>
+          {editions.map((edition) => <li key={edition.id} className={styles.row}>
+            <span className={styles["row-mark"]} aria-hidden="true" />
+            <h3 className={styles["row-title"]}>
+              <Link href={editionPath(locale, edition.year)}><Brand year={edition.year} /></Link>
+            </h3>
+            <Facts edition={edition} locale={locale} />
+            {edition.purpose && <p className={styles["row-summary"]} lang={edition.contentLocale}>{edition.purpose}</p>}
+            <span className={styles["row-arrow"]} aria-hidden="true">→</span>
+          </li>)}
+        </ol>}
+    </section>
+  </div>;
+}
+
+/**
+ * /galactic-summit/<year>: one layout for every year, in the order of the design brief
+ * (date and place, purpose, speakers, programme, sponsors, photos, contact). Per-year
+ * variation is only data-accent, data-treatment and the background image (ADR 0002
+ * decision 7). Sponsor names and logos are deliberately absent: the data never contains them.
+ */
+export function SummitEditionView({ locale, edition, renderImage }: { locale: Locale; edition: SummitEdition; renderImage: RenderImage }) {
+  const copy = SUMMIT_COPY[locale];
+  const text = edition.contentLocale;
+  const label = <Brand year={edition.year} />;
+  const soon = <p className={styles.soon}>{copy.registrationSoon}</p>;
+  const register = edition.registrationUrl && <ActionLink variant="primary" href={edition.registrationUrl} target="_blank" rel="noopener"
+    aria-label={copy.registerName(edition.year)}>{copy.register} <span aria-hidden="true">↗</span></ActionLink>;
+  return <div className={styles.room} data-accent={edition.accentToken}>
+    <header className={styles.head}>
+      <span className={styles.mark} aria-hidden="true" />
+      <div className={styles.intro}>
+        <Link className={styles.back} href={sectionPath("galactic-summit", locale)}>
+          <span aria-hidden="true">←</span> {copy.allEditions}
+        </Link>
+        <h1 className={styles.title}><Brand year={edition.year} /></h1>
+        <span className={styles.rule} aria-hidden="true" />
+        <Facts edition={edition} locale={locale} large />
+        {edition.purpose && <p className={styles.lede} lang={text}>{edition.purpose}</p>}
+        <div className={styles.actions}>
+          {/* Neither registering nor "opens soon" makes sense after the day. Without a date both are plain facts. */}
+          {edition.date === null
+            ? register || soon
+            : register
+              ? <UntilSummitDayEnds date={edition.date}>{register}</UntilSummitDayEnds>
+              : <BeforeSummitDay date={edition.date}>{soon}</BeforeSummitDay>}
+          {edition.sponsorshipPdf && <SponsorshipPdfLink href={edition.sponsorshipPdf}
+            label={copy.partner} accessibleName={copy.partnerName} />}
+        </div>
       </div>
     </header>
 
-    {current.programme.length > 0 && <section className={styles.section} aria-labelledby="summit-programme">
-      <h2 id="summit-programme" className={styles.heading}>{copy.programme}</h2>
-      <ol className={styles.programme} aria-labelledby="summit-programme" lang={text}>
-        {current.programme.map((item, i) => <li key={i}>
-          {item.time && <span className={styles.time}>{item.time}</span>}
-          {item.title && <span className={styles["item-title"]}>{item.title}</span>}
-          {item.description && <span className={styles.description}>{item.description}</span>}
-        </li>)}
-      </ol>
-    </section>}
+    {(edition.backgroundImage || edition.heroTreatment === "gradient") && <div className={styles.frame} data-treatment={edition.heroTreatment}>
+      {edition.backgroundImage && renderImage(edition.backgroundImage, { sizes: "(min-width: 80rem) 80rem, 100vw", aspectRatio: "auto", eager: true })}
+    </div>}
 
-    {current.speakers.length > 0 && <section className={styles.section} aria-labelledby="summit-speakers">
-      <h2 id="summit-speakers" className={styles.heading}>{copy.speakers}</h2>
-      <ul className={styles.speakers} aria-labelledby="summit-speakers">
-        {current.speakers.map((speaker, i) => <li key={i} className={styles.speaker}>
-          {speaker.portrait && <span className={styles.portrait}>{renderImage(speaker.portrait, { sizes: "96px", aspectRatio: "1 / 1" })}</span>}
+    {edition.speakers.length > 0 && <Block id="summit-speakers" label={label} headline={copy.speakers}>
+      <ul className={styles.speakers}>
+        {edition.speakers.map((speaker, i) => <li key={i}>
+          {speaker.portrait && <span className={styles.portrait}>{renderImage(speaker.portrait, { sizes: "(min-width: 64rem) 18rem, 50vw", aspectRatio: "4 / 5" })}</span>}
           <span className={styles.name}>{speaker.name}</span>
           {speaker.role && <span className={styles.role}>{speaker.role}</span>}
         </li>)}
       </ul>
-    </section>}
+    </Block>}
 
-    {current.photos.length > 0 && <section className={styles.section} aria-labelledby="summit-photos">
-      <h2 id="summit-photos" className={styles.heading}>{copy.photos}</h2>
-      <ul className={styles.photos} aria-labelledby="summit-photos">
-        {current.photos.map((photo) => <li key={photo.id}><figure>
-          {renderImage(photo.image, { sizes: "(min-width: 768px) 33vw, 100vw" })}
+    {edition.programme.length > 0 && <Block id="summit-programme" label={label} headline={copy.programme}>
+      <ol className={styles.programme} lang={text}>
+        {edition.programme.map((item, i) => <li key={i}>
+          <span className={styles.time}>{item.time}</span>
+          <span className={styles["item-body"]}>
+            {item.title && <span className={styles["item-title"]}>{item.title}</span>}
+            {item.description && <span className={styles.description}>{item.description}</span>}
+          </span>
+        </li>)}
+      </ol>
+    </Block>}
+
+    <Block id="summit-sponsors" label={label} headline={copy.sponsors}>
+      <div className={styles.sponsors}>
+        <ul className={styles.slots} aria-hidden="true">{[0, 1, 2, 3].map((slot) => <li key={slot} />)}</ul>
+        <p className={styles.note}>{copy.sponsorsNote}</p>
+      </div>
+    </Block>
+
+    {edition.photos.length > 0 && <Block id="summit-photos" label={label} headline={copy.photos}>
+      <ul className={styles.photos}>
+        {edition.photos.map((photo) => <li key={photo.id}><figure>
+          {renderImage(photo.image, { sizes: "(min-width: 48rem) 33vw, 100vw" })}
         </figure></li>)}
       </ul>
-    </section>}
+    </Block>}
 
-    {current.contactAddress && <section className={styles.section} aria-labelledby="summit-contact">
-      <h2 id="summit-contact" className={styles.heading}>{copy.contact}</h2>
-      <p className={styles.contact} lang={text}>{current.contactAddress}</p>
-    </section>}
-
-    {others.length > 0 && <section className={styles.section} aria-labelledby="summit-archive">
-      <h2 id="summit-archive" className={styles.heading}>{copy.archive}</h2>
-      <ul className={styles.archive}>
-        {others.map((edition) => <li key={edition.id}><article className={styles.edition}>
-          <h3 className={styles["edition-title"]}><Brand year={edition.year} /></h3>
-          <Facts edition={edition} locale={locale} badge={false} />
-          {edition.purpose && <p className={styles.purpose} lang={edition.contentLocale}>{edition.purpose}</p>}
-          {edition.photos.length > 0 && <ul className={styles.photos} aria-label={copy.archivePhotos(edition.year)}>
-            {edition.photos.map((photo) => <li key={photo.id}><figure>
-              {renderImage(photo.image, { sizes: "(min-width: 768px) 33vw, 100vw" })}
-            </figure></li>)}
-          </ul>}
-        </article></li>)}
-      </ul>
-    </section>}
+    {edition.contactAddress && <Block id="summit-contact" label={label} headline={copy.contact}>
+      <p className={styles.contact} lang={text}>{edition.contactAddress}</p>
+    </Block>}
   </div>;
 }

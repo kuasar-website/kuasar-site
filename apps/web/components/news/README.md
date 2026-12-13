@@ -36,7 +36,9 @@ the preview token's scope, and a loader preview branch.
 - Each announcement is a full `<article>` on the list page (cover image, pinned marker,
   date and time, title, excerpt, body), with its slug as the fragment id. There are **no
   per-slug detail routes**: with `dynamicParams = false`, a detail page for an announcement
-  published after the last deploy would 404 until the next one.
+  published after the last deploy would 404 until the next one. (The Summit's year pages
+  solved this in December 2026 with an open `[year]` segment; see
+  `components/summit/README.md`. The same approach is available here.)
 - **Date and order: `announcementDate`, never `publishedAt`.** Editors set
   `announcementDate` (required, shared by both locales). The page shows it as date plus
   24-hour time in Europe/Istanbul, e.g. "Monday, October 5, 2026 · 14:30" / "5 Ekim 2026
