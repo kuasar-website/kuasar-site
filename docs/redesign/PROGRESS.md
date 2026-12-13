@@ -115,8 +115,8 @@ there is one fade-and-rise per section. Candidates, all CSS and inside
 
 Decided 2026-12-13, in [ADR 0008](../adr/0008-motion-library-scope.md): the home page may
 also load GSAP for one scroll sequence (the mission patches), headline text may be
-choreographed on routes that load GSAP, and Lenis may be tried. Nothing is built yet; the
-lint zone and `budgets.json` still hold ADR 0006's lists until the first sequence is built.
+choreographed on routes that load GSAP, and Lenis may be tried. The patch scene, the
+headlines and the Lenis trial are built (below).
 
 ### Baseline, measured 2026-12-13 (step 1 below)
 
@@ -156,6 +156,174 @@ Home page at `origin/main` after pull request 61, before any motion work.
      `<img>` (ADR 0007). No measurable cost, only a second convention.
 - "Before" screenshots at 375, 768 and 1440 px in both languages are in
   `docs/redesign/screenshots/home-motion/phase-0/` (ignored by git).
+
+### The CSS list, built 2026-12-13 (step 2 below)
+
+No library, no rule change, no budget change. What each item became:
+
+| Item | Built as | Level | Reduced motion | Phone |
+| --- | --- | --- | --- | --- |
+| Staggered reveals | Each piece of a section rises on its own scroll position, offset by `--order` where pieces share a line | L2 | Not animated | Same order, half the rise |
+| Hero reacts to scroll | The picture dims and falls behind, the text leaves more slowly, over the hero's exit | L2, the page's one parallax | Not animated | Same |
+| Mission patches | The patch's frame turns and scales into place; the hover tilt stays on the image | L2 | Not animated | Same |
+| Count-up | `components/home/count-up.tsx`. **Rendered nowhere**: the figures have to come from the team | L3 | Final value, no count | Same |
+| Line drawing | List rules, the section label rule and the summit label rule draw from the left | L2 | Not animated | Same |
+| Hover states | Text links: underline sweep and a longer arrow nudge | L3 | Instant | No hover |
+| Starfield drift | A second, fainter star layer drifting one tile per 300 s | Ambient | Not shown | Not shown |
+
+Where this differs from the list:
+
+- The home page has no time rail. The agenda's row rules stand in for it.
+- "Image zoom inside its frame" on hover was not built: the only framed image on the page,
+  the speaker portrait, is not a link. Instead the portrait eases back inside its frame as
+  it scrolls into view.
+- The staggers need scroll timelines. A browser without them shows the section's single
+  fade-and-rise as before; the per-piece order has no `IntersectionObserver` fallback.
+- Three shared files changed, each by one small rule: `components/ui/section.module.css`
+  (the label rule draws), `components/ui/action-link.module.css` (the text-link hover) and
+  `components/shell/site-shell.module.css` (the drift layer). All three apply on every
+  route. `--duration-drift` is new in `globals.css` and `design/tokens.md`.
+
+Measured the same way as the baseline: first-load 145.0 KB (was 144.9), deferred 3.8 KB
+(unchanged), Largest Contentful Paint 3.5 s median of five (unchanged; runs 3.5, 3.5, 3.4,
+3.5, 3.5). Screenshots are in `docs/redesign/screenshots/home-motion/phase-1/` and
+`phase-1-reduced/`.
+
+### The mission-patch scene, built 2026-12-13 (step 3 below)
+
+`components/home/patch-scene/patch-scene.tsx`, the first GSAP on the home page. Reaching
+the mission list, the page holds for about 0.3 of a screen per mission while the patches
+leave a cluster in the middle of the list and settle into their rows one after another,
+each row's text arriving as its patch lands. Level 1.
+
+- **Static first.** The server renders the finished list. The scene only wraps it.
+- **Who gets it:** 48rem and wider, motion allowed, the list fits in 92% of the screen
+  height, and the visitor reaches the list from above. Everyone else keeps the CSS entrance
+  from step 2 and **does not download GSAP**: phones, reduced motion, short windows, and
+  anyone who arrives below the list (a deep link such as `/en#events`, a restored scroll
+  position), because adding the pin's distance above them would move the page under them.
+- **Row height follows the window height** from 64rem up: the patch column and the row
+  padding shrink so the whole list fits in 82% of the window, down to a 5.5rem patch. The
+  first build kept the rows at full size, which needed about 846 px of page height for
+  three missions and left ordinary laptop windows without the scene; every check then
+  had run at 900 px. Checked after the change: the scene pins at 1440 by 800, 1440 by
+  720, 1280 by 650 and 1100 by 600 with three missions, and at 1440 by 900 and 1440 by
+  720 with four. Between 48rem and 64rem the rows are not resized, so a short window that
+  narrow (900 by 700) keeps the CSS entrance.
+- **Phones** therefore get the "shorter, unpinned version" as CSS, at no download cost. The
+  plan asked for a GSAP version; this was chosen because most visitors are on phones and
+  Largest Contentful Paint is already over target.
+- **Off screen** nothing runs: the timeline is scrubbed by scroll position and has no loop.
+  The library is requested when the list is two screens away.
+- **Keyboard:** the mission links stay focusable while their rows are still transparent;
+  focusing one takes the page to the end of the scene, where every row is shown.
+- **Cleanup:** `gsap.context()` and `gsap.matchMedia()`, both reverted on unmount.
+  `@gsap/react` is not used, as ADR 0008 says. The pull-request template still asks for
+  `useGSAP`; it should be changed to match the ADR.
+- **Enforcement changed:** the lint zone in `apps/web/eslint.config.mjs` now includes
+  `components/home/patch-scene/**` and its message names ADR 0008. The home deferred limit
+  in `apps/web/budgets.json` went from 45 to 50 KB: the measurement, 47.8 KB, rounded up to
+  the next 5 KB.
+
+| | Baseline | After the CSS list | After the patch scene |
+| --- | --- | --- | --- |
+| First-load JS | 144.9 KB | 145.0 KB | 145.8 KB (limit 160) |
+| Deferred | 3.8 KB | 3.8 KB | 47.8 KB (limit 50) |
+| Largest Contentful Paint, median of five | 3.5 s | 3.5 s | 3.5 s |
+
+Checked with `docs/redesign/screenshots/home-motion/scene.mjs` (ignored by git) against a
+production build: pinned at 1440 by 900 in both languages (page 810 px longer) and at 768
+by 1024; not pinned and
+no GSAP request at 390 px, under reduced motion, at 1440 by 700 and on `/en#events`, where
+the page height and the position of the Events section did not change. Recordings are in
+`docs/redesign/screenshots/home-motion/phase-2/`.
+
+Known limits: the section's headline is above the screen while the list is held, because
+headline and list together are taller than a laptop screen. A window that starts narrow and
+is widened later keeps the CSS entrance until the page is reloaded. Not tried in Safari or
+Firefox.
+
+### Headline text, built 2026-12-13 (step 4 below)
+
+Every section headline already rose word by word in CSS (pull request 61), so this step
+does less than the plan expected: where the patch scene runs, up to three headlines arrive
+letter by letter instead, each letter rising out of its word's clip, once, as the headline
+enters the screen.
+
+- **Which headlines:** the mission section's own ("Flight archive"), and the headline of
+  any section holding an element marked `data-split-headline`: "Stellar Talks" and the
+  closing "Build it with us". Three, the limit; marking a fourth section breaks the rule.
+- **Not the ones the owner picked first.** The Galactic Summit title is visually hidden
+  (the logo stands in for it), and the first headline under the hero has already played
+  its CSS reveal by the time GSAP arrives, two screens before the mission list. Taking it
+  over would mean downloading GSAP at page load for text alone, which ADR 0008 rules out.
+- **Who gets it:** exactly the visitors who get the patch scene. Everyone else (phones,
+  reduced motion, short windows, deep links below the list) keeps the CSS word reveal and
+  downloads nothing. A headline already on screen when the library arrives also keeps it.
+  A browser without scroll timelines (Firefox today) gets the patch scene but plain
+  headlines: the words only clip where the CSS reveal exists, and the letters need that
+  clip.
+- **Screen readers:** SplitText puts the whole headline on the `h2` as its label and hides
+  the letters; checked in Turkish and English. Turkish letters keep their marks, and the
+  headline's box is the same size before and after the split at 768 and 1440 px. Once the
+  letters have landed the split is undone, so the page holds plain text again.
+- **No shared file changed.** The CSS word reveal is switched off from the script, per
+  headline, so `components/ui/section` is untouched.
+- **Enforcement changed:** the home deferred limit went from 50 to 55 KB: the measurement,
+  51.1 KB, rounded up to the next 5 KB.
+
+| | After the patch scene | After the headlines |
+| --- | --- | --- |
+| First-load JS | 145.8 KB | 146.0 KB (limit 160) |
+| Deferred | 47.8 KB | 51.1 KB (limit 55) |
+| Largest Contentful Paint, median of five | 3.5 s | 3.5 s (3.0 to 3.7) |
+
+The six scene cases were run again: same pins, same page heights, still no GSAP request at
+390 px, under reduced motion, at 1440 by 700 and on `/en#events`. Switching language after
+a headline was split shows the other language's headline. In Firefox the scene pins and
+the headlines stay plain. Recordings are in
+`docs/redesign/screenshots/home-motion/phase-3/`. Not tried in Safari.
+
+### The Lenis trial, built 2026-12-13 (step 5 below)
+
+**Decided 2026-12-13: the owner keeps it.** ADR 0008 allowed it as a trial to be kept or
+removed at the closing pass; the decision is recorded in `design/motion.md`.
+
+- **One module, one call site:** `components/home/patch-scene/smooth-scroll.ts`, called
+  once from `patch-scene.tsx` when the page loads. Removing the trial is deleting that
+  file, that call and the `lenis` dependency, and putting the home deferred limit back to
+  55 KB.
+- **Who gets it:** a mouse or trackpad (`pointer: fine`) with motion allowed, at any
+  window width, whether or not the patch scene runs. Lenis is not downloaded on a phone,
+  a touch tablet or under reduced motion.
+- **It starts with the page.** The first build started it when GSAP arrived, about two
+  screens above the mission list, as ADR 0008 then required; the owner found the change
+  of scroll feel mid-page odd, and approved editing that line of the ADR in place. Lenis
+  runs its own frame loop and the scene listens to it once GSAP is there.
+- **Lenis's stylesheet is not imported.** Its rules cover a fixed page height, stopping
+  the scroll, marked scroll areas and iframes; the home page uses none. The two scroll
+  areas a visitor can meet (the menu panel, the timeline strip) are handled by Lenis's
+  `allowNestedScroll` instead; that was not tried by hand, because the timeline strip
+  does not render with today's content.
+- Switching reduced motion on while the page is open stops Lenis along with the scene.
+- **Enforcement changed:** the home deferred limit went from 55 to 60 KB: the measurement,
+  57.3 KB, rounded up to the next 5 KB.
+
+| | After the headlines | With Lenis |
+| --- | --- | --- |
+| First-load JS | 146.0 KB | 146.2 KB (limit 160) |
+| Deferred | 51.1 KB | 57.3 KB (limit 60) |
+| Largest Contentful Paint, median of five | 3.5 s | 3.5 s |
+
+Checked by script on a production build at 1440 by 900 with Lenis running: Page Down,
+Space, the arrow keys, End and Home scroll the page; a link to `#events` lands with the
+Events section at the top of the screen; focusing a mission link shows it; the scene pins
+and the page heights match the run without Lenis; the hero's dimming at a given scroll
+position is the same with and without it. The `tests/events`, `tests/hero` and
+`tests/home` suites pass. Recordings with Lenis are in
+`docs/redesign/screenshots/home-motion/phase-4/`, without it in `phase-3/`; they are
+scripted wheel steps, so the feel has to be judged with a real mouse and trackpad. Not
+checked: find-in-page by hand, Safari, a real trackpad.
 
 Order of work, one pull request each:
 

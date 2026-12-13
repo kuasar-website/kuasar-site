@@ -10,6 +10,40 @@
   font-family: var(--font-sans);
 }
 
+/* A second, fainter layer of stars drifts very slowly over the static starfield on the
+   body. It scrolls with the page, moves one tile per loop so the loop has no seam, and
+   exists only on wider screens with motion allowed. */
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  .shell {
+    position: relative;
+    overflow-y: clip;
+    isolation: isolate;
+  }
+
+  .shell::before {
+    position: absolute;
+    inset: 0 0 -64rem;
+    z-index: -1;
+    content: "";
+    background: url("/brand/starfield.svg") 13rem 7rem / 64rem 64rem;
+    opacity: 0.6;
+    animation: starfield-drift var(--duration-drift) linear infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes starfield-drift {
+  to {
+    transform: translateY(-64rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell::before {
+    animation: none;
+  }
+}
+
 .skip-link {
   position: fixed;
   z-index: 10;
