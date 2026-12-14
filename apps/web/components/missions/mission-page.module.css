@@ -354,6 +354,56 @@
   font-size: var(--text-xs);
 }
 
+/* The record's own text: headings, paragraphs and lists from the mission's .mdx file. */
+.prose {
+  max-inline-size: var(--container-prose);
+}
+
+.prose h2,
+.prose h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.prose h2 {
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--color-border);
+  font-size: var(--text-2xl);
+}
+
+.prose h3 {
+  font-size: var(--text-xl);
+}
+
+.prose p,
+.prose ul {
+  margin-block: 1rem 0;
+}
+
+.prose h2:not(:first-child),
+.prose h3:not(:first-child) {
+  margin-block-start: 2.5rem;
+}
+
+.inline-link {
+  color: var(--color-orbit-400);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.inline-link:focus-visible {
+  border-radius: 0.5rem;
+  outline: 2px solid var(--color-orbit-400);
+  outline-offset: 3px;
+}
+
+.inline-link span {
+  margin-inline-start: 0.375rem;
+}
+
 /* The missions on either side: older on the left, newer on the right. */
 .neighbours {
   display: grid;

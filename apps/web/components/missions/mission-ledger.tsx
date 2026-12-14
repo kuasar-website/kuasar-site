@@ -18,12 +18,17 @@ const UNITS: Partial<Record<MissionSpecKey, string>> = {
   designTotalImpulseNs: "N·s",
 };
 
+/** A rocket's length reads in metres; a 213 mm motor reads in millimetres. */
+export function formatLength(millimetres: number, locale: Locale, isMotor: boolean) {
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: isMotor ? 0 : 2 });
+  return isMotor ? `${number.format(millimetres)} mm` : `${number.format(millimetres / 1000)} m`;
+}
+
 function specValue(key: MissionSpecKey, value: number | string, locale: Locale, isMotor: boolean) {
   if (typeof value === "string") return value;
-  const number = (digits: number, input = value) =>
-    new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(input);
-  // A rocket's length reads in metres; a 213 mm motor reads in millimetres.
-  if (key === "lengthMm") return isMotor ? `${number(0)} mm` : `${number(2, value / 1000)} m`;
+  if (key === "lengthMm") return formatLength(value, locale, isMotor);
+  const number = (digits: number) =>
+    new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
   const unit = UNITS[key];
   return unit ? `${number(2)} ${unit}` : number(2);
 }
