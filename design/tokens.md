@@ -189,23 +189,23 @@ The four names are stored in the CMS, so renaming one is a data migration
 ([ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md)). Their values were not
 re-measured with the rest of the palette.
 
-### Two colours with one use each
+### One colour with one use
 
 ```css
 @theme {
-  --color-summit-gold:  oklch(0.811 0.153 82); /* the stars of the Summit emblem */
-  --color-koc-burgundy: oklch(0.404 0.152 17); /* the Koçbaşı (ram) mark */
+  --color-summit-gold: oklch(0.811 0.153 82); /* the stars of the Summit emblem */
 }
 ```
 
-- **`--color-summit-gold` is for Galactic Summit pages and the Summit banner only.** It is a
-  fixed part of the Summit sub-brand, not a fifth `accentToken` value and not an editor's
-  choice.
-- **`--color-koc-burgundy` is for the Koçbaşı mark itself and nothing else.** See
-  [brand.md](brand.md).
+**`--color-summit-gold` is for Galactic Summit pages and the Summit banner only.** It is a
+fixed part of the Summit sub-brand, not a fifth `accentToken` value and not an editor's
+choice. It is not an accent for general use: on a button, a link or a heading outside those
+two places, it is wrong.
 
-Neither is an accent for general use. If one of them appears on a button, a link or a
-heading outside those two places, it is wrong.
+There was a second one, `--color-koc-burgundy`, for the Koçbaşı ram while the footer showed
+it as a single-colour mark. The ram is now the Koçbaşı mission's patch, a full-colour image
+that carries its own burgundy, so the token was removed ([brand.md](brand.md), "Other
+marks").
 
 ### Schedule Event type aliases
 

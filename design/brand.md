@@ -90,13 +90,20 @@ to satisfy — this site is independent of Koç University's infrastructure and 
 
 ### Other marks
 
-Two more marks ship with the site. Both are site artwork under `apps/web/public/brand/`
+More marks ship with the site. All are site artwork under `apps/web/public/brand/`
 ([ADR 0007](../docs/adr/0007-design-system-and-site-artwork.md)); their originals stay in
 the team's archive, not in the repository.
 
-- **The Koçbaşı (ram) mark** is `kocbası-sticker3` from the team's assets: the angular ram
-  with the flame. It is shown **small**, and **only in Koç burgundy
-  (`--color-koc-burgundy`) or ink**. It is the only place that burgundy appears.
+- **The footer mark** is a team member's drawing for KUASAR (`dila-tasarım2` in the team's
+  assets): a rocket nozzle and its plume, white on black. It is shown at the very bottom of
+  the footer, about 6rem wide, as a mask in one muted ink colour
+  (`apps/web/public/brand/kuasar-mark.webp`). Smaller than that its lines close up. It
+  does not replace the wordmark.
+- **The ram is not a KUASAR mark.** The angular ram with the flame (`kocbası-sticker3`) is
+  the logo of Koçbaşı, the hybrid rocket motor team. It appears only as the Koçbaşı
+  mission's patch (`apps/web/public/missions/kocbasi/patch.webp`), in its own burgundy, and
+  never stands for KUASAR as a whole. It was the footer mark until December 2026; that was a
+  misreading.
 - **The Galactic Summit logo** is the "KU Galactic Summit '26" lockup
   (`galactic-summit-logo` in the team's assets).
 - **The social-profile marks** are the team's current circular account artwork:
