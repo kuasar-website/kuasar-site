@@ -502,7 +502,7 @@
   }
 
   .row {
-    padding-block: min(1.75rem, var(--row) * 0.08);
+    padding-block: clamp(1rem, var(--row) * 0.08, 1.75rem);
   }
 
   .facts {
