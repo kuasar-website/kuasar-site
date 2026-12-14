@@ -55,7 +55,7 @@ export function MissionLedger({ mission }: { readonly mission: MissionView }) {
       {facts.competition ? (
         <div>
           <dt>{copy.labels.competition}</dt>
-          <dd>{facts.competition}</dd>
+          <dd lang="en">{facts.competition}</dd>
         </div>
       ) : null}
       <div>
