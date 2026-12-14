@@ -17,6 +17,26 @@ archived, and then `openspec/specs/schedule-calendar/spec.md`.
 - **No motion:** month and state changes are instant. The controls reuse the shared
   secondary button style from `components/ui/action-link.module.css`.
 
+## How it looks
+
+Decided in the December 2026 redesign (`docs/redesign/DIRECTION.md`); the styles are in
+`schedule.module.css`.
+
+- **The event types sit at the calendar's right** from 64rem up, as the design brief asks.
+  Below that they sit above the grid. This is CSS placement only: in the document the order
+  stays controls, key, grid, which is also the keyboard order.
+- **A type is a small dot in its colour plus its name.** The colour never stands alone:
+  a day cell shows the type's name (or its letter mark on a phone), and the key pairs each
+  letter with its name.
+- **Orange is for time.** A live event has an orange date and badge, an upcoming one a
+  lighter orange date (`design/content-model.md`), and a past one is dimmed. Before the
+  browser clock is read, every row is neutral.
+- **Today** is the day number in a thin blue ring.
+- **The space for the grid is reserved** before it mounts (`.grid-slot`), sized for a
+  five-week month, so the agenda below does not jump.
+- `kicker` in `copy.ts` was added with the redesign and has not had the bilingual review
+  the other strings had.
+
 ## Time zone
 
 All placement and displayed times use **Europe/Istanbul**, whatever the visitor's device

@@ -2,6 +2,8 @@ import { TimelinePage, timelineMetadata, type TimelinePageProps } from "@/compon
 
 import { TimelineSequence } from "../_signature/timeline-sequence";
 
+export const dynamicParams = false;
+
 export function generateMetadata({ params }: TimelinePageProps) {
   return timelineMetadata(params, "tr");
 }

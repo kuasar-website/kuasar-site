@@ -15,9 +15,11 @@ const plugin = (external) => ({ name: "web-workspace", setup(builder) {
 const directory = resolve("test-results/summit-fixture");
 await mkdir(directory, { recursive: true });
 await build({ entryPoints: ["tests/summit/client.tsx"], bundle: true, outfile: `${directory}/client.js`,
-  jsx: "automatic", plugins: [plugin(false)], define: { "process.env.NODE_ENV": '"production"' } });
+  jsx: "automatic", plugins: [plugin(false)], define: { "process.env.NODE_ENV": '"production"' },
+  // Site artwork (the Summit emblem) is served from apps/web/public below, as the site serves it.
+  external: ["/brand/*"] });
 await build({ entryPoints: ["tests/summit/server.tsx"], bundle: true, outfile: `${directory}/server.mjs`,
-  jsx: "automatic", platform: "node", format: "esm", packages: "external", plugins: [plugin(true)] });
+  jsx: "automatic", platform: "node", format: "esm", packages: "external", plugins: [plugin(true)], external: ["/brand/*"] });
 const { render } = await import(pathToFileURL(`${directory}/server.mjs`).href);
 const globalsPath = resolve("apps/web/app/globals.css");
 const globals = await webRequire("postcss")([webRequire("@tailwindcss/postcss")({ base: resolve("apps/web") })])
@@ -27,16 +29,19 @@ createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1:4189");
   if (url.pathname === "/favicon.ico") { response.writeHead(204).end(); return; }
   // globals.css paints the page background from this file, so the fixture serves the real one.
-  if (url.pathname === "/brand/starfield.svg") { response.setHeader("Content-Type", "image/svg+xml"); response.end(await readFile(resolve("apps/web/public/brand/starfield.svg"))); return; }
+  const artwork = { "/brand/starfield.svg": "image/svg+xml", "/brand/galactic-summit-mark.webp": "image/webp" }[url.pathname];
+  if (artwork) { response.setHeader("Content-Type", artwork); response.end(await readFile(resolve(`apps/web/public${url.pathname}`))); return; }
   if (url.pathname === "/fixture.css") { response.setHeader("Content-Type", "text/css"); response.end(css); return; }
   if (url.pathname === "/client.js") { response.setHeader("Content-Type", "text/javascript"); response.end(await readFile(`${directory}/client.js`)); return; }
-  const locale = url.pathname.slice(1);
-  if (!["en", "tr"].includes(locale)) { response.writeHead(404).end(); return; }
+  // /<locale> is the current edition's own page, /<locale>/index the list of editions.
+  const [, locale, rest] = /^\/(en|tr)(\/index)?$/.exec(url.pathname) ?? [];
+  if (!locale) { response.writeHead(404).end(); return; }
+  const view = rest ? "index" : "edition";
   const q = url.searchParams;
   const { html, data } = render(locale, {
     set: q.get("set") ?? "one", accent: q.get("accent") ?? "aurora", treatment: q.get("treatment") ?? "gradient",
     pdf: q.get("pdf") !== "0", reg: q.get("reg") === "1", date: q.has("nodate") ? null : "2026-11-07T07:00:00.000Z",
-  });
+  }, view);
   response.setHeader("Content-Type", "text/html; charset=utf-8");
-  response.end(`<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Galactic Summit fixture</title><link rel="stylesheet" href="/fixture.css"></head><body><div id="root">${html}</div><script id="data" type="application/json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script><script defer src="/client.js"></script></body></html>`);
+  response.end(`<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Galactic Summit fixture</title><link rel="stylesheet" href="/fixture.css"></head><body><div id="root" data-view="${view}">${html}</div><script id="data" type="application/json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script><script defer src="/client.js"></script></body></html>`);
 }).listen(4189, "127.0.0.1");
