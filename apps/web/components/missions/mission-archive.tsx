@@ -45,7 +45,8 @@ function Assembly({
 
   if (!drawing) return children;
 
-  const at = (part: string) => drawing.parts.find((candidate) => candidate.id === part)?.at;
+  const at = (part: string) =>
+    drawing.parts.find((candidate) => candidate.id === part)?.at;
 
   return (
     <AssemblyScene className={styles.scene}>
@@ -59,32 +60,44 @@ function Assembly({
               </li>
             ))}
           </ol>
-          <div className={styles.rocket} data-rocket="" style={ratio(drawing.viewBox)}>
+          <div
+            className={styles.rocket}
+            data-rocket=""
+            style={ratio(drawing.viewBox)}
+          >
             <div className={styles.turn} data-turn="">
               <div
                 className={styles.inside}
-                dangerouslySetInnerHTML={{ __html: loadMissionArtwork(mission.id, "cutaway") }}
+                dangerouslySetInnerHTML={{
+                  __html: loadMissionArtwork(mission.id, "cutaway"),
+                }}
                 data-layer="inside"
               />
               <div
                 aria-label={copy.sceneAlt}
                 className={styles.skin}
-                dangerouslySetInnerHTML={{ __html: loadMissionArtwork(mission.id, "rocket") }}
+                dangerouslySetInnerHTML={{
+                  __html: loadMissionArtwork(mission.id, "rocket"),
+                }}
                 data-layer="skin"
                 role="img"
               />
               <span className={styles.flame} data-flame="" />
             </div>
             <ul aria-hidden="true" className={styles.labels}>
-              {(Object.keys(LABEL_PARTS) as (keyof typeof LABEL_PARTS)[]).map((name) => (
-                <li
-                  data-label={name}
-                  key={name}
-                  style={{ "--at": at(LABEL_PARTS[name]) ?? 0.5 } as CSSProperties}
-                >
-                  {copy.sceneLabels[name]}
-                </li>
-              ))}
+              {(Object.keys(LABEL_PARTS) as (keyof typeof LABEL_PARTS)[]).map(
+                (name) => (
+                  <li
+                    data-label={name}
+                    key={name}
+                    style={
+                      { "--at": at(LABEL_PARTS[name]) ?? 0.5 } as CSSProperties
+                    }
+                  >
+                    {copy.sceneLabels[name]}
+                  </li>
+                ),
+              )}
             </ul>
           </div>
         </div>
@@ -94,7 +107,11 @@ function Assembly({
 }
 
 /** One row per mission, newest first. A new mission is one more row; nothing here changes. */
-function MissionRows({ missions }: { readonly missions: readonly MissionView[] }) {
+function MissionRows({
+  missions,
+}: {
+  readonly missions: readonly MissionView[];
+}) {
   const copy = MISSION_COPY[missions[0].locale];
 
   return (
@@ -122,7 +139,9 @@ function MissionRows({ missions }: { readonly missions: readonly MissionView[] }
           <div className={styles["row-body"]}>
             <p className={styles.designation}>
               <span>{mission.facts.year}</span>
-              {mission.facts.competition ? <span>{mission.facts.competition}</span> : null}
+              {mission.facts.competition ? (
+                <span lang="en">{mission.facts.competition}</span>
+              ) : null}
               <span>{copy.statuses[mission.facts.status]}</span>
             </p>
             <h3>
@@ -148,25 +167,46 @@ function MissionRows({ missions }: { readonly missions: readonly MissionView[] }
  * three-metre rocket, so it stands at true scale and is also shown magnified, with the
  * factor stated.
  */
-function ScaleLineUp({ missions }: { readonly missions: readonly MissionView[] }) {
+function ScaleLineUp({
+  missions,
+}: {
+  readonly missions: readonly MissionView[];
+}) {
   const copy = MISSION_COPY[missions[0].locale].archive;
-  const drawn = [...missions].reverse().filter((mission) => mission.facts.drawing);
-  const longest = Math.max(...drawn.map((mission) => mission.facts.specs.lengthMm ?? 0));
+  const drawn = [...missions]
+    .reverse()
+    .filter((mission) => mission.facts.drawing);
+  const longest = Math.max(
+    ...drawn.map((mission) => mission.facts.specs.lengthMm ?? 0),
+  );
 
   return (
-    <ul className={styles.lineup} style={{ "--longest": longest } as CSSProperties}>
+    <ul
+      className={styles.lineup}
+      style={{ "--longest": longest } as CSSProperties}
+    >
       {drawn.map((mission) => {
         const drawing = mission.facts.drawing!;
         const isMotor = drawing.kind === "motor";
         // The motor alone, without its stand, has the section drawing's proportions.
         const box = isMotor ? [0, 0, 238, 240] : drawing.viewBox;
-        const svg = loadMissionArtwork(mission.id, isMotor ? "motor" : "rocket");
+        const svg = loadMissionArtwork(
+          mission.id,
+          isMotor ? "motor" : "rocket",
+        );
 
         return (
-          <li className={styles.entry} data-kind={drawing.kind} key={mission.id}>
+          <li
+            className={styles.entry}
+            data-kind={drawing.kind}
+            key={mission.id}
+          >
             {isMotor ? (
               <div aria-hidden="true" className={styles.inset}>
-                <div dangerouslySetInnerHTML={{ __html: svg }} style={ratio(box)} />
+                <div
+                  dangerouslySetInnerHTML={{ __html: svg }}
+                  style={ratio(box)}
+                />
                 <small>{copy.magnified}</small>
               </div>
             ) : null}
@@ -180,7 +220,13 @@ function ScaleLineUp({ missions }: { readonly missions: readonly MissionView[] }
             <p>
               <strong>{mission.name}</strong>
               {mission.facts.specs.lengthMm ? (
-                <span>{formatLength(mission.facts.specs.lengthMm, mission.locale, isMotor)}</span>
+                <span>
+                  {formatLength(
+                    mission.facts.specs.lengthMm,
+                    mission.locale,
+                    isMotor,
+                  )}
+                </span>
               ) : null}
             </p>
           </li>
@@ -209,7 +255,10 @@ export function MissionArchivePage({ locale }: { readonly locale: Locale }) {
 
       {missions.length > 0 ? (
         <>
-          <Section headline={copy.archive.listHeadline} label={copy.archive.listLabel}>
+          <Section
+            headline={copy.archive.listHeadline}
+            label={copy.archive.listLabel}
+          >
             <div data-split-headline="">
               <MissionRows missions={missions} />
             </div>
