@@ -222,8 +222,9 @@
       "from": 1575.5,
       "to": 1601.5,
       "r": 40,
-      "en": "Black powder capsules",
-      "tr": "Barut kapsülleri"
+      "en": "Hot gas generator",
+      "tr": "Sıcak gaz üreteci",
+      "note": "black powder capsules per the design report"
     },
     {
       "id": "avionics",
@@ -240,8 +241,9 @@
       "from": 1801.5,
       "to": 1827.5,
       "r": 40,
-      "en": "Black powder capsules",
-      "tr": "Barut kapsülleri"
+      "en": "Hot gas generator",
+      "tr": "Sıcak gaz üreteci",
+      "note": "black powder capsules per the design report"
     },
     {
       "id": "payload",

@@ -212,7 +212,8 @@
       "r": 40,
       "en": "Hot gas generator",
       "tr": "Sıcak gaz üreteci",
-      "note": "two hot gas generators on each avionics bulkhead per the poster; not found in the CAD file"
+      "note": "two hot gas generators on each avionics bulkhead per the poster; not found in the CAD file",
+      "cad": false
     },
     {
       "id": "avionics",
@@ -231,7 +232,8 @@
       "r": 40,
       "en": "Hot gas generator",
       "tr": "Sıcak gaz üreteci",
-      "note": "per the poster; not found in the CAD file"
+      "note": "per the poster; not found in the CAD file",
+      "cad": false
     },
     {
       "id": "payload",

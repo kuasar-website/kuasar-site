@@ -26,7 +26,8 @@ export function drawMotor(d, style) {
 
   let section = `<style>${style}</style>`;
   for (const p of d.parts) {
-    const cls = ` class="km-${p.kind}"`;
+    // a part the CAD file does not hold is an outline, never a filled shape
+    const cls = ` class="km-${p.cad === false ? "missing" : p.kind}"`;
     const shapes = [];
     if (p.poly) {
       for (const sign of [-1, 1]) shapes.push(`<path d="M${p.poly.map(([s, r]) => `${n(s)} ${n(sign * r)}`).join("L")}Z"${cls}/>`);
@@ -38,7 +39,7 @@ export function drawMotor(d, style) {
   }
   return {
     "rocket.svg": svg(d.view, behind + motor + front),
-    "motor.svg": svg(d.sectionView, motor),
+    "motor.svg": svg(d.motorView, motor),
     "cutaway.svg": svg(d.sectionView, section),
   };
 }

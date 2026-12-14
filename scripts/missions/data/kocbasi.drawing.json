@@ -250,7 +250,8 @@
           20
         ]
       ],
-      "note": "glass fibre, 90 mm, per the report; not a separate solid in the CAD"
+      "note": "glass fibre, 90 mm, per the report; not a separate solid in the CAD",
+      "cad": false
     },
     {
       "id": "pre-chamber",
@@ -282,7 +283,8 @@
           14
         ]
       ],
-      "note": "ring of 28 mm outer and 13 mm inner diameter, 6 mm long, per the report; not in the CAD"
+      "note": "ring of 28 mm outer and 13 mm inner diameter, 6 mm long, per the report; not in the CAD",
+      "cad": false
     },
     {
       "id": "grain",
@@ -491,10 +493,10 @@
     }
   ],
   "sectionView": [
-    -12,
-    -192,
-    238,
-    240
+    -10,
+    -64,
+    233,
+    112
   ],
   "stand": [
     {
@@ -638,5 +640,11 @@
         ]
       ]
     }
+  ],
+  "motorView": [
+    -12,
+    -192,
+    238,
+    240
   ]
 }

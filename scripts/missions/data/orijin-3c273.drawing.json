@@ -1,6 +1,6 @@
 {
   "id": "orijin-3c273",
-  "source": "SpaceportAssembly_omer.step; wrap artwork; ORIJIN-3C273 poster",
+  "source": "the Spaceport America Cup assembly STEP file; wrap artwork; ORIJIN-3C273 poster and design report",
   "tail": [
     {
       "fill": "#3a3540",
@@ -192,8 +192,8 @@
       "from": 1558,
       "to": 1618,
       "r": 40,
-      "en": "Ejection charges",
-      "tr": "Ayrılma kapsülleri"
+      "en": "Hot gas generator",
+      "tr": "Sıcak gaz üreteci"
     },
     {
       "id": "avionics",
@@ -210,8 +210,8 @@
       "from": 1910,
       "to": 1970,
       "r": 40,
-      "en": "Ejection charges",
-      "tr": "Ayrılma kapsülleri"
+      "en": "Hot gas generator",
+      "tr": "Sıcak gaz üreteci"
     },
     {
       "id": "payload",

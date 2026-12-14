@@ -181,6 +181,8 @@ function rocket(id) {
 
   // --- the cutaway
   const part = (p) => {
+    // a part the CAD file does not hold is an outline, never a filled shape
+    if (p.cad === false) return rect(p.from, p.to, -p.r, p.r, ` class="km-missing" rx="6"`);
     const rx = (f) => ` rx="${n(f)}"`;
     const cls = (c) => ` class="${c}"`;
     switch (p.kind) {

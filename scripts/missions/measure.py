@@ -61,9 +61,11 @@ def main(mesh_dir, mission):
     for i in np.unique(ids):
         v, s, r = body(i)
         half = (v[:, other].max(0) - v[:, other].min(0)) / 2
-        if (s.max() - s.min()) * half.max() < MIN_SIZE and mission != "kocbasi":
-            continue
         centre = (v[:, other].max(0) + v[:, other].min(0)) / 2 - np.array(cfg["centre"])
+        # rings, bulkheads and plates are thin but sit on the axis: keep them
+        disc = r.max() > 40 and np.abs(centre).max() < 1
+        if (s.max() - s.min()) * half.max() < MIN_SIZE and not disc and mission != "kocbasi":
+            continue
         bodies.append(
             dict(
                 id=int(i),
