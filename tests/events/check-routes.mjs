@@ -21,7 +21,7 @@ const cms = createServer((request, response) => {
   // The Project Platform single type (another build-time consumer) has nothing published here.
   if (url.pathname === '/api/project-platform') { response.writeHead(404, { 'Content-Type': 'application/json' }); response.end(JSON.stringify({ data: null, error: { status: 404, name: 'NotFoundError', message: 'Not Found', details: {} } })); return; }
   // Alumni (another build-time Strapi consumer) is empty in this fixture.
-  if (url.pathname === '/api/alumni') { response.setHeader('Content-Type', 'application/json'); response.end(JSON.stringify({ data: [], meta: { pagination: { page: Number(url.searchParams.get('pagination[page]')), pageCount: 0 } } })); return; }
+  if (url.pathname === '/api/alumni' || url.pathname === '/api/resources') { response.setHeader('Content-Type', 'application/json'); response.end(JSON.stringify({ data: [], meta: { pagination: { page: Number(url.searchParams.get('pagination[page]')), pageCount: 0 } } })); return; }
   const locale = url.searchParams.get('locale');
   const page = Number(url.searchParams.get('pagination[page]'));
   // Deliberately cap the server at 25; the adapter must follow pageCount.
