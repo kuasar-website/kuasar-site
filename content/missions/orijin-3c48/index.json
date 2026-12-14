@@ -7,5 +7,105 @@
   "patch": "/missions/orijin-3c48/patch.webp",
   "gallery": [],
   "links": [],
-  "team": []
+  "team": [],
+  "accent": "#c2343a",
+  "specs": {
+    "lengthMm": 2598,
+    "diameterMm": 129,
+    "motor": "Aerotech M1850W",
+    "finCount": 4,
+    "designLiftoffMassKg": 26.2,
+    "simApogeeM": 2846,
+    "simMaxSpeedMs": 231,
+    "simStabilityCal": 1.99
+  },
+  "drawing": {
+    "kind": "rocket",
+    "viewBox": [
+      -12,
+      -152.3,
+      2621.5,
+      304.6
+    ],
+    "sectionViewBox": [
+      -12,
+      -152.3,
+      2621.5,
+      304.6
+    ],
+    "parts": [
+      {
+        "id": "chute-b",
+        "at": 0.084,
+        "depth": 0.336,
+        "en": "Drogue parachute",
+        "tr": "Sürüklenme paraşütü",
+        "inCad": true
+      },
+      {
+        "id": "chute-a",
+        "at": 0.15,
+        "depth": 0.336,
+        "en": "Payload parachute",
+        "tr": "Görev yükü paraşütü",
+        "inCad": true
+      },
+      {
+        "id": "payload",
+        "at": 0.238,
+        "depth": 0.311,
+        "en": "Payload: Geiger counter",
+        "tr": "Görev yükü: Geiger sayacı",
+        "inCad": true
+      },
+      {
+        "id": "gas-upper",
+        "at": 0.303,
+        "depth": 0.369,
+        "en": "Hot gas generator",
+        "tr": "Sıcak gaz üreteci",
+        "inCad": true
+      },
+      {
+        "id": "avionics",
+        "at": 0.346,
+        "depth": 0.306,
+        "en": "Avionics bay",
+        "tr": "Aviyonik",
+        "inCad": true
+      },
+      {
+        "id": "gas-lower",
+        "at": 0.389,
+        "depth": 0.369,
+        "en": "Hot gas generator",
+        "tr": "Sıcak gaz üreteci",
+        "inCad": true
+      },
+      {
+        "id": "coupler",
+        "at": 0.481,
+        "depth": 0.298,
+        "en": "Integration body",
+        "tr": "Entegrasyon gövdesi",
+        "inCad": true
+      },
+      {
+        "id": "main-chute",
+        "at": 0.511,
+        "depth": 0.336,
+        "en": "Main parachute",
+        "tr": "Ana paraşüt",
+        "inCad": true
+      },
+      {
+        "id": "motor",
+        "at": 0.812,
+        "depth": 0.37,
+        "en": "Rocket motor",
+        "tr": "Roket motoru",
+        "inCad": true
+      }
+    ]
+  }
 }

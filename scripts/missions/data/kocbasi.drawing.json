@@ -1,7 +1,7 @@
 {
   "id": "kocbasi",
   "source": "KOCBASI_Hibrit_Roket_Motoru.step for the motor; the design report's section view (part names, bore sizes) and stand figures (frame 500 x 390 mm, motor axis 468 mm above the floor)",
-  "note": "Stations are millimetres from the oxidiser inlet along the motor's axis (CAD z + 76.2). The CAD holds the motor, its fittings and two pressure sensors. It has no test stand.",
+  "note": "Stations are millimetres from the oxidiser inlet along the motor's axis (CAD z + 76.2). The CAD holds the motor, its fittings and two pressure sensors. It has no test stand. Each part's \"mark\" is [station, radius]: the point its numbered marker on the page points at.",
   "length": 213.1,
   "view": [
     -165,
@@ -50,6 +50,10 @@
           3.6,
           8.5
         ]
+      ],
+      "mark": [
+        8,
+        10.1
       ]
     },
     {
@@ -112,6 +116,10 @@
           0,
           35
         ]
+      ],
+      "mark": [
+        45,
+        23
       ]
     },
     {
@@ -206,6 +214,10 @@
           -37.7,
           -25
         ]
+      ],
+      "mark": [
+        128,
+        25
       ]
     },
     {
@@ -235,6 +247,10 @@
           15,
           23
         ]
+      ],
+      "mark": [
+        83,
+        22
       ]
     },
     {
@@ -251,7 +267,11 @@
         ]
       ],
       "note": "glass fibre, 90 mm, per the report; not a separate solid in the CAD",
-      "cad": false
+      "cad": false,
+      "mark": [
+        140,
+        20
+      ]
     },
     {
       "id": "pre-chamber",
@@ -268,6 +288,10 @@
           17,
           19
         ]
+      ],
+      "mark": [
+        87,
+        19
       ]
     },
     {
@@ -284,7 +308,11 @@
         ]
       ],
       "note": "ring of 28 mm outer and 13 mm inner diameter, 6 mm long, per the report; not in the CAD",
-      "cad": false
+      "cad": false,
+      "mark": [
+        93,
+        14
+      ]
     },
     {
       "id": "grain",
@@ -301,6 +329,10 @@
           7.6,
           19
         ]
+      ],
+      "mark": [
+        112,
+        19
       ]
     },
     {
@@ -318,6 +350,10 @@
           17,
           19
         ]
+      ],
+      "mark": [
+        167,
+        19
       ]
     },
     {
@@ -353,6 +389,10 @@
           174.2,
           19
         ]
+      ],
+      "mark": [
+        195,
+        22
       ]
     },
     {
@@ -411,6 +451,10 @@
           0,
           25
         ]
+      ],
+      "mark": [
+        206,
+        25
       ]
     },
     {
@@ -450,6 +494,10 @@
           -182.6,
           -116
         ]
+      ],
+      "mark": [
+        94.8,
+        50
       ]
     },
     {
@@ -489,6 +537,10 @@
           -182.6,
           -116
         ]
+      ],
+      "mark": [
+        161.2,
+        50
       ]
     }
   ],

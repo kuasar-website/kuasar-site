@@ -146,8 +146,7 @@
       "r": 39.7,
       "nozzle": 27,
       "bodies": [
-        55,
-        49
+        55
       ],
       "en": "Rocket motor",
       "tr": "Roket motoru",
@@ -252,7 +251,9 @@
       "to": 2086.5,
       "r": 57.5,
       "bodies": [
-        168
+        58,
+        168,
+        59
       ],
       "en": "Payload: Geiger counter",
       "tr": "Görev yükü: Geiger sayacı"

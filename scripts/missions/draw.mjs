@@ -202,7 +202,7 @@ function rocket(id) {
           : rect(p.from, p.to, -p.r, p.r, cls("km-structure"));
       case "sleeve": {
         if (p.taper) {
-          const a = X(p.from), b = X(p.to);
+          const a = X(p.from), b = X(p.taperTo ?? p.to);
           return `<path d="M${n(a)} ${n(-p.taper)}L${n(b)} ${n(-p.r)}M${n(a)} ${n(p.taper)}L${n(b)} ${n(p.r)}" class="km-line"/>`;
         }
         return rect(p.from, p.to, -p.r, -p.r + 3.5, cls("km-sleeve")) + rect(p.from, p.to, p.r - 3.5, p.r, cls("km-sleeve"));
@@ -261,8 +261,29 @@ function rocket(id) {
     if (ids.has(p.id)) throw new Error(`${id}: part id ${p.id} used twice`);
     ids.add(p.id);
     if (p.from < 0 || p.to > L || p.from >= p.to) throw new Error(`${id}: part ${p.id} is outside 0..${L}`);
+    // a part that names its CAD bodies must sit where the measurement puts them
+    if (p.bodies) {
+      const found = p.bodies.map((b) => m.bodies.find((q) => q.id === b));
+      if (found.includes(undefined)) throw new Error(`${id}: part ${p.id} names a body that is not in the measured file`);
+      const from = Math.min(...found.map((q) => q.from));
+      const to = Math.max(...found.map((q) => q.to));
+      if (Math.abs(from - p.from) > 2 || Math.abs(to - p.to) > 2)
+        throw new Error(`${id}: part ${p.id} is drawn at ${p.from}..${p.to} but measures ${from}..${to}`);
+    }
   }
-  return { "rocket.svg": outside, "cutaway.svg": cutaway };
+  // what the mission page needs to place a numbered marker on each part
+  const [vx, vy, vw, vh] = viewBox.split(" ").map(Number);
+  const round = (v) => Math.round(v * 1000) / 1000;
+  const page = {
+    kind: "rocket",
+    viewBox: viewBox.split(" ").map(Number),
+    sectionViewBox: viewBox.split(" ").map(Number),
+    parts: d.parts
+      .filter((p) => p.kind !== "structure")
+      .map((p) => ({ id: p.id, at: round((X((p.from + p.to) / 2) - vx) / vw), depth: round((-p.r - vy) / vh), en: p.en, tr: p.tr, inCad: p.cad !== false && p.kind !== "missing" }))
+      .sort((a, b) => a.at - b.at),
+  };
+  return { files: { "rocket.svg": outside, "cutaway.svg": cutaway }, page };
 }
 
 const out = {
@@ -271,7 +292,11 @@ const out = {
   "orijin-3c48": rocket("orijin-3c48"),
   kocbasi: drawMotor(read("kocbasi.drawing.json"), CUTAWAY_STYLE),
 };
-for (const [id, files] of Object.entries(out)) {
+for (const [id, { files, page }] of Object.entries(out)) {
+  // index.json's "drawing" field is written here, never by hand (design/content-model.md)
+  const indexPath = join(root, "content/missions", id, "index.json");
+  const index = JSON.parse(readFileSync(indexPath, "utf8"));
+  writeFileSync(indexPath, `${JSON.stringify({ ...index, drawing: page }, null, 2)}\n`);
   const dir = join(root, "apps/web/public/missions", id);
   mkdirSync(dir, { recursive: true });
   for (const [name, svg] of Object.entries(files)) {

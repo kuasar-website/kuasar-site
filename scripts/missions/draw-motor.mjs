@@ -37,9 +37,22 @@ export function drawMotor(d, style) {
     for (const b of p.boxes ?? []) shapes.push(box(b, cls));
     section += `<g id="kocbasi-part-${p.id}" data-part="${p.id}" class="km-part">${shapes.join("")}</g>`;
   }
+  const [vx, vy, vw, vh] = d.sectionView;
+  const round = (v) => Math.round(v * 1000) / 1000;
+  const page = {
+    kind: "motor",
+    viewBox: d.view,
+    sectionViewBox: d.sectionView,
+    parts: d.parts
+      .map((p) => ({ id: p.id, at: round((p.mark[0] - vx) / vw), depth: round((-p.mark[1] - vy) / vh), en: p.en, tr: p.tr, inCad: p.cad !== false }))
+      .sort((a, b) => a.at - b.at),
+  };
   return {
-    "rocket.svg": svg(d.view, behind + motor + front),
-    "motor.svg": svg(d.motorView, motor),
-    "cutaway.svg": svg(d.sectionView, section),
+    files: {
+      "rocket.svg": svg(d.view, behind + motor + front),
+      "motor.svg": svg(d.motorView, motor),
+      "cutaway.svg": svg(d.sectionView, section),
+    },
+    page,
   };
 }

@@ -134,14 +134,15 @@
       "id": "boat-tail",
       "kind": "sleeve",
       "from": 26,
-      "to": 156,
+      "to": 176,
       "r": 60,
       "taper": 41,
       "bodies": [
         79
       ],
       "en": "Boat tail",
-      "tr": "Kuyruk konisi"
+      "tr": "Kuyruk konisi",
+      "taperTo": 156
     },
     {
       "id": "ring-1",
@@ -219,8 +220,8 @@
       "from": 1991,
       "to": 2299,
       "r": 60,
-      "en": "Payload: reaction wheel (not in the CAD file)",
-      "tr": "Görev yükü: tepki çarkı (CAD dosyasında yok)"
+      "en": "Payload: reaction wheel",
+      "tr": "Görev yükü: tepki çarkı"
     },
     {
       "id": "chute-a",

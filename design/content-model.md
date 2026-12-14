@@ -81,6 +81,21 @@ review rather than in a CMS.
 | `gallery` | image path[] | F | Photographs. **Not in git**: they go through the media host, like every other photograph |
 | `links` | `{label, url}[]` | F | Flight reports, videos, papers |
 | `team` | `{name, role}[]` | F | Roles are short labels, not prose |
+| `accent` | hex colour? | F | The mission's own colour, from its wrap or its mark: `#a8a05a`. Used for lines and markers on its page, never for text |
+| `specs` | object? | F | The facts ledger. Known keys only, each optional: `lengthMm`, `diameterMm`, `motor`, `noseProfile`, `finCount`, `designLiftoffMassKg`, `simApogeeM`, `simMaxSpeedMs`, `simStabilityCal`, `designThrustN`, `designBurnTimeS`, `designChamberPressureBar`, `designTotalImpulseNs`. A `sim` or `design` value is labelled as such on the page. **A fact that is not known is left out, never guessed**; a flight result goes in `apogeeMetres` |
+| `drawing` | object? | F | **Written by `node scripts/missions/draw.mjs`, never by hand.** The drawing's proportions and its labelled parts (`id`, `at`, `depth`, `en`, `tr`, `inCad`), so the page can put a numbered marker on each part. Edit `scripts/missions/data/<id>.drawing.json` and run the script |
+
+A mission's drawings are site artwork, generated into `apps/web/public/missions/<id>/`:
+`rocket.svg` (the outside, in its wrap) and `cutaway.svg` (the internal parts as groups with
+`data-part`). The numbers come from the team's CAD through `scripts/missions/measure.py`;
+the CAD itself is not in the repository. A mission without a `drawing` gets the same page
+without the two drawings.
+
+The one section that is a mission's own (ADR 0007) is text in
+`apps/web/components/missions/unique.ts`, keyed by mission id, in both languages. A mission
+without an entry there gets the shared page.
+
+The `team` field is validated but not shown: the mission pages name no person.
 
 `en.mdx` / `tr.mdx` frontmatter: `slug` (L), `name` (L), `summary` (L, one or two
 sentences for the card). Body: objective, technical summary, and results as prose.

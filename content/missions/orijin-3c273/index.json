@@ -7,5 +7,113 @@
   "patch": "/missions/orijin-3c273/patch.webp",
   "gallery": [],
   "links": [],
-  "team": []
+  "team": [],
+  "accent": "#bb86e6",
+  "specs": {
+    "lengthMm": 2884,
+    "diameterMm": 136,
+    "motor": "AeroTech M1850W",
+    "noseProfile": "LV-Haack",
+    "finCount": 4,
+    "simApogeeM": 3365,
+    "simMaxSpeedMs": 267,
+    "simStabilityCal": 2.14
+  },
+  "drawing": {
+    "kind": "rocket",
+    "viewBox": [
+      -12,
+      -195,
+      2907.7,
+      390
+    ],
+    "sectionViewBox": [
+      -12,
+      -195,
+      2907.7,
+      390
+    ],
+    "parts": [
+      {
+        "id": "chute-b",
+        "at": 0.116,
+        "depth": 0.362,
+        "en": "Drogue parachute",
+        "tr": "Sürüklenme paraşütü",
+        "inCad": true
+      },
+      {
+        "id": "chute-a",
+        "at": 0.168,
+        "depth": 0.362,
+        "en": "Payload parachute",
+        "tr": "Görev yükü paraşütü",
+        "inCad": true
+      },
+      {
+        "id": "payload",
+        "at": 0.258,
+        "depth": 0.346,
+        "en": "Payload: reaction wheel",
+        "tr": "Görev yükü: tepki çarkı",
+        "inCad": false
+      },
+      {
+        "id": "gas-upper",
+        "at": 0.329,
+        "depth": 0.397,
+        "en": "Hot gas generator",
+        "tr": "Sıcak gaz üreteci",
+        "inCad": true
+      },
+      {
+        "id": "avionics",
+        "at": 0.389,
+        "depth": 0.341,
+        "en": "Avionics bay",
+        "tr": "Aviyonik",
+        "inCad": true
+      },
+      {
+        "id": "gas-lower",
+        "at": 0.45,
+        "depth": 0.397,
+        "en": "Hot gas generator",
+        "tr": "Sıcak gaz üreteci",
+        "inCad": true
+      },
+      {
+        "id": "main-chute",
+        "at": 0.552,
+        "depth": 0.362,
+        "en": "Main parachute",
+        "tr": "Ana paraşüt",
+        "inCad": true
+      },
+      {
+        "id": "coupler",
+        "at": 0.571,
+        "depth": 0.333,
+        "en": "Integration body",
+        "tr": "Entegrasyon gövdesi",
+        "inCad": true
+      },
+      {
+        "id": "motor",
+        "at": 0.828,
+        "depth": 0.398,
+        "en": "Rocket motor",
+        "tr": "Roket motoru",
+        "inCad": true
+      },
+      {
+        "id": "boat-tail",
+        "at": 0.961,
+        "depth": 0.346,
+        "en": "Boat tail",
+        "tr": "Kuyruk konisi",
+        "inCad": true
+      }
+    ]
+  }
 }
