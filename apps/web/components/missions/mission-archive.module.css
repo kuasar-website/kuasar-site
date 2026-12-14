@@ -189,6 +189,11 @@
   visibility: visible;
 }
 
+/* Unlit until the script lights it, so it cannot show for a frame before then. */
+.scene[data-scene="on"] .flame {
+  transform: scaleX(0);
+}
+
 .scene[data-scene="on"] .labels li {
   opacity: 0;
 }
