@@ -336,6 +336,22 @@ Order of work, one pull request each:
 4. Headline text choreography, at most three headlines.
 5. The Lenis trial, with a recording with and without it.
 
+## Timeline, 2026-12-14
+
+- **Content and the plain page are done** on `redesign/timeline-content`, waiting for
+  review. Seven entries are in `content/timeline/`, taken from the all-missions poster and
+  the missions already on the site. The page at `/en/timeline` and `/tr/zaman-cizelgesi`
+  is live for the first time, and the home page's Timeline section now renders.
+- **The team was founded in 2022 and first competed in 2024** (TEKNOFEST, ORIJIN-3C48).
+  There was no competition in 2023; where this file or `DIRECTION.md` says otherwise, it
+  is wrong.
+- **Only the Galactic Summit date is on record to the day.** The other six sort by a
+  guessed day inside the right year or season, and the page prints the year only. The
+  list of guesses is in the pull request.
+- With the strip rendering on home, a horizontal wheel inside it scrolls the strip and a
+  vertical wheel scrolls the page while Lenis runs (checked by script at 1440 px).
+- Next: the scroll sequence, in `apps/web/app/[locale]/(timeline)/_signature/`.
+
 ## Left over from the triage
 
 - Pull requests 55, 56 and 43 are merged.
