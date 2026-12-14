@@ -375,13 +375,14 @@
   text-transform: uppercase;
 }
 
-/* The Koçbaşı mark, drawn from its shape so it can take any single colour. */
-.koc-mark {
+/* The KUASAR mark, drawn from its shape so it can take any single colour. Below about
+   6rem wide the drawing's nozzle and plume close up into a blot. */
+.footer-mark {
   flex: none;
-  inline-size: 2.5rem;
-  block-size: 3rem;
+  inline-size: 6rem;
+  block-size: 3.75rem;
   background: var(--color-ink-muted);
-  mask: url("/brand/kocbasi-mark.webp") center / contain no-repeat;
+  mask: url("/brand/kuasar-mark.webp") center / contain no-repeat;
 }
 
 .skip-link:focus-visible,

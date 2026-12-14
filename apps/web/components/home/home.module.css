@@ -494,6 +494,17 @@
     grid-column: 3;
   }
 
+  /* The pinned patch scene (components/home/patch-scene) holds the whole list on
+     screen, so a row's height comes from the window: --row is one row's share of
+     82% of it. In a tall window the patch and the padding stay at their full size. */
+  .rows {
+    --row: calc(82svh / var(--rows, 4));
+  }
+
+  .row {
+    padding-block: clamp(1rem, var(--row) * 0.08, 1.75rem);
+  }
+
   .facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -525,13 +536,7 @@
 
 @media (width >= 64rem) {
   /* One set of columns for the whole list, so the facts line up from row to row. */
-
-  /* The pinned patch scene (components/home/patch-scene) holds the whole list on
-     screen, so a row's height comes from the window: --row is one row's share of
-     82% of it. In a tall window the patch and the padding stay at their full size. */
   .rows {
-    --row: calc(82svh / var(--rows, 3));
-
     display: grid;
     grid-template-columns:
       clamp(5.5rem, var(--row) * 0.7, 11rem) max-content minmax(0, 1fr)

@@ -74,8 +74,8 @@ review rather than in a CMS.
 | `year` | number | F | |
 | `type` | enum | F | `competition` \| `research` \| `test` |
 | `competition` | string? | F | e.g. TEKNOFEST, Spaceport America Cup |
-| `status` | enum | F | `planned` \| `active` \| `flown` \| `retired` |
-| `launchDate` | ISO date? | F | Ships raw; any "upcoming" styling is client-derived |
+| `status` | enum | F | `planned` \| `active` \| `flown` \| `retired`  `flown` reads "Launched" on the page. A motor that is tested on a stand is never `flown`; it stays `active` until the mission ends. A `planned` or `active` mission shows a launch date or an apogee only once it has one |
+| `launchDate` | ISO date or month? | F | `2025-06-21`, or `2025-06` when the day is not on record. Ships raw; any "upcoming" styling is client-derived |
 | `apogeeMetres` | number? | F | Null until confirmed. Never guess this field |
 | `patch` | image path | F | The mission patch. **Site artwork, committed in git** at `apps/web/public/missions/<id>/patch.webp`. Clicking it opens the detail page |
 | `gallery` | image path[] | F | Photographs. **Not in git**: they go through the media host, like every other photograph |
@@ -368,10 +368,11 @@ single type) and the projects (a collection). OpenSpec:
 `openspec/changes/archive/2026-10-17-project-platform-cms/` (the types) and
 `openspec/changes/project-platform-page/` (the page).
 
-**The Mission boundary.** KUASAR's rocket Missions stay in git as Missions (the storage rule
-above). A rocket Mission is **never** also entered as a Platform Project, and the Project
-Platform does not replace the Missions archive. If a project is a KUASAR rocket flight, it is
-a Mission.
+**The Mission boundary.** KUASAR's Missions stay in git as Missions (the storage rule
+above). A Mission is **never** also entered as a Platform Project, and the Project Platform
+does not replace the Missions archive. **A rocket or a motor that goes to a competition is a
+Mission**, whether or not it flies: Koçbaşı, the hybrid rocket motor that is fired on a test
+stand, is a Mission.
 
 **The page is `/en/projects` and `/tr/projeler`**, titled Project Platform / Proje
 Platformu (`apps/web/components/project-platform/`). It reads both types published-only, so

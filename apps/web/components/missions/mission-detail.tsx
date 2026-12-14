@@ -6,7 +6,7 @@ import { MISSION_COPY } from "./content";
 import { parseMissionBody } from "./markdown";
 import { MissionFacts } from "./mission-facts";
 import { MissionProse } from "./mission-prose";
-import { archivePath, requiresSansHeading, type MissionView } from "./model";
+import { archivePath, type MissionView } from "./model";
 import styles from "./missions.module.css";
 
 export function MissionDetail({ mission }: { readonly mission: MissionView }) {
@@ -36,13 +36,7 @@ export function MissionDetail({ mission }: { readonly mission: MissionView }) {
       <header className={styles["detail-hero"]}>
         <div className={styles["detail-copy"]}>
           <p className={styles.eyebrow}>{copy.detailEyebrow}</p>
-          <h1
-            className={
-              requiresSansHeading(mission.name) ? styles["heading-sans"] : undefined
-            }
-          >
-            {mission.name}
-          </h1>
+          <h1>{mission.name}</h1>
           <p className={styles.introduction}>{mission.summary}</p>
         </div>
         <div className={styles["detail-patch"]}>
