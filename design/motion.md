@@ -125,7 +125,18 @@ section size, 450ms reads as a twitch.
   own line, tied to scroll position (`components/ui/section.module.css`). It is part of
   the same one reveal, not a second one, and exists only where the browser has scroll
   timelines; elsewhere the headline is simply there.
-- **At most one light parallax per page** (a photograph or a patch).
+- **Inside a section the pieces arrive in order** on the home page: rules draw from the
+  left, then text, rows and cards rise, and a mission patch turns and settles into its row
+  (`components/home/home.module.css`). Each piece is tied to its own scroll position, so
+  it is still one reveal per piece and nothing plays off screen. It exists only where the
+  browser has scroll timelines; elsewhere the section's single reveal is all there is.
+- **At most one light parallax per page** (a photograph or a patch). On the home page it is
+  the hero: as it is scrolled away the picture dims and falls behind and the text leaves a
+  little more slowly (`components/hero/hero.module.css`).
+- **One ambient loop, site-wide**: a second, fainter layer of stars drifts over the static
+  starfield, one tile per `--duration-drift` (`components/shell/site-shell.module.css`).
+  Only at 48rem and wider, never under reduced motion. It is the only animation on the
+  site that loops without being asked, and there is not to be a second one.
 - **CSS only**: a scroll-driven animation where the browser has it, an
   `IntersectionObserver` fallback where it does not. No library.
 - A page is complete with every reveal switched off. Under reduced motion the section is
@@ -140,7 +151,7 @@ defect, not a variation.
 | --- | --- | --- |
 | **Primary CTA** | Explore Missions, Join KUASAR, Register | Fill lightens to `--color-cta-hover` |
 | **Secondary, outline** | Discover Galactic Summit | Border brightens |
-| **Text link with arrow** | Learn more → | Arrow shifts ~2px |
+| **Text link with arrow** | Learn more → | The underline sweeps in from the left at full strength; the arrow shifts ~4px |
 
 Hover stays minimal: arrow shift, slight scale, or border change. Nothing else.
 
@@ -197,7 +208,7 @@ allowed zone follows:
 | Route | Sequence | Technique | Library | State |
 | --- | --- | --- | --- | --- |
 | `/[locale]` (home) | A black hole becomes a quasar | One hand-written fragment shader on a `<canvas>` | **None** | Built |
-| `/[locale]` (home) | The mission patches arrive and settle into their row as the section is reached | Scroll-linked, one pin | GSAP + ScrollTrigger | Planned |
+| `/[locale]` (home) | The mission patches arrive and settle into their row as the section is reached | Scroll-linked, one pin (`components/home/patch-scene`) | GSAP + ScrollTrigger + SplitText | Built, with the letter-level headlines. 51.1 KB deferred, measured 2026-12-13 |
 | `/[locale]/missions` (`/gorevler`) | A rocket assembles as the page scrolls, ignites and leaves | Inline SVG, scroll-linked | GSAP + ScrollTrigger | Planned |
 | `/[locale]/timeline` (`/zaman-cizelgesi`) | Vertical scroll moves the timeline sideways | Scroll-linked pin | GSAP + ScrollTrigger | Planned |
 
@@ -214,7 +225,10 @@ hero, and no more.
 **Text choreography.** On a route that already loads GSAP, it may also animate headline text
 (SplitText). At most three headlines per page. The headline is server-rendered plain text,
 readable before the library arrives, and stays one string to a screen reader. A route may
-not load GSAP for text alone.
+not load GSAP for text alone. On the home page the headline of the mission section, and of
+any section marked `data-split-headline`, arrives letter by letter in place of the CSS word
+reveal; the code is in `components/home/patch-scene` and runs only when the patch scene
+does.
 
 **What may import what:**
 
@@ -228,16 +242,19 @@ not load GSAP for text alone.
 - Never call GSAP during server rendering.
 - GSAP never drives a section reveal or a hover, on any route.
 
-**Lenis is a trial** ([ADR 0008](../docs/adr/0008-motion-library-scope.md)). Smooth
+**Lenis was a trial, and is kept** ([ADR 0008](../docs/adr/0008-motion-library-scope.md)). Smooth
 scrolling, under these limits:
 
-- Only on routes that load GSAP, after GSAP has loaded. It counts toward the deferred limit.
+- Only on routes that load GSAP. It starts with the page, as deferred code, and counts
+  toward the deferred limit.
 - Only for a mouse or trackpad (`pointer: fine`). Touch scrolling stays native.
 - Not created at all under reduced motion.
 - Anchor links, the keyboard and "find in page" behave as they do without it.
 - One module, one call site, so removing it is deleting that module.
-- **Not yet built, and not yet decided.** The owner keeps or removes it at the redesign's
-  closing pass; the result is recorded here. If nobody decides, it is removed.
+- **Kept.** Tried on the home page on 2026-12-13
+  (`components/home/patch-scene/smooth-scroll.ts`, 6.2 KB deferred) and the owner decided
+  the same day to keep it. On a trackpad its effect is small, because the system already
+  smooths scrolling; it shows most with a wheel mouse. Other routes do not have it.
 
 Note the IA consequence first recorded in [ADR 0003](../docs/adr/0003-motion-stack.md): the
 Timeline has its own route, so it moves from "sections with no detail page" into the
@@ -253,7 +270,7 @@ disagree, the JSON is right and this file needs updating.
 
 | Route | First-load JS (gzipped) | Deferred animation chunk |
 | --- | --- | --- |
-| `/[locale]` (home) | **≤ 160 KB** | ≤ 45 KB |
+| `/[locale]` (home) | **≤ 160 KB** | ≤ 60 KB (measured 57.3 KB with the Lenis trial, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
 | Missions | ≤ 175 KB | ≤ 50 KB |
 | Timeline | ≤ 175 KB | ≤ 50 KB |
 | Every other route | ≤ 175 KB | **0 KB** |
@@ -288,9 +305,13 @@ Two things make these numbers work:
   was imported statically that should not have been.
 - **The deferred numbers are measured, not estimated**
   ([ADR 0006](../docs/adr/0006-motion-and-budgets.md)):
-  - **Home, 45 KB.** The hero's engine is **3.9 KB** gzipped and uses no library, so the
-    original limit stands with room to spare. First-load JavaScript with the hero's
-    launcher on the page measured 138.9 KB against the 160 KB limit.
+  - **Home, 60 KB.** The hero's engine is **3.9 KB** gzipped and uses no library. With the
+    mission-patch scene the route's deferred chunks measured **47.8 KB** on 2026-12-13
+    (GSAP core, ScrollTrigger, the hero engine and the scene's own code), rounded up to
+    50 KB as ADR 0008 sets out; it was 45 KB before a sequence existed. SplitText, for the
+    headlines, added 3.3 KB the same day (51.1 KB) and the Lenis trial 6.2 KB: **57.3 KB**,
+    rounded up to 60 KB. If Lenis is ever removed the limit goes back to 55 KB. First-load
+    JavaScript measured 145.8 KB against the 160 KB limit.
   - **Missions and Timeline, 50 KB.** Pull request #37 measured the timeline's bundle at
     46.1 KB: GSAP core is 26.9 KB and ScrollTrigger 17.1 KB, which is 44.0 KB before a line
     of our own code. The earlier 45 KB figure was an estimate made before anything was
@@ -302,7 +323,7 @@ Two things make these numbers work:
   deferred animation code, rounded up to the next 5 KB, set in the pull request that builds
   the sequence. A route without a sequence stays at 0. GSAP core, ScrollTrigger and the
   hero's shader are 47.9 KB together, so the home limit rises above 45 KB when its GSAP
-  sequence is built. SplitText and Lenis have not been measured in this project.
+  sequence is built. SplitText measured 3.3 KB and Lenis 6.2 KB on the home route.
 
 **three.js is not used, and the reason is that nothing needs it.** The earlier version of
 this document expected the hero to need GSAP or three.js and noted that three.js, at about
@@ -424,8 +445,10 @@ An animation that cannot answer all three is not finished.
 # What CI checks, and what it cannot
 
 [ADR 0004](../docs/adr/0004-verification.md), as amended by
-[ADR 0006](../docs/adr/0006-motion-and-budgets.md), enforces: the import-graph rule (no
-animation library outside the Missions and Timeline routes), per-route first-load JS,
+[ADR 0006](../docs/adr/0006-motion-and-budgets.md) and
+[ADR 0008](../docs/adr/0008-motion-library-scope.md), enforces: the import-graph rule (no
+animation library outside the folder of a designed sequence: the home page's patch scene
+and the Missions and Timeline routes), per-route first-load JS,
 reduced-motion paths exist, GSAP cleanup on unmount, no animation of a property outside the
 allowed list, durations reference tokens, and motion determinism as computed-value
 assertions at fixed timeline progress.

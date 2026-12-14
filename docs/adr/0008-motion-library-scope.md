@@ -89,8 +89,12 @@ enough and the lint rule already accepts it.
 
 0006 banned Lenis. It may now be tried, under these limits:
 
-- **Only on routes that load GSAP**, and only after GSAP has loaded. It is deferred code and
-  counts toward that route's deferred limit.
+- **Only on routes that load GSAP.** It starts with the page, as deferred code, and counts
+  toward that route's deferred limit. *Edited in place on 2026-12-13 with the owner's
+  approval: this limit first read "and only after GSAP has loaded". Built that way, the
+  scroll feel changed part of the way down the home page, where GSAP arrives, and the
+  change was noticeable. The download is the same size either way; it now also reaches a
+  desktop visitor who leaves before the sequence.*
 - **Only for a mouse or trackpad** (`pointer: fine`). Touch scrolling stays native.
 - **Never under reduced motion.** Lenis is not created at all, which is stricter than its
   own default of running with smoothing off.

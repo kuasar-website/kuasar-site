@@ -349,6 +349,7 @@ about right." Built-in CSS easings are too weak for anything deliberate.
   /* Narrative tier. L1 and L2 only — never on a component. */
   --duration-reveal:    600ms; /* section reveal — L2 default */
   --duration-narrative: 800ms; /* signature sequence beats */
+  --duration-drift:     300s;  /* one loop of the ambient starfield drift. Nothing else */
 
   --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);   /* entering AND exiting. The default */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* moving between two on-screen states */

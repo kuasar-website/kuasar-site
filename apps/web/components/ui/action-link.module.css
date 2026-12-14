@@ -48,6 +48,7 @@
 }
 
 .text {
+  position: relative;
   border-block-end-color: color-mix(in oklch, var(--color-ink) 40%, transparent);
   border-radius: 0;
   color: var(--color-ink);
@@ -55,6 +56,19 @@
   min-block-size: 0;
   padding-block: calc(var(--spacing) * 1.5);
   padding-inline: 0;
+}
+
+/* On hover a full-strength underline sweeps in over the faint one. */
+.text::after {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  block-size: 1px;
+  content: "";
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .arrow {
@@ -80,18 +94,19 @@
     border-color: var(--color-ink);
   }
 
-  .text:hover {
-    border-block-end-color: var(--color-ink);
+  .text:hover::after {
+    transform: scaleX(1);
   }
 
   .text:hover .arrow {
-    transform: translateX(calc(var(--spacing) / 2));
+    transform: translateX(var(--spacing));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .primary,
   .secondary,
+  .text::after,
   .arrow {
     transition: none;
   }

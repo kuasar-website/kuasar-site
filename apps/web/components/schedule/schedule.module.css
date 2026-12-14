@@ -1,12 +1,57 @@
-/* Schedule — tokens only (design/tokens.md). No animation: design.md D10. */
+/* Schedule (docs/redesign/DIRECTION.md): the month grid with its event-type key at the
+   right, and the agenda as hairline rows. Tokens only (design/tokens.md). Nothing here
+   moves: month and state changes are instant, and tests/schedule asserts it. Orange is
+   used for the date of a live or upcoming event, and nowhere else. */
+
+.head,
+.schedule {
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
+  margin-inline: auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── Page head (components/schedule/page.tsx) ───────────────────────────── */
+
+.head {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: var(--space-section-tight) 0;
+}
+
+.kicker,
+.key-label {
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.h1,
+.caption,
+.month-heading {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.h1 {
+  font-size: clamp(3.25rem, 12vw, 8.5rem);
+}
+
+/* ── The schedule ───────────────────────────────────────────────────────── */
 
 .schedule {
   display: grid;
   gap: calc(var(--spacing) * 10);
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-  padding-block: calc(var(--spacing) * 6) var(--space-section-tight);
-  padding-inline: calc(var(--spacing) * 6);
+  padding-block: calc(var(--spacing) * 6) var(--space-section);
 }
 
 .note {
@@ -15,37 +60,36 @@
 }
 
 .empty {
+  border-block-start: 1px solid var(--color-border);
   color: var(--color-ink-body);
   font-size: var(--text-lg);
+  padding-block-start: calc(var(--spacing) * 6);
 }
+
+/* ── Agenda: one hairline row per event ─────────────────────────────────── */
 
 .month {
   display: grid;
-  gap: calc(var(--spacing) * 6);
+  gap: calc(var(--spacing) * 8);
+  padding-block-start: calc(var(--spacing) * 6);
 }
 
 .month-heading {
-  color: var(--color-ink);
-  font-size: var(--text-2xl);
-  font-weight: 650;
+  font-size: clamp(2.25rem, 6vw, 4rem);
 }
 
 .agenda {
   display: grid;
-  gap: calc(var(--spacing) * 6);
   list-style: none;
   margin: 0;
-  max-inline-size: var(--container-prose);
   padding: 0;
 }
 
 .event {
   border-block-start: 1px solid var(--color-border);
-  border-inline-start: 3px solid var(--color-border-strong);
   display: grid;
   gap: calc(var(--spacing) * 2);
-  padding-block: calc(var(--spacing) * 5) calc(var(--spacing) * 2);
-  padding-inline-start: calc(var(--spacing) * 4);
+  padding-block: calc(var(--spacing) * 6);
 }
 
 .event:focus-visible {
@@ -53,36 +97,31 @@
   outline-offset: 3px;
 }
 
-.event[data-type="talk"] { border-inline-start-color: var(--color-event-talk); }
-.type[data-type="talk"] { border-color: var(--color-event-talk); }
-
-.event[data-type="screening"] { border-inline-start-color: var(--color-event-screening); }
-.type[data-type="screening"] { border-color: var(--color-event-screening); }
-
-.event[data-type="summit"] { border-inline-start-color: var(--color-event-summit); }
-.type[data-type="summit"] { border-color: var(--color-event-summit); }
-
-.event[data-type="workshop"] { border-inline-start-color: var(--color-event-workshop); }
-.type[data-type="workshop"] { border-color: var(--color-event-workshop); }
-
-.event[data-type="other"] { border-inline-start-color: var(--color-event-other); }
-.type[data-type="other"] { border-color: var(--color-event-other); }
-
 .meta {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
+  gap: calc(var(--spacing) * 3);
+}
+
+/* The type: a dot in its colour, then its name. The colour never stands alone. */
+.type {
+  align-items: center;
+  color: var(--color-ink-body);
+  display: inline-flex;
+  font-size: var(--text-sm);
+  font-weight: 600;
   gap: calc(var(--spacing) * 2);
 }
 
-.type {
-  border: 1px solid;
+.type::before,
+.chip::before {
+  background-color: var(--dot, var(--color-border-strong));
+  block-size: calc(var(--spacing) * 2);
   border-radius: 999px;
-  color: var(--color-ink-body);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  padding-block: calc(var(--spacing) / 2);
-  padding-inline: calc(var(--spacing) * 2);
+  content: "";
+  flex-shrink: 0;
+  inline-size: calc(var(--spacing) * 2);
 }
 
 .live {
@@ -98,26 +137,55 @@
 .title {
   color: var(--color-ink);
   font-size: var(--text-xl);
-  font-weight: 650;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .when {
   color: var(--color-ink-body);
   font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Client-derived state only; the server never emits data-time-state. */
+/* Client-derived state only; the server never emits data-time-state, so the neutral
+   row above is what a visitor without scripts keeps. */
 .event[data-time-state="live"] .when { color: var(--color-state-live); }
 .event[data-time-state="upcoming"] .when { color: var(--color-state-upcoming); }
+.event[data-time-state="past"] .title { color: var(--color-ink-body); }
 .event[data-time-state="past"] .when { color: var(--color-state-past); }
 
 .location,
 .description {
   color: var(--color-ink-body);
+  max-inline-size: var(--container-prose);
 }
 
 .location {
   font-size: var(--text-sm);
+}
+
+@media (width >= 48rem) {
+  .event {
+    column-gap: calc(var(--spacing) * 10);
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+
+  .event > * {
+    grid-column: 2;
+  }
+
+  .event > .meta {
+    grid-area: 1 / 1;
+  }
+
+  .event > .when {
+    align-self: start;
+    grid-area: 2 / 1 / span 4;
+  }
+
+  .title {
+    font-size: var(--text-2xl);
+  }
 }
 
 .sr-only {
@@ -130,19 +198,19 @@
   white-space: nowrap;
 }
 
-/* --- Client enhancement: month grid (after mount only) --- */
+/* ── Client enhancement: the month grid (after mount only) ──────────────── */
 
 .grid-slot {
   display: grid;
-  gap: calc(var(--spacing) * 5);
+  gap: calc(var(--spacing) * 6);
   min-inline-size: 0;
 }
 
 /* Reserve the grid's space only when scripts run, so a no-JS visitor never
-   sees an empty box (design.md D1). */
+   sees an empty box. The heights are those of a five-week month. */
 @media (scripting: enabled) {
   .grid-slot {
-    min-block-size: 30rem;
+    min-block-size: 35rem;
   }
 }
 
@@ -155,6 +223,13 @@
 .controls button {
   cursor: pointer;
   font-size: var(--text-base);
+}
+
+.key {
+  border-block-start: 1px solid var(--color-border);
+  display: grid;
+  gap: calc(var(--spacing) * 3);
+  padding-block-start: calc(var(--spacing) * 3);
 }
 
 .legend {
@@ -175,10 +250,11 @@
 }
 
 .swatch {
-  block-size: calc(var(--spacing) * 3);
+  background-color: var(--dot, var(--color-border-strong));
+  block-size: calc(var(--spacing) * 2.5);
   border-radius: 999px;
   display: inline-block;
-  inline-size: calc(var(--spacing) * 3);
+  inline-size: calc(var(--spacing) * 2.5);
 }
 
 .mark {
@@ -194,50 +270,45 @@
 }
 
 .caption {
-  color: var(--color-ink);
-  font-size: var(--text-xl);
-  font-weight: 650;
-  padding-block-end: calc(var(--spacing) * 3);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  padding-block-end: calc(var(--spacing) * 5);
   text-align: start;
 }
 
 .weekday {
+  border-block-end: 1px solid var(--color-border-strong);
   color: var(--color-ink-muted);
   font-size: var(--text-xs);
   font-weight: 600;
   padding-block: calc(var(--spacing) * 2);
-  text-align: center;
+  text-align: start;
 }
 
 .day,
 .outside {
   block-size: calc(var(--spacing) * 14);
-  border: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--color-border);
   padding: 0;
   vertical-align: top;
-}
-
-.day {
-  background-color: var(--color-surface-raised);
-}
-
-.outside {
-  background-color: var(--color-canvas);
 }
 
 .day-button {
   align-content: start;
   background-color: transparent;
   border: 0;
-  color: var(--color-ink-body);
+  color: var(--color-ink-muted);
   cursor: pointer;
   display: grid;
   font: inherit;
-  gap: calc(var(--spacing) / 2);
+  gap: calc(var(--spacing) * 1);
   inline-size: 100%;
   min-block-size: calc(var(--spacing) * 14);
-  padding: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 0.5);
   text-align: start;
+}
+
+.day-button[data-has-events] {
+  color: var(--color-ink);
 }
 
 .day-button:focus-visible {
@@ -247,14 +318,19 @@
 
 .day-number {
   font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 
+/* Today: the number in a thin orbital-blue ring. */
 .day-button[aria-current="date"] .day-number {
+  border: 1px solid var(--color-orbit-400);
+  border-radius: 999px;
   color: var(--color-ink);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+  inline-size: fit-content;
+  min-inline-size: 1.75rem;
+  padding-inline: calc(var(--spacing) * 1.5);
+  text-align: center;
 }
 
 .chips {
@@ -264,21 +340,22 @@
 .marks {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(var(--spacing) / 2);
+  gap: calc(var(--spacing) / 2) calc(var(--spacing) * 1.5);
 }
 
 .chip {
-  border-inline-start: 3px solid var(--color-border-strong);
+  align-items: baseline;
   color: var(--color-ink-body);
+  column-gap: calc(var(--spacing) * 1);
+  display: inline-grid;
   font-size: var(--text-xs);
+  grid-template-columns: auto minmax(0, 1fr);
   line-height: 1.3;
   overflow: hidden;
-  padding-inline-start: calc(var(--spacing) * 1);
 }
 
 .chip-type {
   color: var(--color-ink-muted);
-  display: block;
   font-weight: 600;
 }
 
@@ -296,12 +373,21 @@
   }
 
   .day-button {
-    padding: calc(var(--spacing) * 2);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 3) 0;
   }
 
   .chips {
     display: grid;
-    gap: calc(var(--spacing) * 1);
+    gap: calc(var(--spacing) * 1.5);
+  }
+
+  .chip {
+    display: grid;
+  }
+
+  .chip > :last-child {
+    color: var(--color-ink);
+    grid-column: 2;
   }
 
   .marks {
@@ -311,34 +397,94 @@
   .weekday {
     font-size: var(--text-sm);
   }
+
+  /* The month name and its controls share one line. */
+  .grid-slot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls,
+  .grid {
+    grid-area: 2 / 1;
+  }
+
+  .controls {
+    place-self: start end;
+    z-index: 1;
+  }
+
+  .key {
+    grid-area: 1 / 1;
+  }
+
+  .caption {
+    min-block-size: calc(var(--spacing) * 16);
+  }
+
+  @media (scripting: enabled) {
+    .grid-slot {
+      min-block-size: 48rem;
+    }
+  }
 }
 
-.swatch[data-type="talk"] { background-color: var(--color-event-talk); }
-.chip[data-type="talk"] { border-inline-start-color: var(--color-event-talk); }
+/* The event types sit at the calendar's right, as the brief asks. */
+@media (width >= 64rem) {
+  .grid-slot {
+    column-gap: calc(var(--spacing) * 12);
+    grid-template-columns: minmax(0, 1fr) 12rem;
+  }
 
-.swatch[data-type="screening"] { background-color: var(--color-event-screening); }
-.chip[data-type="screening"] { border-inline-start-color: var(--color-event-screening); }
+  .controls,
+  .grid {
+    grid-area: 1 / 1;
+  }
 
-.swatch[data-type="summit"] { background-color: var(--color-event-summit); }
-.chip[data-type="summit"] { border-inline-start-color: var(--color-event-summit); }
+  .key {
+    align-self: start;
+    grid-area: 1 / 2;
+    margin-block-start: calc(var(--spacing) * 16);
+    padding-block-start: calc(var(--spacing) * 3);
+  }
 
-.swatch[data-type="workshop"] { background-color: var(--color-event-workshop); }
-.chip[data-type="workshop"] { border-inline-start-color: var(--color-event-workshop); }
+  .legend {
+    flex-direction: column;
+    gap: calc(var(--spacing) * 3);
+  }
+}
 
-.swatch[data-type="other"] { background-color: var(--color-event-other); }
-.chip[data-type="other"] { border-inline-start-color: var(--color-event-other); }
+.type[data-type="talk"],
+.swatch[data-type="talk"],
+.chip[data-type="talk"] { --dot: var(--color-event-talk); }
+
+.type[data-type="screening"],
+.swatch[data-type="screening"],
+.chip[data-type="screening"] { --dot: var(--color-event-screening); }
+
+.type[data-type="summit"],
+.swatch[data-type="summit"],
+.chip[data-type="summit"] { --dot: var(--color-event-summit); }
+
+.type[data-type="workshop"],
+.swatch[data-type="workshop"],
+.chip[data-type="workshop"] { --dot: var(--color-event-workshop); }
+
+.type[data-type="other"],
+.swatch[data-type="other"],
+.chip[data-type="other"] { --dot: var(--color-event-other); }
 
 @media (forced-colors: active) {
   .event,
-  .type,
   .live,
-  .chip,
   .day,
-  .outside {
+  .outside,
+  .key {
     border-color: CanvasText;
   }
 
-  .swatch {
+  .swatch,
+  .type::before,
+  .chip::before {
     border: 1px solid CanvasText;
   }
 }

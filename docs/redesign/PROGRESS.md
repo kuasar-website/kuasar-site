@@ -4,8 +4,8 @@ Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) s
 [DIRECTION.md](DIRECTION.md) says what.
 
 - **Last updated:** 2026-12-13
-- **Phase:** 3 of 3, the other pages, one pull request each. Galactic Summit is built on
-  `redesign/summit` and waits for review; Events, Schedule, News, and About and Join follow
+- **Phase:** 3 of 3. Galactic Summit, Events, Schedule, News, and About and Join are merged;
+  the remaining pages and home-motion pass continue one pull request at a time
 - **Waiting on:** CAD renders of the rocket, payload and circuit boards from the club
   president, for the Missions page and its assembly animation (owner, 2026-12-12). Missions
   is blocked until they arrive; the other pages do not depend on them. The foundation and
@@ -18,16 +18,16 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 
 | # | Item | State | Where it gets done |
 | --- | --- | --- | --- |
-| 1 | News card with a cover image | Half: the layout bug is fixed (pull request 50), the list is not redesigned | Phase 3, News |
-| 2 | An announcement opens its own page | Not done | Phase 3, News |
+| 1 | News card with a cover image | Done (pull request 65): a card list with the cover shown whole | Phase 3, News |
+| 2 | An announcement opens its own page | Done (pull request 65): `/en/news/<slug>` and `/tr/duyurular/<slug>`, no deploy needed for a new one | Phase 3, News |
 | 3 | Black background with stars | Done (pull request 58) | |
 | 4 | Quasar opening animation | Done (pull request 58) | |
-| 5 | About text in both languages | Not done | Phase 3, About and Join |
+| 5 | About text in both languages | Done in pull request 66. The Turkish mission text is the team's; the English and every heading were written in the redesign and wait for the team's check (see the note at the top of `apps/web/components/about-and-join/content.ts`) | Phase 3, About and Join |
 | 6 | Missions page animation | Not done | Phase 3, Missions |
 | 7 | Project Platform page | Half: the page is live (pull request 56) in the old design | Phase 3, Projects and Resources |
-| 8 | Documents and trainings page | Done on `redesign/resources`, waiting for review: the Resources page lists files from the CMS. It stays empty until a Super Admin lets the Public role read Resource | Phase 3, Projects and Resources |
-| 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58) | |
-| 10 | Summit index and a page per year | Done on `redesign/summit`, waiting for review: an index of every edition and a page per year, and a new year is a CMS entry with no deploy | |
+| 8 | Documents and trainings page | Done on `redesign/resources`, waiting for review: the Resources page lists files from the CMS. The Public role was given `find` on Resource on 2026-12-14; no Resource is published yet | Phase 3, Projects and Resources |
+| 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58); a second Instagram link for Galactic Summit and two account marks added by pull request 60 | |
+| 10 | Summit index and a page per year | Done (pull request 62): an index of every edition and a page per year, and a new year is a CMS entry with no deploy | |
 
 ## Done
 
@@ -78,9 +78,15 @@ Phase 2, merged into `main` as pull request 58:
   and canonical links are relative without `NEXT_PUBLIC_SITE_URL`.
 - Not measured on a real phone. The hero's slow-device fallback is written but has only
   been exercised by turning WebGL off.
-- The Tier B suites for pages not yet redesigned (schedule, events, news, alumni,
-  timeline, project platform) have not been run against the new shell. The summit suite
-  was rewritten with its page.
+- The Tier B suites for pages not yet redesigned (alumni, timeline, project platform) have
+  not been run against the new shell. The Summit suite was rewritten with its page; the
+  Events, Schedule and News suites passed against their redesigned pages.
+- News is redesigned. It moves `dynamicParams = false` from the locale layout to each page,
+  the same change already used by Summit. The one published announcement has "Dil: Tr" as
+  its excerpt and `announcement` as its slug; both are CMS content for the team to fix.
+- Schedule is redesigned: the event types sit at the calendar's right and the agenda is
+  made of hairline rows. `tier-b-schedule.yml` runs on pushes to
+  `change/schedule-calendar` and on pull requests that touch the schedule's files.
 - The Summit's sponsors section is four empty slots and a note. It fills in when sponsor
   permission is recorded; the loader still never requests sponsors.
 - The Summit emblem is the drawing from the official lockup, the same for every year. A
@@ -88,8 +94,12 @@ Phase 2, merged into `main` as pull request 58:
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
 - Resources: the page is linked from the footer and the phone menu. The home page does not
-  link to it yet. The Public role has no `find` on Resource, so the live page shows its empty
-  state; the steps are in `apps/web/components/resources/README.md`.
+  link to it yet. The Public role was given `find` on Resource on 2026-12-14, so the live
+  page shows its empty state only until an editor publishes a Resource.
+- Events is redesigned. Its suite passed against the new design without changes. On
+  2026-12-13 the real CMS held four Stellar Talks and no
+  Nebula Night, so the film nights have only been seen with mock content. The uploaded
+  portraits are small (91 to 301 pixels wide) and not cropped for a 4:5 frame.
 
 ## Home page motion, noted for a follow-up
 
@@ -108,8 +118,215 @@ there is one fade-and-rise per section. Candidates, all CSS and inside
 
 Decided 2026-12-13, in [ADR 0008](../adr/0008-motion-library-scope.md): the home page may
 also load GSAP for one scroll sequence (the mission patches), headline text may be
-choreographed on routes that load GSAP, and Lenis may be tried. Nothing is built yet; the
-lint zone and `budgets.json` still hold ADR 0006's lists until the first sequence is built.
+choreographed on routes that load GSAP, and Lenis may be tried. The patch scene, the
+headlines and the Lenis trial are built (below).
+
+### Baseline, measured 2026-12-13 (step 1 below)
+
+Home page at `origin/main` after pull request 61, before any motion work.
+
+| What | Measured | Limit |
+| --- | --- | --- |
+| First-load JavaScript (gzipped) | 144.9 KB | 160 KB |
+| Deferred animation code (the hero's shader) | 3.8 KB | 45 KB |
+| Largest Contentful Paint, simulated slow phone | 3.5 s median (3.4, 3.4, 3.5, 3.5, 3.9) | 2.5 s target |
+| First Contentful Paint | 1.4 s | |
+| Layout shift | 0 | 0.1 |
+| Lighthouse performance | 91 (one run of 87) | 90 |
+
+- **How, so later numbers compare:** `STRAPI_URL=<the real CMS> npm run build --workspace
+  apps/web`, then `npm run check:budgets` for the two sizes. For the paint numbers, serve the
+  build on port 3101 and run Lighthouse 12 five times on `/en`:
+  `npx lighthouse@12 http://localhost:3101/en --only-categories=performance
+  --form-factor=mobile --chrome-flags="--headless=new"`. Report the median. Same machine,
+  nothing else building.
+- **The Largest Contentful Paint element is the hero's seed still**
+  (`/hero/quasar-seed-tall.webp`). It is requested with high priority but is found only when
+  the HTML is parsed; there is no preload. That is the first thing to try in the closing
+  pass. Not changed here.
+- **First-load JavaScript was 138.9 KB when ADR 0006 measured it.** Pull request 60 is not
+  the cause: the same build with its three shell files reverted measures 145.3 KB. The
+  growth came earlier, between the prototype and pull request 58.
+- **Pull request 60 (branded social links), read against the redesign.** It costs nothing in
+  first-load JavaScript, keeps a 44 px touch target, and updated `design/brand.md`. Three
+  things do not fit, reported to the owner and not changed:
+  1. The Follow list now mixes two icon systems: three line glyphs drawn for the site and two
+     photographic account marks. The KUASAR mark is a white disc, the brightest object in
+     the footer; the Galactic Summit mark is too dark to read at 40 px.
+  2. The two marked rows are taller (50 px against 44 px) and their labels wrap to two lines,
+     so the list's rhythm is uneven. The two Instagram links are not adjacent.
+  3. The marks use `next/image` with `unoptimized`; everywhere else site artwork is a plain
+     `<img>` (ADR 0007). No measurable cost, only a second convention.
+- "Before" screenshots at 375, 768 and 1440 px in both languages are in
+  `docs/redesign/screenshots/home-motion/phase-0/` (ignored by git).
+
+### The CSS list, built 2026-12-13 (step 2 below)
+
+No library, no rule change, no budget change. What each item became:
+
+| Item | Built as | Level | Reduced motion | Phone |
+| --- | --- | --- | --- | --- |
+| Staggered reveals | Each piece of a section rises on its own scroll position, offset by `--order` where pieces share a line | L2 | Not animated | Same order, half the rise |
+| Hero reacts to scroll | The picture dims and falls behind, the text leaves more slowly, over the hero's exit | L2, the page's one parallax | Not animated | Same |
+| Mission patches | The patch's frame turns and scales into place; the hover tilt stays on the image | L2 | Not animated | Same |
+| Count-up | `components/home/count-up.tsx`. **Rendered nowhere**: the figures have to come from the team | L3 | Final value, no count | Same |
+| Line drawing | List rules, the section label rule and the summit label rule draw from the left | L2 | Not animated | Same |
+| Hover states | Text links: underline sweep and a longer arrow nudge | L3 | Instant | No hover |
+| Starfield drift | A second, fainter star layer drifting one tile per 300 s | Ambient | Not shown | Not shown |
+
+Where this differs from the list:
+
+- The home page has no time rail. The agenda's row rules stand in for it.
+- "Image zoom inside its frame" on hover was not built: the only framed image on the page,
+  the speaker portrait, is not a link. Instead the portrait eases back inside its frame as
+  it scrolls into view.
+- The staggers need scroll timelines. A browser without them shows the section's single
+  fade-and-rise as before; the per-piece order has no `IntersectionObserver` fallback.
+- Three shared files changed, each by one small rule: `components/ui/section.module.css`
+  (the label rule draws), `components/ui/action-link.module.css` (the text-link hover) and
+  `components/shell/site-shell.module.css` (the drift layer). All three apply on every
+  route. `--duration-drift` is new in `globals.css` and `design/tokens.md`.
+
+Measured the same way as the baseline: first-load 145.0 KB (was 144.9), deferred 3.8 KB
+(unchanged), Largest Contentful Paint 3.5 s median of five (unchanged; runs 3.5, 3.5, 3.4,
+3.5, 3.5). Screenshots are in `docs/redesign/screenshots/home-motion/phase-1/` and
+`phase-1-reduced/`.
+
+### The mission-patch scene, built 2026-12-13 (step 3 below)
+
+`components/home/patch-scene/patch-scene.tsx`, the first GSAP on the home page. Reaching
+the mission list, the page holds for about 0.3 of a screen per mission while the patches
+leave a cluster in the middle of the list and settle into their rows one after another,
+each row's text arriving as its patch lands. Level 1.
+
+- **Static first.** The server renders the finished list. The scene only wraps it.
+- **Who gets it:** 48rem and wider, motion allowed, the list fits in 92% of the screen
+  height, and the visitor reaches the list from above. Everyone else keeps the CSS entrance
+  from step 2 and **does not download GSAP**: phones, reduced motion, short windows, and
+  anyone who arrives below the list (a deep link such as `/en#events`, a restored scroll
+  position), because adding the pin's distance above them would move the page under them.
+- **Row height follows the window height** from 64rem up: the patch column and the row
+  padding shrink so the whole list fits in 82% of the window, down to a 5.5rem patch. The
+  first build kept the rows at full size, which needed about 846 px of page height for
+  three missions and left ordinary laptop windows without the scene; every check then
+  had run at 900 px. Checked after the change: the scene pins at 1440 by 800, 1440 by
+  720, 1280 by 650 and 1100 by 600 with three missions, and at 1440 by 900 and 1440 by
+  720 with four. Between 48rem and 64rem the rows are not resized, so a short window that
+  narrow (900 by 700) keeps the CSS entrance.
+- **Phones** therefore get the "shorter, unpinned version" as CSS, at no download cost. The
+  plan asked for a GSAP version; this was chosen because most visitors are on phones and
+  Largest Contentful Paint is already over target.
+- **Off screen** nothing runs: the timeline is scrubbed by scroll position and has no loop.
+  The library is requested when the list is two screens away.
+- **Keyboard:** the mission links stay focusable while their rows are still transparent;
+  focusing one takes the page to the end of the scene, where every row is shown.
+- **Cleanup:** `gsap.context()` and `gsap.matchMedia()`, both reverted on unmount.
+  `@gsap/react` is not used, as ADR 0008 says. The pull-request template still asks for
+  `useGSAP`; it should be changed to match the ADR.
+- **Enforcement changed:** the lint zone in `apps/web/eslint.config.mjs` now includes
+  `components/home/patch-scene/**` and its message names ADR 0008. The home deferred limit
+  in `apps/web/budgets.json` went from 45 to 50 KB: the measurement, 47.8 KB, rounded up to
+  the next 5 KB.
+
+| | Baseline | After the CSS list | After the patch scene |
+| --- | --- | --- | --- |
+| First-load JS | 144.9 KB | 145.0 KB | 145.8 KB (limit 160) |
+| Deferred | 3.8 KB | 3.8 KB | 47.8 KB (limit 50) |
+| Largest Contentful Paint, median of five | 3.5 s | 3.5 s | 3.5 s |
+
+Checked with `docs/redesign/screenshots/home-motion/scene.mjs` (ignored by git) against a
+production build: pinned at 1440 by 900 in both languages (page 810 px longer) and at 768
+by 1024; not pinned and
+no GSAP request at 390 px, under reduced motion, at 1440 by 700 and on `/en#events`, where
+the page height and the position of the Events section did not change. Recordings are in
+`docs/redesign/screenshots/home-motion/phase-2/`.
+
+Known limits: the section's headline is above the screen while the list is held, because
+headline and list together are taller than a laptop screen. A window that starts narrow and
+is widened later keeps the CSS entrance until the page is reloaded. Not tried in Safari or
+Firefox.
+
+### Headline text, built 2026-12-13 (step 4 below)
+
+Every section headline already rose word by word in CSS (pull request 61), so this step
+does less than the plan expected: where the patch scene runs, up to three headlines arrive
+letter by letter instead, each letter rising out of its word's clip, once, as the headline
+enters the screen.
+
+- **Which headlines:** the mission section's own ("Flight archive"), and the headline of
+  any section holding an element marked `data-split-headline`: "Stellar Talks" and the
+  closing "Build it with us". Three, the limit; marking a fourth section breaks the rule.
+- **Not the ones the owner picked first.** The Galactic Summit title is visually hidden
+  (the logo stands in for it), and the first headline under the hero has already played
+  its CSS reveal by the time GSAP arrives, two screens before the mission list. Taking it
+  over would mean downloading GSAP at page load for text alone, which ADR 0008 rules out.
+- **Who gets it:** exactly the visitors who get the patch scene. Everyone else (phones,
+  reduced motion, short windows, deep links below the list) keeps the CSS word reveal and
+  downloads nothing. A headline already on screen when the library arrives also keeps it.
+  A browser without scroll timelines (Firefox today) gets the patch scene but plain
+  headlines: the words only clip where the CSS reveal exists, and the letters need that
+  clip.
+- **Screen readers:** SplitText puts the whole headline on the `h2` as its label and hides
+  the letters; checked in Turkish and English. Turkish letters keep their marks, and the
+  headline's box is the same size before and after the split at 768 and 1440 px. Once the
+  letters have landed the split is undone, so the page holds plain text again.
+- **No shared file changed.** The CSS word reveal is switched off from the script, per
+  headline, so `components/ui/section` is untouched.
+- **Enforcement changed:** the home deferred limit went from 50 to 55 KB: the measurement,
+  51.1 KB, rounded up to the next 5 KB.
+
+| | After the patch scene | After the headlines |
+| --- | --- | --- |
+| First-load JS | 145.8 KB | 146.0 KB (limit 160) |
+| Deferred | 47.8 KB | 51.1 KB (limit 55) |
+| Largest Contentful Paint, median of five | 3.5 s | 3.5 s (3.0 to 3.7) |
+
+The six scene cases were run again: same pins, same page heights, still no GSAP request at
+390 px, under reduced motion, at 1440 by 700 and on `/en#events`. Switching language after
+a headline was split shows the other language's headline. In Firefox the scene pins and
+the headlines stay plain. Recordings are in
+`docs/redesign/screenshots/home-motion/phase-3/`. Not tried in Safari.
+
+### The Lenis trial, built 2026-12-13 (step 5 below)
+
+**Decided 2026-12-13: the owner keeps it.** ADR 0008 allowed it as a trial to be kept or
+removed at the closing pass; the decision is recorded in `design/motion.md`.
+
+- **One module, one call site:** `components/home/patch-scene/smooth-scroll.ts`, called
+  once from `patch-scene.tsx` when the page loads. Removing the trial is deleting that
+  file, that call and the `lenis` dependency, and putting the home deferred limit back to
+  55 KB.
+- **Who gets it:** a mouse or trackpad (`pointer: fine`) with motion allowed, at any
+  window width, whether or not the patch scene runs. Lenis is not downloaded on a phone,
+  a touch tablet or under reduced motion.
+- **It starts with the page.** The first build started it when GSAP arrived, about two
+  screens above the mission list, as ADR 0008 then required; the owner found the change
+  of scroll feel mid-page odd, and approved editing that line of the ADR in place. Lenis
+  runs its own frame loop and the scene listens to it once GSAP is there.
+- **Lenis's stylesheet is not imported.** Its rules cover a fixed page height, stopping
+  the scroll, marked scroll areas and iframes; the home page uses none. The two scroll
+  areas a visitor can meet (the menu panel, the timeline strip) are handled by Lenis's
+  `allowNestedScroll` instead; that was not tried by hand, because the timeline strip
+  does not render with today's content.
+- Switching reduced motion on while the page is open stops Lenis along with the scene.
+- **Enforcement changed:** the home deferred limit went from 55 to 60 KB: the measurement,
+  57.3 KB, rounded up to the next 5 KB.
+
+| | After the headlines | With Lenis |
+| --- | --- | --- |
+| First-load JS | 146.0 KB | 146.2 KB (limit 160) |
+| Deferred | 51.1 KB | 57.3 KB (limit 60) |
+| Largest Contentful Paint, median of five | 3.5 s | 3.5 s |
+
+Checked by script on a production build at 1440 by 900 with Lenis running: Page Down,
+Space, the arrow keys, End and Home scroll the page; a link to `#events` lands with the
+Events section at the top of the screen; focusing a mission link shows it; the scene pins
+and the page heights match the run without Lenis; the hero's dimming at a given scroll
+position is the same with and without it. The `tests/events`, `tests/hero` and
+`tests/home` suites pass. Recordings with Lenis are in
+`docs/redesign/screenshots/home-motion/phase-4/`, without it in `phase-3/`; they are
+scripted wheel steps, so the feel has to be judged with a real mouse and trackpad. Not
+checked: find-in-page by hand, Safari, a real trackpad.
 
 Order of work, one pull request each:
 

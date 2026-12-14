@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 import { FORM_LINKS } from "@/components/about-and-join/form-links";
 import { loadEvents } from "@/components/events/content";
@@ -15,6 +16,7 @@ import { formatDate } from "@/lib/time/date";
 
 import { HOME_COPY } from "./copy";
 import styles from "./home.module.css";
+import { PatchScene } from "./patch-scene/patch-scene";
 import { UpcomingEvents } from "./upcoming-events";
 
 type SectionProps = { readonly locale: Locale };
@@ -133,46 +135,52 @@ export function MissionsSection({ locale }: SectionProps) {
       id="missions"
       label={copy.label}
       lede={copy.lede}
-     
     >
-      <ol className={styles.rows}>
-        {missions.map((mission) => (
-          <li className={styles.row} key={mission.id}>
-            {/* Site artwork (docs/adr/0007): a plain image, not the media-host loader. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              alt=""
-              className={styles.patch}
-              height={480}
-              loading="lazy"
-              src={mission.facts.patch}
-              width={480}
-            />
-            <h3 className={styles["row-name"]} lang="en">
-              <Link href={mission.href}>{mission.name}</Link>
-            </h3>
-            <dl className={styles.facts}>
-              <div>
-                <dt>{copy.year}</dt>
-                <dd>{mission.facts.year}</dd>
-              </div>
-              {mission.facts.competition ? (
+      <PatchScene className={styles.scene}>
+        <ol
+          className={styles.rows}
+          style={{ "--rows": missions.length } as CSSProperties}
+        >
+          {missions.map((mission) => (
+            <li className={styles.row} data-patch-row="" key={mission.id}>
+              {/* Site artwork (docs/adr/0007): a plain image, not the media-host loader. */}
+              <span className={styles["patch-frame"]} data-patch="">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt=""
+                  className={styles.patch}
+                  height={480}
+                  loading="lazy"
+                  src={mission.facts.patch}
+                  width={480}
+                />
+              </span>
+              <h3 className={styles["row-name"]} lang="en">
+                <Link href={mission.href}>{mission.name}</Link>
+              </h3>
+              <dl className={styles.facts}>
                 <div>
-                  <dt>{copy.competition}</dt>
-                  <dd lang="en">{mission.facts.competition}</dd>
+                  <dt>{copy.year}</dt>
+                  <dd>{mission.facts.year}</dd>
                 </div>
-              ) : null}
-              <div>
-                <dt>{copy.status}</dt>
-                <dd>{copy.statuses[mission.facts.status]}</dd>
-              </div>
-            </dl>
-            <span aria-hidden="true" className={styles["row-arrow"]}>
-              →
-            </span>
-          </li>
-        ))}
-      </ol>
+                {mission.facts.competition ? (
+                  <div>
+                    <dt>{copy.competition}</dt>
+                    <dd lang="en">{mission.facts.competition}</dd>
+                  </div>
+                ) : null}
+                <div>
+                  <dt>{copy.status}</dt>
+                  <dd>{copy.statuses[mission.facts.status]}</dd>
+                </div>
+              </dl>
+              <span aria-hidden="true" className={styles["row-arrow"]}>
+                →
+              </span>
+            </li>
+          ))}
+        </ol>
+      </PatchScene>
       <p className={styles.more}>
         <ActionLink href={sectionPath("missions", locale)} variant="text">
           {copy.all}
@@ -197,7 +205,11 @@ export async function EventsSection({ locale }: SectionProps) {
         label={copy.label}
         lede={copy.lede}
       >
-        <article className={styles.talk} lang={latest.contentLocale}>
+        <article
+          className={styles.talk}
+          data-split-headline=""
+          lang={latest.contentLocale}
+        >
           {latest.speakerPortrait ? (
             <div className={styles.portrait}>
               <MediaImage
@@ -309,7 +321,7 @@ export function ConnectSection({ locale }: SectionProps) {
   return (
     <Reveal>
       <Section headline={copy.headline} label={copy.label}>
-        <div className={styles.connect}>
+        <div className={styles.connect} data-split-headline="">
           {(
             [
               [copy.join, FORM_LINKS.join, "primary"],

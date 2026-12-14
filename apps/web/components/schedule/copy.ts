@@ -7,9 +7,12 @@ import type { ScheduleEventType } from "../../lib/schedule/data";
  * including the narrow-grid type marks, were approved in bilingual review
  * (tasks.md 6.2, 2026-10-01). Change wording here only — no component holds its own copy. `month` is always produced by
  * formatMonth() in lib/schedule/calendar.ts.
+ *
+ * `kicker` was added with the December 2026 redesign and has not had that review.
  */
 export type ScheduleCopy = {
   heading: string;
+  kicker: string;
   timezoneNote: string;
   empty: string;
   emptyMonth: (month: string) => string;
@@ -32,6 +35,7 @@ export type ScheduleCopy = {
 export const SCHEDULE_COPY: Readonly<Record<Locale, ScheduleCopy>> = {
   en: {
     heading: "Schedule",
+    kicker: "Talks, screenings, workshops, the Summit",
     timezoneNote: "All times are shown in Istanbul time (GMT+3).",
     empty: "No events are scheduled yet.",
     emptyMonth: (month) => `No events in ${month}.`,
@@ -51,6 +55,7 @@ export const SCHEDULE_COPY: Readonly<Record<Locale, ScheduleCopy>> = {
   },
   tr: {
     heading: "Takvim",
+    kicker: "Söyleşiler, gösterimler, atölyeler, Zirve",
     timezoneNote: "Tüm saatler İstanbul saatiyle (GMT+3) gösterilir.",
     empty: "Henüz planlanmış etkinlik yok.",
     emptyMonth: (month) => `${month} ayında etkinlik yok.`,

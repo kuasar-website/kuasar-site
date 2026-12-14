@@ -1,8 +1,56 @@
-/* Centred, with the 1.5rem gutter the page has always had. */
-.page {
-  inline-size: min(calc(100% - 3rem), 66rem);
+/* News (docs/redesign/DIRECTION.md): a list of cards, one per announcement, and a page per
+   announcement. Tokens only (design/tokens.md). Nothing here moves. Announcement titles are
+   CMS text and are never upper-cased: an English title under lang="tr" would get dotted İ. */
+
+.head,
+.page,
+.detail {
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
   margin-inline: auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
+
+/* ── Page head (components/news/page.tsx) ───────────────────────────────── */
+
+.head {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: var(--space-section-tight) 0;
+}
+
+.kicker {
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.back {
+  color: inherit;
+  text-decoration: none;
+}
+
+.back:hover,
+.back:focus-visible {
+  color: var(--color-ink);
+}
+
+.h1 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 12vw, 8.5rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* ── The list ───────────────────────────────────────────────────────────── */
 
 .empty {
   color: var(--color-ink-body);
@@ -11,57 +59,46 @@
 }
 
 .list {
-  display: grid;
-  gap: var(--space-section-tight);
+  border-block-end: 1px solid var(--color-border);
   list-style: none;
-  margin: 0;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-  padding: var(--space-section-tight) 0;
+  margin: var(--space-section-tight) 0 var(--space-section);
+  padding: 0;
 }
 
-.article {
+.card {
   align-items: start;
   border-block-start: 1px solid var(--color-border);
   display: grid;
   gap: calc(var(--spacing) * 6);
-  padding-block-start: calc(var(--spacing) * 8);
-  scroll-margin-block-start: calc(var(--spacing) * 8);
+  padding-block: calc(var(--spacing) * 8);
+  position: relative;
+  scroll-margin-block-start: calc(var(--spacing) * 24);
 }
 
 /*
  * The cover is shown whole, never cropped: covers are often designed posters with text near
- * the edges. The image keeps the full frame width and its own ratio until it reaches the
- * height cap, after which object-fit: contain letterboxes it, centred, on the surface colour.
- * Its box is still reserved from the stored width and height before the bytes arrive.
+ * the edges. The frame has one shape for every card, so a list of mixed covers still lines
+ * up; the image is letterboxed inside it on the surface colour.
  */
 .cover {
-  border: 1px solid var(--color-border);
+  aspect-ratio: 4 / 3;
   background: var(--color-surface);
-  display: grid;
+  border: 1px solid var(--color-border);
 }
 
-.cover img {
-  block-size: auto;
+.cover img,
+.detail-cover img {
+  block-size: 100%;
+  display: block;
   inline-size: 100%;
-  max-block-size: min(70svh, 30rem);
   object-fit: contain;
 }
 
 .text {
   display: grid;
-  gap: calc(var(--spacing) * 4);
+  gap: calc(var(--spacing) * 3);
   max-inline-size: var(--container-prose);
   min-inline-size: 0;
-}
-
-/*
- * MissionProse's root carries the 4rem top margin Missions uses between sections; here it
- * would leave 5rem between the excerpt and the body. Overridden for News only (this selector
- * outranks .prose): with the 1rem .text gap, the body starts 1.75rem below the excerpt.
- */
-.body > div {
-  margin-block-start: calc(var(--spacing) * 3);
 }
 
 .meta {
@@ -70,6 +107,7 @@
   flex-wrap: wrap;
   font-size: var(--text-sm);
   gap: calc(var(--spacing) * 3);
+  margin: 0;
 }
 
 .pinned {
@@ -79,29 +117,131 @@
 
 .title {
   color: var(--color-ink);
-  font-size: var(--text-3xl);
+  font-size: var(--text-2xl);
   font-weight: 650;
+  line-height: 1.2;
+  margin: 0;
 }
 
-.title a {
+.link {
   color: inherit;
   text-decoration: none;
 }
 
-.title a:hover,
-.title a:focus-visible {
+/* The whole card is the link. */
+.link::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.link:hover,
+.link:focus-visible {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.card:hover .cover {
+  border-color: var(--color-border-strong);
 }
 
 .excerpt {
   color: var(--color-ink-body);
   font-size: var(--text-lg);
+  margin: 0;
+}
+
+/* ── One announcement (components/news/news-list.tsx, NewsArticle) ──────── */
+
+.detail {
+  padding-block: var(--space-section-tight) var(--space-section);
+}
+
+.detail-head {
+  display: grid;
+  gap: calc(var(--spacing) * 5);
+  max-inline-size: 60rem;
+}
+
+.detail-title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6.5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.lead {
+  color: var(--color-ink-body);
+  font-size: var(--text-xl);
+  line-height: 1.4;
+  margin: 0;
+  max-inline-size: var(--container-prose);
+}
+
+.main {
+  align-items: start;
+  border-block-start: 1px solid var(--color-border);
+  display: grid;
+  gap: calc(var(--spacing) * 10);
+  margin-block-start: calc(var(--spacing) * 12);
+  padding-block-start: calc(var(--spacing) * 12);
+}
+
+.main:empty {
+  display: none;
+}
+
+/* Whole, never cropped, at its own shape up to a height cap. */
+.detail-cover {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  max-inline-size: 28rem;
+}
+
+.detail-cover img {
+  block-size: auto;
+  max-block-size: min(80svh, 44rem);
+}
+
+.body {
+  max-inline-size: var(--container-prose);
+  min-inline-size: 0;
+}
+
+/* MissionProse's root carries the 4rem top margin Missions uses between sections. */
+.body > div {
+  margin-block-start: 0;
 }
 
 @media (width >= 48rem) {
-  /* About 42% cover, 58% text. */
+  .title {
+    font-size: var(--text-3xl);
+  }
+
   .has-cover {
-    gap: calc(var(--spacing) * 8);
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: calc(var(--spacing) * 10);
+    grid-template-columns: 20rem minmax(0, 1fr);
+  }
+}
+
+@media (width >= 64rem) {
+  /* The text first, the cover beside it. */
+  .split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .split .detail-cover {
+    grid-column: 2;
+    max-inline-size: none;
+    grid-row: 1;
+  }
+
+  .split .body {
+    grid-column: 1;
+    grid-row: 1;
   }
 }

@@ -2,7 +2,8 @@
 
 The public pages are `/en/news` and `/tr/duyurular`, inside the shared shell (navigation,
 language switcher), with canonical and hreflang metadata. The navigation already links
-here. OpenSpec: `openspec/changes/announcements/`.
+here. Each announcement also has its own page under them. OpenSpec (history):
+`openspec/changes/announcements/`.
 
 ## Environment and publishing handoff
 
@@ -33,12 +34,20 @@ the preview token's scope, and a loader preview branch.
 
 - Zero announcements: the page exists with an explicit empty message, never a 404, and is
   left out of the sitemap until at least one is published.
-- Each announcement is a full `<article>` on the list page (cover image, pinned marker,
-  date and time, title, excerpt, body), with its slug as the fragment id. There are **no
-  per-slug detail routes**: with `dynamicParams = false`, a detail page for an announcement
-  published after the last deploy would 404 until the next one. (The Summit's year pages
-  solved this in December 2026 with an open `[year]` segment; see
-  `components/summit/README.md`. The same approach is available here.)
+- The list is one card per announcement: cover image, pinned marker, date and time, title
+  and excerpt. The whole card links to the announcement's own page. Each card keeps its
+  slug as its id, so an old `/en/news#slug` link still lands on the right card.
+- **Each announcement has its own page**, `/en/news/<slug>` and `/tr/duyurular/<slug>`,
+  with the body. The slug is localized in the CMS: `/tr` uses the Turkish slug, or the
+  English one when it shows the English text. An announcement written only in Turkish
+  has no `/en` page; its hreflang names only the page that exists and the language
+  switcher sends the visitor to the English home page with its notice.
+- **A new announcement needs no deploy.** The `[slug]` segment is the only one in News
+  with `dynamicParams = true`: an announcement published after the last deploy is built
+  on its first visit, after the publish webhook has revalidated the `announcements` tag.
+  An unknown slug, a draft's slug and a Turkish slug under `/en` are 404s. The reason
+  `dynamicParams = false` is set per page and not on the layout is in
+  `app/[locale]/layout.tsx`.
 - **Date and order: `announcementDate`, never `publishedAt`.** Editors set
   `announcementDate` (required, shared by both locales). The page shows it as date plus
   24-hour time in Europe/Istanbul, e.g. "Monday, October 5, 2026 · 14:30" / "5 Ekim 2026
@@ -57,4 +66,5 @@ the preview token's scope, and a loader preview branch.
 - `lib/cms/announcements.test.ts`, `lib/cms/announcements-data.test.ts` (Tier A `test:cms`)
   and `components/news/body.test.ts`.
 - `tests/news/check-routes.mjs` (Tier B news): real builds at zero and many announcements
-  against a synthetic Strapi.
+  against a synthetic Strapi, including each announcement's page and one published after
+  the build.

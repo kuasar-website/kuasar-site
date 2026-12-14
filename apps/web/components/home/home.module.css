@@ -67,6 +67,7 @@
   block-size: 1px;
   content: "";
   background: var(--color-border-strong);
+  transform-origin: 0 50%;
 }
 
 /* Three wide words do not fit one phone line; there they stack without the rules. */
@@ -86,10 +87,25 @@
 .agenda,
 .talks,
 .rows {
+  position: relative;
   padding: 0;
-  border-block-start: 1px solid var(--color-border);
+  border-block-start: 1px solid transparent;
   margin: 3rem 0 0;
   list-style: none;
+}
+
+/* The list's top rule is its own element so it can draw itself in; the transparent
+   border above keeps its pixel of height. */
+.agenda::before,
+.talks::before,
+.rows::before {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  block-size: 1px;
+  content: "";
+  background: var(--color-border);
+  transform-origin: 0 50%;
 }
 
 .agenda li {
@@ -162,16 +178,27 @@
 }
 
 .summit-label {
+  position: relative;
   display: flex;
   gap: 1rem;
   padding-block-end: 1rem;
-  border-block-end: 1px solid color-mix(in oklch, var(--color-ink) 22%, transparent);
+  border-block-end: 1px solid transparent;
   margin: 0;
   color: var(--color-ink-body);
   font-family: var(--font-label);
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.summit-label::after {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 0;
+  block-size: 1px;
+  content: "";
+  background: color-mix(in oklch, var(--color-ink) 22%, transparent);
+  transform-origin: 0 50%;
 }
 
 .summit-label span::before {
@@ -248,6 +275,12 @@
   align-items: center;
   padding-block: 1.75rem;
   border-block-end: 1px solid var(--color-border);
+}
+
+/* The frame carries the entrance and the image carries the hover, so the two never
+   write the same transform. */
+.patch-frame {
+  display: block;
 }
 
 .patch {
@@ -492,16 +525,24 @@
 
 @media (width >= 64rem) {
   /* One set of columns for the whole list, so the facts line up from row to row. */
+
+  /* The pinned patch scene (components/home/patch-scene) holds the whole list on
+     screen, so a row's height comes from the window: --row is one row's share of
+     82% of it. In a tall window the patch and the padding stay at their full size. */
   .rows {
+    --row: calc(82svh / var(--rows, 3));
+
     display: grid;
-    grid-template-columns: 11rem max-content minmax(0, 1fr) auto;
+    grid-template-columns:
+      clamp(5.5rem, var(--row) * 0.7, 11rem) max-content minmax(0, 1fr)
+      auto;
     column-gap: 2.5rem;
   }
 
   .row {
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
-    padding-block: 2.25rem;
+    padding-block: min(2.25rem, var(--row) * 0.14);
   }
 
   .projects {
@@ -537,6 +578,123 @@
   }
 }
 
+/* ── Entrances ──────────────────────────────────────────────────────────────
+   Inside a section the pieces arrive one after another instead of as one block: rules
+   draw from the left, then text, rows and cards rise. Each piece follows its own
+   position on screen, so pieces lower down arrive later, and pieces that share a line
+   are offset by --order. Tied to scroll position, so nothing plays off screen; browsers
+   without scroll timelines show the finished layout, and so does reduced motion. */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .vision > *,
+    .words li,
+    .agenda li,
+    .summit-body > *,
+    .row,
+    .talk > *,
+    .talks li,
+    .projects li,
+    .connect > *,
+    .more {
+      animation: home-rise var(--duration-reveal) var(--ease-out) both;
+      animation-range:
+        cover calc(var(--order, 0) * 4%)
+        cover calc(22% + var(--order, 0) * 4%);
+      animation-timeline: view(block);
+    }
+
+    .vision > :nth-child(2),
+    .words li:nth-child(2),
+    .summit-body > :nth-child(2),
+    .talk > :nth-child(2),
+    .projects li:nth-child(2),
+    .connect > :nth-child(2) {
+      --order: 1;
+    }
+
+    .words li:nth-child(3),
+    .projects li:nth-child(3) {
+      --order: 2;
+    }
+
+    .agenda::before,
+    .talks::before,
+    .rows::before,
+    .summit-label::after,
+    .words li + li::before {
+      animation: home-draw var(--duration-reveal) var(--ease-out) both;
+      animation-range: cover 2% cover 30%;
+      animation-timeline: view(block);
+    }
+
+    /* A patch turns and settles into its row. */
+    .patch-frame {
+      animation: home-patch var(--duration-reveal) var(--ease-out) both;
+      animation-range: cover 4% cover 34%;
+      animation-timeline: view(block);
+    }
+
+    /* The portrait eases back inside its frame; the frame itself does not move. */
+    .portrait {
+      view-timeline: --portrait block;
+    }
+
+    .portrait > * {
+      animation: home-settle var(--duration-reveal) linear both;
+      animation-range: entry 0% cover 50%;
+      animation-timeline: --portrait;
+    }
+  }
+}
+
+/* While the pinned patch scene runs (components/home/patch-scene) it owns the rows. */
+.scene[data-scene] .row,
+.scene[data-scene] .patch-frame {
+  animation: none;
+}
+
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 1.5rem));
+  }
+}
+
+@keyframes home-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes home-patch {
+  from {
+    transform: scale(0.82) rotate(-14deg);
+  }
+}
+
+@keyframes home-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+/* A phone gets the same order with a shorter rise. */
+@media (width < 48rem) {
+  .vision,
+  .words,
+  .agenda,
+  .summit-body,
+  .rows,
+  .talk,
+  .talks,
+  .projects,
+  .connect,
+  .more {
+    --rise: 0.75rem;
+  }
+}
+
 /* ── Pointer and motion preferences ─────────────────────────────────────── */
 
 @media (hover: hover) and (pointer: fine) {
@@ -550,6 +708,26 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .vision > *,
+  .words li,
+  .words li + li::before,
+  .agenda li,
+  .agenda::before,
+  .summit-body > *,
+  .summit-label::after,
+  .row,
+  .rows::before,
+  .patch-frame,
+  .talk > *,
+  .talks li,
+  .talks::before,
+  .portrait > *,
+  .projects li,
+  .connect > *,
+  .more {
+    animation: none;
+  }
+
   .patch,
   .row-arrow {
     transition-duration: var(--duration-instant);
