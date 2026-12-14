@@ -127,28 +127,33 @@ function buildScene(gsap: Gsap, ScrollTrigger: Trigger, root: HTMLElement) {
   const timeline = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
   // The page holds for two screens of scrolling while the timeline follows the scroll.
   // Then the screen is let go, and over the next screen the rocket outruns it.
-  const followScroll = () => {
-    const pin = ScrollTrigger.create({
-      animation: timeline,
-      trigger: stage,
-      pin: true,
-      start: "top top",
-      end: "+=200%",
-      scrub: 0.5,
-      invalidateOnRefresh: true,
+  // The scroll link is made after the opening move, by which time the surrounding context
+  // has stopped recording; this one records it so leaving the page removes the pin.
+  const late = gsap.context(() => {});
+  const followScroll = () =>
+    late.add(() => {
+      const pin = ScrollTrigger.create({
+        animation: timeline,
+        trigger: stage,
+        pin: true,
+        start: "top top",
+        end: "+=200%",
+        scrub: 0.5,
+        invalidateOnRefresh: true,
+      });
+
+      gsap.to(rocket, {
+        y: () => -window.innerHeight * 0.9,
+        ease: "power2.in",
+        scrollTrigger: {
+          start: () => pin.end,
+          end: () => pin.end + window.innerHeight * 0.9,
+          scrub: 0.3,
+          invalidateOnRefresh: true,
+        },
+      });
     });
 
-    gsap.to(rocket, {
-      y: () => -window.innerHeight * 0.9,
-      ease: "power2.in",
-      scrollTrigger: {
-        start: () => pin.end,
-        end: () => pin.end + window.innerHeight * 0.9,
-        scrub: 0.3,
-        invalidateOnRefresh: true,
-      },
-    });
-  };
   const arrive = (targets: Element[], from: gsap.TweenVars, at: number) =>
     timeline.fromTo(
       targets,
@@ -226,7 +231,7 @@ function buildScene(gsap: Gsap, ScrollTrigger: Trigger, root: HTMLElement) {
         duration: 1.1,
         ease: "power2.inOut",
         onComplete: () => {
-          gsap.to(captions, { opacity: 1, duration: 0.3 });
+          late.add(() => gsap.to(captions, { opacity: 1, duration: 0.3 }));
           followScroll();
         },
       },
@@ -236,6 +241,10 @@ function buildScene(gsap: Gsap, ScrollTrigger: Trigger, root: HTMLElement) {
   }
 
   return () => {
+    late.revert();
+    timeline.revert();
+    // The still layout turns the drawing with CSS; nothing of the scene's may stay on it.
+    gsap.set([rocket, turn, ...find("[data-scene-header]")], { clearProps: "all" });
     delete root.dataset.scene;
   };
 }

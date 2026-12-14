@@ -155,7 +155,7 @@ export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
     older: "Older mission",
     archive: {
       label: "Archive",
-      headline: "Flight archive",
+      headline: "Mission archive",
       lede: "Three rockets and one rocket motor, newest first. Each has its own page, drawn from the team's CAD models.",
       sceneAlt: "TANK, the team's 2025 rocket, drawn from the side in the colours of its wrap",
       sceneLabels: {
@@ -261,7 +261,7 @@ export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
     older: "Daha eski görev",
     archive: {
       label: "Arşiv",
-      headline: "Uçuş arşivi",
+      headline: "Görev arşivi",
       lede: "Üç roket ve bir roket motoru; en yenisi en üstte. Her birinin, takımın CAD modellerinden çizilmiş kendi sayfası var.",
       sceneAlt: "Takımın 2025 roketi TANK'ın yandan çizimi, kendi kaplamasının renkleriyle",
       sceneLabels: {
