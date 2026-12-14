@@ -30,12 +30,6 @@
   text-wrap: balance;
 }
 
-.hero .heading-sans,
-.detail-hero .heading-sans,
-.archive-copy .heading-sans {
-  font-family: var(--font-sans);
-}
-
 .introduction {
   max-inline-size: 62ch;
   margin: calc(var(--spacing) * 6) 0 0;

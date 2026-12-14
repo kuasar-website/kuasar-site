@@ -75,7 +75,7 @@ review rather than in a CMS.
 | `type` | enum | F | `competition` \| `research` \| `test` |
 | `competition` | string? | F | e.g. TEKNOFEST, Spaceport America Cup |
 | `status` | enum | F | `planned` \| `active` \| `flown` \| `retired`  `flown` reads "Launched" on the page. A motor that is tested on a stand is never `flown`; it stays `active` until the mission ends. A `planned` or `active` mission shows a launch date or an apogee only once it has one |
-| `launchDate` | ISO date? | F | Ships raw; any "upcoming" styling is client-derived |
+| `launchDate` | ISO date or month? | F | `2025-06-21`, or `2025-06` when the day is not on record. Ships raw; any "upcoming" styling is client-derived |
 | `apogeeMetres` | number? | F | Null until confirmed. Never guess this field |
 | `patch` | image path | F | The mission patch. **Site artwork, committed in git** at `apps/web/public/missions/<id>/patch.webp`. Clicking it opens the detail page |
 | `gallery` | image path[] | F | Photographs. **Not in git**: they go through the media host, like every other photograph |

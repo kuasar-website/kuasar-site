@@ -1,4 +1,5 @@
 import { DateTime } from "@/components/time/date-time";
+import { LAUNCH_MONTH } from "@/lib/content/missions";
 
 import { MISSION_COPY } from "./content";
 import { formatApogee, type MissionView } from "./model";
@@ -39,7 +40,15 @@ export function MissionFacts({ mission }: MissionFactsProps) {
         <div>
           <dt>{copy.labels.launchDate}</dt>
           <dd>
-            {facts.launchDate ? (
+            {facts.launchDate && LAUNCH_MONTH.test(facts.launchDate) ? (
+              <time dateTime={facts.launchDate}>
+                {new Intl.DateTimeFormat(mission.locale, {
+                  year: "numeric",
+                  month: "long",
+                  timeZone: "UTC",
+                }).format(Date.parse(`${facts.launchDate}-01T00:00:00Z`))}
+              </time>
+            ) : facts.launchDate ? (
               <DateTime startsAt={facts.launchDate} locale={mission.locale} />
             ) : (
               copy.notScheduled

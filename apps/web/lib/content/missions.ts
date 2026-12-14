@@ -31,6 +31,9 @@ export type MissionFacts = {
 
 export type Mission = Entry<MissionFacts>;
 
+/** A launch whose day is not on record is stored as its month: `2024-09`. */
+export const LAUNCH_MONTH = /^\d{4}-(?:0[1-9]|1[0-2])$/;
+
 const MISSION_TYPES = new Set<MissionType>(["competition", "research", "test"]);
 const MISSION_STATUSES = new Set<MissionLifecycleStatus>([
   "planned",
@@ -72,8 +75,11 @@ export function validateMissionFacts(raw: unknown, entryId: string): MissionFact
   let launchDate: string | null = null;
 
   if (raw.launchDate !== undefined && raw.launchDate !== null) {
-    if (typeof raw.launchDate !== "string" || parseISO(raw.launchDate) === null) {
-      fail(entryId, `"launchDate" must be a valid ISO date`);
+    if (
+      typeof raw.launchDate !== "string" ||
+      (parseISO(raw.launchDate) === null && !LAUNCH_MONTH.test(raw.launchDate))
+    ) {
+      fail(entryId, `"launchDate" must be a valid ISO date or month (YYYY-MM)`);
     }
     launchDate = raw.launchDate;
   }
