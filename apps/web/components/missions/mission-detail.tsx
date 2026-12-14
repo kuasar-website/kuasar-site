@@ -55,7 +55,7 @@ export function MissionDetail({ mission }: { readonly mission: MissionView }) {
           <div>
             <p className={styles.designation}>
               <span>{facts.year}</span>
-              {facts.competition ? <span>{facts.competition}</span> : null}
+              {facts.competition ? <span lang="en">{facts.competition}</span> : null}
               <span>{copy.statuses[facts.status]}</span>
             </p>
             <h1>{mission.name}</h1>
