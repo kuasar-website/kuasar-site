@@ -91,6 +91,11 @@
   scroll-snap-type: x proximity;
   scroll-padding-inline: calc(2 * var(--spacing));
   scroll-behavior: auto;
+
+  /* The system's light scrollbar reads as a grey bar across the dark page. A thin thumb in
+     the muted text colour on a clear track keeps it visible without that. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-muted) transparent;
 }
 
 .entries {
