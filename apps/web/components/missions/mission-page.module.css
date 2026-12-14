@@ -1,0 +1,537 @@
+/* One mission's page. The accent comes from the mission's own data (its wrap or its mark)
+   and is used for lines and markers only, never for text: not every accent is light
+   enough to read on the canvas. */
+.page {
+  --mission-accent: var(--color-orbit-400);
+  --stage-length: min(34rem, 150vw);
+}
+
+/* The label face, wherever this page sets a small caption. Inside :where() so that it
+   has no weight of its own and any rule below can adjust it. */
+:where(.ledger dt, .table thead th, .number, .marker, .neighbours small, .table em) {
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.header {
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
+  padding-block: var(--space-section-tight) 0;
+  margin-inline: auto;
+}
+
+.title {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-start: 2.5rem;
+}
+
+.patch {
+  inline-size: 7.5rem;
+  block-size: auto;
+}
+
+.designation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.title > div::before {
+  display: block;
+  inline-size: 3rem;
+  block-size: 3px;
+  margin-block-end: 0.875rem;
+  content: "";
+  background: var(--mission-accent);
+}
+
+.title h1 {
+  margin: 0.75rem 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 15vw, 9.5rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.summary {
+  max-inline-size: 38rem;
+  margin: 1.25rem 0 0;
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+
+.notice {
+  max-inline-size: var(--container-prose);
+  padding: 1.5rem;
+  border-inline-start: 3px solid var(--mission-accent);
+  margin-block-start: 2rem;
+  background: var(--color-surface);
+}
+
+.notice h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+}
+
+/* The drawing and the ledger. A rocket is 22 times longer than it is wide: on a phone it
+   stands nose up beside the ledger, on a wide screen it lies across the page above it. */
+.overview {
+  display: grid;
+  align-items: start;
+  gap: 2rem 1.5rem;
+  margin-block-start: 3rem;
+}
+
+.stage svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.ledger {
+  display: grid;
+  margin: 0;
+  gap: 0 2rem;
+}
+
+.ledger div {
+  padding-block: 0.75rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.ledger dd {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+}
+
+.page[data-kind="motor"] .overview .stage {
+  inline-size: min(100%, 20rem);
+  margin-inline: auto;
+}
+
+/* The cutaway: numbered markers over the drawing, the same numbers in the list. */
+.cutaway {
+  display: grid;
+  margin-block-start: 3rem;
+  container-type: inline-size;
+}
+
+/* Above the drawing in the stacking order: each marker's line runs down into it. */
+.markers {
+  position: relative;
+  z-index: 1;
+  block-size: calc(var(--marker-rows) * 1.5rem + 0.75rem);
+}
+
+.marker {
+  position: absolute;
+  inset-block-end: calc(var(--row) * 1.5rem + 0.75rem);
+  inset-inline-start: calc(var(--at) * 100%);
+  color: var(--color-ink);
+  line-height: 1.5rem;
+  transform: translateX(-50%);
+}
+
+.marker::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+
+  /* Down to the part itself: the drawing is as wide as the container, so its height
+     is known from its proportions. */
+  block-size: calc(
+    var(--row) * 1.5rem + 0.75rem + var(--depth) * 100cqi * var(--drawing-h) / var(--drawing-w)
+  );
+  content: "";
+  background: var(--mission-accent);
+}
+
+.legend {
+  margin-block-start: 2rem;
+}
+
+.legend ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.number {
+  flex: none;
+  line-height: 1.5rem;
+}
+
+.legend li {
+  display: flex;
+  gap: 0.875rem;
+  padding-block: 0.625rem;
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-ink);
+  break-inside: avoid;
+}
+
+.footnote {
+  max-inline-size: 38rem;
+  margin: 1.5rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.sr-only {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The mission's own section. */
+.steps {
+  display: grid;
+  padding: 0;
+  margin: 3rem 0 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.steps li {
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--color-border);
+  counter-increment: step;
+}
+
+.steps li::before {
+  display: block;
+  content: counter(step, decimal-leading-zero);
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.steps h3 {
+  margin: 0.5rem 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.steps p {
+  max-inline-size: 34rem;
+  margin: 0.5rem 0 0;
+}
+
+.stats {
+  display: grid;
+  padding: 0;
+  margin: 3rem 0 0;
+  gap: 0 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  list-style: none;
+}
+
+.stats li {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.stats strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.table {
+  inline-size: 100%;
+  max-inline-size: 44rem;
+  margin-block-start: 3rem;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding-block: 0.875rem;
+  border-block-start: 1px solid var(--color-border);
+  text-align: start;
+}
+
+.table tbody th {
+  color: var(--color-ink);
+  font-weight: 400;
+}
+
+.table td,
+.table th + th {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.table tr[data-chosen] th {
+  box-shadow: inset 3px 0 0 var(--mission-accent);
+  font-weight: 600;
+  padding-inline-start: 1rem;
+}
+
+.table tr[data-chosen] td {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.table em {
+  margin-inline-start: 0.875rem;
+}
+
+/* The record: the mission's own text, then photographs and links when there are any. */
+.record > div {
+  margin-block-start: 3rem;
+}
+
+.extra {
+  max-inline-size: var(--container-prose);
+  margin-block-start: var(--space-section-tight);
+}
+
+.extra h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+}
+
+.gallery,
+.links {
+  display: grid;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  gap: 1rem;
+  list-style: none;
+}
+
+.gallery li {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-border);
+}
+
+.gallery img {
+  object-fit: cover;
+}
+
+.links span {
+  display: block;
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+}
+
+/* The missions on either side: older on the left, newer on the right. */
+.neighbours {
+  display: grid;
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
+  padding-block: 2rem var(--space-section);
+  border-block-start: 1px solid var(--color-border);
+  margin-inline: auto;
+  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.neighbours a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.neighbours a:last-child {
+  flex-direction: row-reverse;
+  text-align: end;
+}
+
+.neighbours a:focus-visible {
+  outline: 2px solid var(--color-orbit-400);
+  outline-offset: 6px;
+}
+
+.neighbours img {
+  flex: none;
+  inline-size: clamp(3.5rem, 12vw, 5.5rem);
+  block-size: auto;
+  transition-duration: var(--duration-base);
+  transition-property: transform;
+  transition-timing-function: var(--ease-out);
+}
+
+.neighbours span {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.neighbours strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .neighbours a:hover img {
+    transform: rotate(-4deg) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neighbours img {
+    transition: none;
+  }
+
+  .neighbours a:hover img {
+    transform: none;
+  }
+}
+
+/* Phones: a rocket stands nose up. The drawing is turned a quarter turn, so its box is
+   sized by hand from the drawing's own proportions. */
+@media (width < 48rem) {
+  .page[data-kind="rocket"] .overview {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .page[data-kind="rocket"] .stage {
+    position: relative;
+    inline-size: calc(var(--stage-length) * var(--drawing-h) / var(--drawing-w));
+    block-size: var(--stage-length);
+  }
+
+  .page[data-kind="rocket"] .stage svg {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: var(--stage-length);
+    block-size: calc(var(--stage-length) * var(--drawing-h) / var(--drawing-w));
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .page[data-kind="rocket"] .cutaway {
+    align-items: start;
+    container-type: normal;
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .page[data-kind="rocket"] .cutaway .stage {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .page[data-kind="rocket"] .markers {
+    inline-size: calc(var(--marker-rows) * 1.75rem + 0.5rem);
+    block-size: var(--stage-length);
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .page[data-kind="rocket"] .marker {
+    inset-block: calc(var(--at) * 100%) auto;
+    inset-inline-start: calc(var(--row) * 1.75rem + 0.75rem);
+    transform: translateY(-50%);
+  }
+
+  .page[data-kind="rocket"] .marker::after {
+    inset-block-start: 50%;
+    inset-inline: auto 100%;
+    inline-size: calc(
+      var(--row) * 1.75rem + 0.75rem + var(--depth) * var(--stage-length) * var(--drawing-h) /
+        var(--drawing-w)
+    );
+    block-size: 1px;
+    margin-inline-end: 0.25rem;
+  }
+
+  .page[data-kind="rocket"] .legend {
+    margin-block-start: 0;
+    margin-inline-start: 1rem;
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (width >= 48rem) {
+  .title {
+    align-items: end;
+    gap: 2.5rem;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .patch {
+    inline-size: clamp(10rem, 16vw, 13.75rem);
+  }
+
+  .ledger {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+
+  .page[data-kind="motor"] .overview {
+    gap: 4rem;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  }
+
+  .page[data-kind="motor"] .cutaway {
+    max-inline-size: 56rem;
+  }
+
+  .legend ol {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  .steps {
+    gap: 0 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 64rem) {
+  .header {
+    padding-block-start: var(--space-section);
+  }
+
+  .legend ol {
+    columns: 3;
+  }
+}

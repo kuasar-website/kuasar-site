@@ -1,102 +1,156 @@
 import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties } from "react";
 
 import { ActionLink } from "@/components/ui/action-link";
+import { Section } from "@/components/ui/section";
 
 import { MISSION_COPY } from "./content";
 import { parseMissionBody } from "./markdown";
-import { MissionFacts } from "./mission-facts";
+import { MissionCutaway, MissionDrawing } from "./mission-drawing";
+import { MissionLedger } from "./mission-ledger";
 import { MissionProse } from "./mission-prose";
-import { archivePath, type MissionView } from "./model";
-import styles from "./missions.module.css";
+import { MissionUniqueBlock } from "./mission-unique";
+import { archivePath, missionNeighbours, type MissionView } from "./model";
+import { MISSION_UNIQUE } from "./unique";
+import styles from "./mission-page.module.css";
 
+/**
+ * One mission. Every mission page has the same order: header, the drawing with the facts
+ * ledger, the cutaway, the mission's own section, its record, the missions on either side.
+ * The accent and the one unique section are what make a page that mission's
+ * (docs/adr/0007). Nothing here runs in the browser: reveals and hovers are CSS.
+ */
 export function MissionDetail({ mission }: { readonly mission: MissionView }) {
   const copy = MISSION_COPY[mission.locale];
+  const { facts } = mission;
   const parsed = parseMissionBody(
     mission.body,
-    mission.facts.gallery,
+    facts.gallery,
     `Mission "${mission.id}", ${mission.locale}.mdx`,
   );
+  const unique = MISSION_UNIQUE[mission.id]?.[mission.locale];
+  const { newer, older } = missionNeighbours(mission);
+  const accent = facts.accent
+    ? ({ "--mission-accent": facts.accent } as CSSProperties)
+    : undefined;
 
   return (
-    <article className={styles.page}>
-      <ActionLink href={archivePath(mission.locale)} variant="text">
-        {copy.backToArchive}
-      </ActionLink>
+    <article className={styles.page} data-kind={facts.drawing?.kind} style={accent}>
+      <header className={styles.header}>
+        <ActionLink href={archivePath(mission.locale)} variant="text">
+          {copy.backToArchive}
+        </ActionLink>
 
-      {mission.translationStatus === "incomplete" ? (
-        <aside className={styles["translation-notice"]}>
-          <h2>{copy.incompleteTitle}</h2>
-          <p>{copy.incompleteBody}</p>
-          <ActionLink href={mission.alternateHref} variant="text">
-            {copy.incompleteLink}
-          </ActionLink>
-        </aside>
-      ) : null}
-
-      <header className={styles["detail-hero"]}>
-        <div className={styles["detail-copy"]}>
-          <p className={styles.eyebrow}>{copy.detailEyebrow}</p>
-          <h1>{mission.name}</h1>
-          <p className={styles.introduction}>{mission.summary}</p>
-        </div>
-        <div className={styles["detail-patch"]}>
+        <div className={styles.title}>
           {/* Site artwork (docs/adr/0007): a plain image, not the media-host loader. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt={copy.patchAlt(mission.name)}
+            className={styles.patch}
             height={480}
-            src={mission.facts.patch}
+            src={facts.patch}
             width={480}
           />
+          <div>
+            <p className={styles.designation}>
+              <span>{facts.year}</span>
+              {facts.competition ? <span>{facts.competition}</span> : null}
+              <span>{copy.statuses[facts.status]}</span>
+            </p>
+            <h1>{mission.name}</h1>
+            <p className={styles.summary}>{mission.summary}</p>
+          </div>
+        </div>
+
+        {mission.translationStatus === "incomplete" ? (
+          <aside className={styles.notice}>
+            <h2>{copy.incompleteTitle}</h2>
+            <p>{copy.incompleteBody}</p>
+            <ActionLink href={mission.alternateHref} variant="text">
+              {copy.incompleteLink}
+            </ActionLink>
+          </aside>
+        ) : null}
+
+        <div className={styles.overview}>
+          {facts.drawing ? <MissionDrawing drawing={facts.drawing} mission={mission} /> : null}
+          <MissionLedger mission={mission} />
         </div>
       </header>
 
-      <MissionFacts mission={mission} />
-      <MissionProse parsed={parsed} />
+      {facts.drawing ? (
+        <Section
+          headline={copy.inside[facts.drawing.kind].headline}
+          label={copy.inside[facts.drawing.kind].label}
+          lede={copy.inside[facts.drawing.kind].lede}
+        >
+          <MissionCutaway drawing={facts.drawing} mission={mission} />
+        </Section>
+      ) : null}
 
-      {parsed.gallery.length > 0 ? (
-        <section aria-labelledby="mission-gallery-heading" className={styles["detail-section"]}>
-          <h2 id="mission-gallery-heading">{copy.galleryTitle}</h2>
-          <ul className={styles.gallery}>
-            {parsed.gallery.map((image) => (
-              <li key={image.src}>
-                <div className={styles["gallery-image"]}>
+      {unique ? (
+        <Section headline={unique.headline} label={unique.label} lede={unique.lede}>
+          <MissionUniqueBlock block={unique.block} locale={mission.locale} />
+          <p className={styles.footnote}>{unique.note}</p>
+        </Section>
+      ) : null}
+
+      <Section headline={copy.recordHeadline} label={copy.recordLabel}>
+        <div className={styles.record}>
+          <MissionProse parsed={parsed} />
+        </div>
+
+        {parsed.gallery.length > 0 ? (
+          <div className={styles.extra}>
+            <h3>{copy.galleryTitle}</h3>
+            <ul className={styles.gallery}>
+              {parsed.gallery.map((image) => (
+                <li key={image.src}>
                   <Image alt={image.alt} fill sizes="(max-width: 48rem) 100vw, 50vw" src={image.src} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
-      {mission.facts.links.length > 0 ? (
-        <section aria-labelledby="mission-links-heading" className={styles["detail-section"]}>
-          <h2 id="mission-links-heading">{copy.linksTitle}</h2>
-          <ul className={styles["link-list"]}>
-            {mission.facts.links.map((link) => (
-              <li key={link.url}>
-                <ActionLink href={link.url} rel="noopener" target="_blank" variant="text">
-                  {link.label}
-                </ActionLink>
-                <span className={styles["external-notice"]}>{copy.externalNotice}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+        {facts.links.length > 0 ? (
+          <div className={styles.extra}>
+            <h3>{copy.linksTitle}</h3>
+            <ul className={styles.links}>
+              {facts.links.map((link) => (
+                <li key={link.url}>
+                  <ActionLink href={link.url} rel="noopener" target="_blank" variant="text">
+                    {link.label}
+                  </ActionLink>
+                  <span>{copy.externalNotice}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </Section>
 
-      {mission.facts.team.length > 0 ? (
-        <section aria-labelledby="mission-team-heading" className={styles["detail-section"]}>
-          <h2 id="mission-team-heading">{copy.teamTitle}</h2>
-          <ul className={styles["team-list"]}>
-            {mission.facts.team.map((member) => (
-              <li key={`${member.name}-${member.role}`}>
-                <strong>{member.name}</strong>
-                <span>{member.role}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {newer || older ? (
+        <nav aria-label={copy.neighboursTitle} className={styles.neighbours}>
+          {[
+            { view: older, label: copy.older },
+            { view: newer, label: copy.newer },
+          ].map(({ view, label }) =>
+            view ? (
+              <Link href={view.href} key={view.id}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img alt="" height={480} loading="lazy" src={view.facts.patch} width={480} />
+                <span>
+                  <small>{label}</small>
+                  <strong>{view.name}</strong>
+                </span>
+              </Link>
+            ) : (
+              <span key={label} />
+            ),
+          )}
+        </nav>
       ) : null}
     </article>
   );

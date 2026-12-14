@@ -91,8 +91,6 @@ Phase 2, merged into `main` as pull request 58:
   permission is recorded; the loader still never requests sponsors.
 - The Summit emblem is the drawing from the official lockup, the same for every year. A
   different emblem per year would need a new CMS field.
-- `requiresSansHeading` in the missions code is a leftover of the old display face; remove
-  it when the Missions page is rebuilt.
 - Events is redesigned. Its suite passed against the new design without changes. On
   2026-12-13 the real CMS held four Stellar Talks and no
   Nebula Night, so the film nights have only been seen with mock content. The uploaded
@@ -342,8 +340,8 @@ Branch `redesign/missions-pages`, cut from `feat/kocbasi-mission` (pull request 
 still open). Two pull requests are planned: the drawings and the mission pages, then the
 archive and its scroll scene.
 
-**Done: the measured reference and the four drawings (steps 1 and 2).** Waiting for the
-owner to approve how the drawings look before any page is built around them.
+**Done: the measured reference and the four drawings (steps 1 and 2).** The owner approved
+the drawings on 2026-12-14.
 
 - `scripts/missions/measure.py` reads the CAD meshes (not in git) and writes
   `scripts/missions/data/<id>.measured.json`: length, body radius, nose profile, fin
@@ -374,7 +372,27 @@ detail): the colours of each nose cone and fin set, which of the two forward par
 the drogue and which the payload's, whether TANK's April 2025 assembly is the rocket that
 launched, the lower-body wrap of ORIJIN-3C48, and the missing ORIJIN-3C273 payload model.
 
-**Next:** the mission pages (step 3), then the archive and the scroll scene (step 4).
+**Done: the mission pages (step 3), first pull request.**
+
+- `apps/web/components/missions/mission-detail.tsx` is the shared page: header (patch,
+  name, year, competition, status), the drawing with the facts ledger, the cutaway with a
+  numbered marker on each part, the mission's own section, its record, the missions on
+  either side. A rocket lies across the page on wide screens and stands nose up on phones.
+- Nothing on a mission page runs in the browser beyond the site shell: the drawings are
+  server-rendered SVG, and the only motion is a CSS hover. The route keeps the default
+  budget (0 KB of deferred animation code); first-load JavaScript measured 143.2 KB
+  against 175 KB.
+- `index.json` gained `accent`, `specs` and `drawing` (`design/content-model.md`). The
+  generator checks every drawn part that names its CAD bodies against the measured file.
+- The unique sections: TANK's planned flight and its reaction wheel, ORIJIN-3C273's six
+  nose profiles, ORIJIN-3C48 as the first rocket, Koçbaşı's feed line from tank to nozzle.
+  Every figure in them is a design or simulation value and says so.
+- The archive page still uses the old components (`mission-archive.tsx`,
+  `mission-facts.tsx`, `missions.module.css`); the second pull request replaces them.
+
+Not checked: a real phone, a screen reader, Lighthouse. The team should read the Turkish.
+
+**Next:** the archive and the scroll scene (step 4), second pull request.
 
 ## Left over from the triage
 
