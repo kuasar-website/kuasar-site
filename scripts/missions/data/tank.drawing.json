@@ -1,0 +1,289 @@
+{
+  "id": "tank",
+  "source": "25.04.05_teknofest_incomplete_assembly.step (5 April 2025); wrap artwork; TANK poster",
+  "tail": [
+    {
+      "fill": "#373a26",
+      "profile": [
+        [
+          0,
+          68
+        ],
+        [
+          20,
+          68
+        ]
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "motor-body",
+      "from": 10,
+      "to": 1366
+    },
+    {
+      "id": "upper-body",
+      "from": 1366,
+      "to": 2606
+    },
+    {
+      "id": "nose",
+      "from": 2606,
+      "to": 3058.9
+    }
+  ],
+  "livery": {
+    "fin": "#d43d2a",
+    "finEdge": "#8f2a20",
+    "tail": "#373a26",
+    "base": {
+      "motor-body": "#7d773f",
+      "upper-body": "#7d773f",
+      "nose": "#d43d2a"
+    },
+    "marks": [
+      {
+        "type": "flames",
+        "section": "motor-body",
+        "from": 250,
+        "to": 486,
+        "fill": "#d43d2a",
+        "line": "#4a1f22",
+        "seed": 7
+      },
+      {
+        "type": "flames",
+        "section": "upper-body",
+        "from": 2461,
+        "to": 2326,
+        "fill": "#d43d2a",
+        "line": "#4a1f22",
+        "seed": 3
+      },
+      {
+        "type": "band",
+        "section": "motor-body",
+        "from": 10,
+        "to": 250,
+        "fill": "#d43d2a"
+      },
+      {
+        "type": "key",
+        "section": "motor-body",
+        "from": 640,
+        "to": 675,
+        "fill": "#373a26",
+        "line": "#7d773f"
+      },
+      {
+        "type": "key",
+        "section": "motor-body",
+        "from": 1296,
+        "to": 1331,
+        "fill": "#373a26",
+        "line": "#7d773f"
+      },
+      {
+        "type": "band",
+        "section": "upper-body",
+        "from": 1366,
+        "to": 1791,
+        "fill": "#373a26"
+      },
+      {
+        "type": "wordmark",
+        "section": "upper-body",
+        "from": 1408,
+        "to": 1758,
+        "fill": "#d43d2a"
+      },
+      {
+        "type": "key",
+        "section": "upper-body",
+        "from": 1807,
+        "to": 1842,
+        "fill": "#373a26",
+        "line": "#7d773f"
+      },
+      {
+        "type": "tank",
+        "section": "upper-body",
+        "from": 1854,
+        "to": 1989,
+        "fill": "#373a26"
+      },
+      {
+        "type": "key",
+        "section": "upper-body",
+        "from": 2012,
+        "to": 2048,
+        "fill": "#373a26",
+        "line": "#7d773f"
+      },
+      {
+        "type": "band",
+        "section": "upper-body",
+        "from": 2461,
+        "to": 2587,
+        "fill": "#d43d2a"
+      },
+      {
+        "type": "band",
+        "section": "nose",
+        "from": 2988.9,
+        "to": 3058.9,
+        "fill": "#c9c6c0"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "motor",
+      "kind": "motor",
+      "from": 12.7,
+      "to": 1123,
+      "r": 50.4,
+      "bodies": [
+        804
+      ],
+      "en": "Rocket motor",
+      "tr": "Roket motoru",
+      "note": "Aerotech N3300 per the TANK poster"
+    },
+    {
+      "id": "ring-1",
+      "kind": "structure",
+      "from": 426,
+      "to": 441,
+      "r": 65,
+      "hole": 50.4,
+      "en": "Centering ring",
+      "tr": "Merkezleme halkası"
+    },
+    {
+      "id": "ring-2",
+      "kind": "structure",
+      "from": 826,
+      "to": 841,
+      "r": 65,
+      "hole": 50.4,
+      "en": "Centering ring",
+      "tr": "Merkezleme halkası"
+    },
+    {
+      "id": "motor-bulkhead",
+      "kind": "structure",
+      "from": 1123,
+      "to": 1140,
+      "r": 65,
+      "en": "Motor bulkhead",
+      "tr": "Motor sabitleme duvarı"
+    },
+    {
+      "id": "coupler",
+      "kind": "sleeve",
+      "from": 1226,
+      "to": 1526,
+      "r": 65,
+      "bodies": [
+        801
+      ],
+      "en": "Integration body",
+      "tr": "Entegrasyon gövdesi"
+    },
+    {
+      "id": "main-chute",
+      "kind": "chute",
+      "from": 1204,
+      "to": 1692,
+      "r": 54,
+      "bodies": [
+        795
+      ],
+      "en": "Main parachute",
+      "tr": "Ana paraşüt"
+    },
+    {
+      "id": "gas-lower",
+      "kind": "recovery",
+      "from": 1716,
+      "to": 1772,
+      "r": 40,
+      "en": "Hot gas generator",
+      "tr": "Sıcak gaz üreteci",
+      "note": "two hot gas generators on each avionics bulkhead per the poster; not found in the CAD file"
+    },
+    {
+      "id": "avionics",
+      "kind": "avionics",
+      "from": 1772,
+      "to": 2065,
+      "r": 62,
+      "en": "Avionics bay",
+      "tr": "Aviyonik"
+    },
+    {
+      "id": "gas-upper",
+      "kind": "recovery",
+      "from": 2065,
+      "to": 2121,
+      "r": 40,
+      "en": "Hot gas generator",
+      "tr": "Sıcak gaz üreteci",
+      "note": "per the poster; not found in the CAD file"
+    },
+    {
+      "id": "payload",
+      "kind": "payload",
+      "from": 2145,
+      "to": 2386,
+      "r": 60,
+      "wheel": [
+        2352,
+        2362,
+        40
+      ],
+      "drive": [
+        2312,
+        2352,
+        14
+      ],
+      "en": "Payload: reaction wheel",
+      "tr": "Görev yükü: tepki çarkı"
+    },
+    {
+      "id": "chute-a",
+      "kind": "chute2",
+      "from": 2464,
+      "to": 2604,
+      "r": 54,
+      "bodies": [
+        805
+      ],
+      "en": "Drogue or payload parachute",
+      "tr": "Sürüklenme veya görev yükü paraşütü"
+    },
+    {
+      "id": "chute-b",
+      "kind": "chute3",
+      "from": 2605,
+      "to": 2775,
+      "r": 54,
+      "bodies": [
+        806
+      ],
+      "en": "Drogue or payload parachute",
+      "tr": "Sürüklenme veya görev yükü paraşütü"
+    },
+    {
+      "id": "nose-bulkhead",
+      "kind": "structure",
+      "from": 2771,
+      "to": 2816,
+      "r": 32.5,
+      "en": "Nose cone bulkhead",
+      "tr": "Burun konisi duvarı"
+    }
+  ]
+}

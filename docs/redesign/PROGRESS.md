@@ -336,6 +336,46 @@ Order of work, one pull request each:
 4. Headline text choreography, at most three headlines.
 5. The Lenis trial, with a recording with and without it.
 
+## Missions pages, started 2026-12-14
+
+Branch `redesign/missions-pages`, cut from `feat/kocbasi-mission` (pull request 78 was
+still open). Two pull requests are planned: the drawings and the mission pages, then the
+archive and its scroll scene.
+
+**Done: the measured reference and the four drawings (steps 1 and 2).** Waiting for the
+owner to approve how the drawings look before any page is built around them.
+
+- `scripts/missions/measure.py` reads the CAD meshes (not in git) and writes
+  `scripts/missions/data/<id>.measured.json`: length, body radius, nose profile, fin
+  outline, and every large body's position along the axis.
+- `scripts/missions/data/<id>.drawing.json` is written by hand: section joints, the parts
+  with their names in both languages, and the livery. Stations are millimetres from the
+  tail.
+- `node scripts/missions/draw.mjs` builds `apps/web/public/missions/<id>/rocket.svg` (the
+  outside, in its wrap) and `cutaway.svg` (internal parts as groups with `data-part`).
+  Koçbaşı also gets `motor.svg`, the motor without its stand, for the true-scale line-up.
+  The largest file is under 8 KB.
+
+What the measuring found:
+
+- The STEP files carry no part names: every product is named "0". Names come from the
+  SolidWorks file names, the three design reports and the TANK poster.
+- TANK's nose is a Von Kármán profile and ORIJIN-3C273's an LV-Haack, both 453 mm; the CAD
+  matches what the poster and the report say. ORIJIN-3C48's is 200 mm.
+- ORIJIN-3C273's CAD file has no payload: the bay between the avionics and the nose
+  parachutes is empty. The drawing shows it as a dashed outline.
+- ORIJIN-3C48 measures 2597.5 mm in the CAD; its design report says 2400 mm.
+- Koçbaşı's CAD has no test stand. The stand in the drawing is from the figures in its
+  design report (frame 500 by 390 mm, motor axis 468 mm above the floor).
+- None of the reports states a flight or hot-fire result.
+
+To confirm with the club president (the list sent to the owner at the checkpoint has the
+detail): the colours of each nose cone and fin set, which of the two forward parachutes is
+the drogue and which the payload's, whether TANK's April 2025 assembly is the rocket that
+launched, the lower-body wrap of ORIJIN-3C48, and the missing ORIJIN-3C273 payload model.
+
+**Next:** the mission pages (step 3), then the archive and the scroll scene (step 4).
+
 ## Left over from the triage
 
 - Pull requests 55, 56 and 43 are merged.

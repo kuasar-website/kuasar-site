@@ -1,0 +1,283 @@
+{
+  "id": "orijin-3c48",
+  "source": "Final_Assembly.step (solids only); upper wrap artwork; all-missions poster for the lower body",
+  "tail": [
+    {
+      "fill": "#3a3540",
+      "profile": [
+        [
+          0,
+          27
+        ],
+        [
+          27.5,
+          20
+        ]
+      ]
+    },
+    {
+      "fill": "#8b0000",
+      "profile": [
+        [
+          19.5,
+          64.5
+        ],
+        [
+          27.5,
+          64.5
+        ]
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "motor-body",
+      "from": 27.5,
+      "to": 1347.5
+    },
+    {
+      "id": "upper-body",
+      "from": 1347.5,
+      "to": 2397.5
+    },
+    {
+      "id": "nose",
+      "from": 2397.5,
+      "to": 2597.5
+    }
+  ],
+  "livery": {
+    "fin": "#f4efe6",
+    "finEdge": "#8b0000",
+    "tail": "#5c5560",
+    "base": {
+      "motor-body": "#f4efe6",
+      "upper-body": "#f4efe6",
+      "nose": "#f4efe6"
+    },
+    "marks": [
+      {
+        "type": "checker",
+        "section": "motor-body",
+        "from": 280,
+        "to": 925,
+        "fill": "#8b0000",
+        "cell": 43
+      },
+      {
+        "type": "band",
+        "section": "motor-body",
+        "from": 925,
+        "to": 965,
+        "fill": "#8b0000"
+      },
+      {
+        "type": "checker",
+        "section": "upper-body",
+        "from": 1347.5,
+        "to": 1670,
+        "fill": "#8b0000",
+        "cell": 43
+      },
+      {
+        "type": "band",
+        "section": "upper-body",
+        "from": 1670,
+        "to": 1692,
+        "fill": "#8b0000"
+      },
+      {
+        "type": "band",
+        "section": "upper-body",
+        "from": 1784,
+        "to": 1820,
+        "fill": "#8b0000"
+      },
+      {
+        "type": "checker",
+        "section": "upper-body",
+        "from": 1820,
+        "to": 2069,
+        "fill": "#8b0000",
+        "cell": 43,
+        "y": [
+          -1,
+          0
+        ]
+      },
+      {
+        "type": "wordmark",
+        "section": "upper-body",
+        "from": 1853,
+        "to": 2036,
+        "fill": "#17131f",
+        "side": 0.5
+      },
+      {
+        "type": "band",
+        "section": "upper-body",
+        "from": 2069,
+        "to": 2104,
+        "fill": "#8b0000"
+      },
+      {
+        "type": "band",
+        "section": "upper-body",
+        "from": 2162,
+        "to": 2184,
+        "fill": "#8b0000"
+      },
+      {
+        "type": "checker",
+        "section": "upper-body",
+        "from": 2184,
+        "to": 2397.5,
+        "fill": "#8b0000",
+        "cell": 43
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "motor",
+      "kind": "motor",
+      "from": 0,
+      "to": 963,
+      "r": 39.7,
+      "nozzle": 27,
+      "bodies": [
+        55,
+        49
+      ],
+      "en": "Rocket motor",
+      "tr": "Roket motoru",
+      "note": "Aerotech M1850 per the poster"
+    },
+    {
+      "id": "ring-1",
+      "kind": "structure",
+      "from": 40.5,
+      "to": 55.5,
+      "r": 61.5,
+      "hole": 40,
+      "en": "Centering ring",
+      "tr": "Merkezleme halkası"
+    },
+    {
+      "id": "ring-2",
+      "kind": "structure",
+      "from": 200.5,
+      "to": 215.5,
+      "r": 61.5,
+      "hole": 40,
+      "en": "Centering ring",
+      "tr": "Merkezleme halkası"
+    },
+    {
+      "id": "ring-3",
+      "kind": "structure",
+      "from": 589.5,
+      "to": 604.5,
+      "r": 61.5,
+      "hole": 40,
+      "en": "Centering ring",
+      "tr": "Merkezleme halkası"
+    },
+    {
+      "id": "motor-bulkhead",
+      "kind": "structure",
+      "from": 958,
+      "to": 983,
+      "r": 61.5,
+      "en": "Motor bulkhead",
+      "tr": "Motor sabitleme duvarı"
+    },
+    {
+      "id": "coupler",
+      "kind": "sleeve",
+      "from": 1250,
+      "to": 1445,
+      "r": 61.5,
+      "bodies": [
+        52
+      ],
+      "en": "Integration body",
+      "tr": "Entegrasyon gövdesi"
+    },
+    {
+      "id": "main-chute",
+      "kind": "chute",
+      "from": 1019.5,
+      "to": 1519.5,
+      "r": 50,
+      "bodies": [
+        187
+      ],
+      "en": "Main parachute",
+      "tr": "Ana paraşüt"
+    },
+    {
+      "id": "gas-lower",
+      "kind": "recovery",
+      "from": 1575.5,
+      "to": 1601.5,
+      "r": 40,
+      "en": "Black powder capsules",
+      "tr": "Barut kapsülleri"
+    },
+    {
+      "id": "avionics",
+      "kind": "avionics",
+      "from": 1601.5,
+      "to": 1801.5,
+      "r": 59,
+      "en": "Avionics bay",
+      "tr": "Aviyonik"
+    },
+    {
+      "id": "gas-upper",
+      "kind": "recovery",
+      "from": 1801.5,
+      "to": 1827.5,
+      "r": 40,
+      "en": "Black powder capsules",
+      "tr": "Barut kapsülleri"
+    },
+    {
+      "id": "payload",
+      "kind": "payload",
+      "from": 1886.5,
+      "to": 2086.5,
+      "r": 57.5,
+      "bodies": [
+        168
+      ],
+      "en": "Payload: Geiger counter",
+      "tr": "Görev yükü: Geiger sayacı"
+    },
+    {
+      "id": "chute-a",
+      "kind": "chute2",
+      "from": 2115.5,
+      "to": 2315.5,
+      "r": 50,
+      "bodies": [
+        189
+      ],
+      "en": "Payload parachute",
+      "tr": "Görev yükü paraşütü"
+    },
+    {
+      "id": "chute-b",
+      "kind": "chute3",
+      "from": 2315.5,
+      "to": 2465.5,
+      "r": 50,
+      "bodies": [
+        188
+      ],
+      "en": "Drogue parachute",
+      "tr": "Sürüklenme paraşütü"
+    }
+  ]
+}

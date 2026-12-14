@@ -1,0 +1,642 @@
+{
+  "id": "kocbasi",
+  "source": "KOCBASI_Hibrit_Roket_Motoru.step for the motor; the design report's section view (part names, bore sizes) and stand figures (frame 500 x 390 mm, motor axis 468 mm above the floor)",
+  "note": "Stations are millimetres from the oxidiser inlet along the motor's axis (CAD z + 76.2). The CAD holds the motor, its fittings and two pressure sensors. It has no test stand.",
+  "length": 213.1,
+  "view": [
+    -165,
+    -195,
+    550,
+    680
+  ],
+  "parts": [
+    {
+      "id": "inlet",
+      "kind": "structure",
+      "ext": "#a09eaa",
+      "bodies": [
+        12
+      ],
+      "en": "Oxidiser inlet fitting",
+      "tr": "Oksitleyici giriş rakoru",
+      "rings": [
+        [
+          0,
+          3.6,
+          3.6,
+          8.8
+        ],
+        [
+          3.6,
+          13.6,
+          3.6,
+          10.1
+        ],
+        [
+          13.6,
+          19.5,
+          3.6,
+          7
+        ],
+        [
+          19.5,
+          24,
+          3.6,
+          10.1
+        ],
+        [
+          24,
+          39.9,
+          3.6,
+          8.5
+        ]
+      ]
+    },
+    {
+      "id": "funnel",
+      "kind": "case",
+      "ext": "#c9c6c0",
+      "bodies": [
+        14
+      ],
+      "en": "Funnel",
+      "tr": "Huni",
+      "poly": [
+        [
+          24.6,
+          23
+        ],
+        [
+          66.8,
+          23
+        ],
+        [
+          66.8,
+          35
+        ],
+        [
+          71.8,
+          35
+        ],
+        [
+          71.8,
+          23
+        ],
+        [
+          81.8,
+          23
+        ],
+        [
+          81.8,
+          17
+        ],
+        [
+          55.7,
+          8.6
+        ],
+        [
+          24.6,
+          8.6
+        ]
+      ],
+      "rings": [
+        [
+          24.6,
+          66.8,
+          0,
+          23
+        ],
+        [
+          66.8,
+          71.8,
+          0,
+          35
+        ]
+      ]
+    },
+    {
+      "id": "chamber",
+      "kind": "structure",
+      "ext": "#c9c6c0",
+      "bodies": [
+        16
+      ],
+      "en": "Chamber body",
+      "tr": "Yanma odası gövdesi",
+      "poly": [
+        [
+          71.8,
+          35
+        ],
+        [
+          81.8,
+          35
+        ],
+        [
+          81.8,
+          25
+        ],
+        [
+          174.2,
+          25
+        ],
+        [
+          174.2,
+          35
+        ],
+        [
+          184.2,
+          35
+        ],
+        [
+          184.2,
+          23
+        ],
+        [
+          168,
+          23
+        ],
+        [
+          168,
+          20
+        ],
+        [
+          86,
+          20
+        ],
+        [
+          86,
+          23
+        ],
+        [
+          71.8,
+          23
+        ]
+      ],
+      "rings": [
+        [
+          71.8,
+          81.8,
+          0,
+          35
+        ],
+        [
+          81.8,
+          174.2,
+          0,
+          25
+        ],
+        [
+          174.2,
+          184.2,
+          0,
+          35
+        ]
+      ],
+      "boxes": [
+        [
+          84,
+          106,
+          -37.7,
+          -25
+        ],
+        [
+          150,
+          172,
+          -37.7,
+          -25
+        ]
+      ]
+    },
+    {
+      "id": "injector",
+      "kind": "payload",
+      "bodies": [
+        18
+      ],
+      "en": "Injector plate",
+      "tr": "Enjektör plakası",
+      "rings": [
+        [
+          81.8,
+          84.2,
+          1.5,
+          6
+        ],
+        [
+          81.8,
+          84.2,
+          8,
+          13
+        ],
+        [
+          81.8,
+          84.2,
+          15,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "liner",
+      "kind": "recovery",
+      "en": "Insulation tube",
+      "tr": "Yalıtım tüpü",
+      "rings": [
+        [
+          84.2,
+          174.2,
+          19,
+          20
+        ]
+      ],
+      "note": "glass fibre, 90 mm, per the report; not a separate solid in the CAD"
+    },
+    {
+      "id": "pre-chamber",
+      "kind": "chute3",
+      "bodies": [
+        17
+      ],
+      "en": "Pre-combustion chamber",
+      "tr": "Ön yanma odası",
+      "rings": [
+        [
+          84.2,
+          95.8,
+          17,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "igniter",
+      "kind": "board",
+      "en": "Igniter",
+      "tr": "Ateşleyici",
+      "rings": [
+        [
+          89.8,
+          95.8,
+          6.5,
+          14
+        ]
+      ],
+      "note": "ring of 28 mm outer and 13 mm inner diameter, 6 mm long, per the report; not in the CAD"
+    },
+    {
+      "id": "grain",
+      "kind": "grain",
+      "bodies": [
+        13
+      ],
+      "en": "Fuel grain (paraffin)",
+      "tr": "Yakıt bloğu (parafin)",
+      "rings": [
+        [
+          95.8,
+          160.2,
+          7.6,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "post-chamber",
+      "kind": "chute3",
+      "bodies": [
+        15
+      ],
+      "en": "Post-combustion chamber",
+      "tr": "Arka yanma odası",
+      "rings": [
+        [
+          160.2,
+          174.2,
+          17,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "graphite-nozzle",
+      "kind": "bay",
+      "bodies": [
+        5
+      ],
+      "en": "Inner nozzle (graphite)",
+      "tr": "İç lüle (grafit)",
+      "poly": [
+        [
+          174.2,
+          23
+        ],
+        [
+          210.6,
+          23
+        ],
+        [
+          210.6,
+          7
+        ],
+        [
+          203.5,
+          5.1
+        ],
+        [
+          189.6,
+          19
+        ],
+        [
+          174.2,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "steel-nozzle",
+      "kind": "case",
+      "ext": "#a09eaa",
+      "bodies": [
+        6
+      ],
+      "en": "Nozzle outer steel sleeve",
+      "tr": "Lüle dış çelik kovanı",
+      "poly": [
+        [
+          184.2,
+          35
+        ],
+        [
+          189.2,
+          35
+        ],
+        [
+          189.2,
+          25
+        ],
+        [
+          213.1,
+          25
+        ],
+        [
+          213.1,
+          7.6
+        ],
+        [
+          210.6,
+          7.6
+        ],
+        [
+          210.6,
+          23
+        ],
+        [
+          184.2,
+          23
+        ]
+      ],
+      "rings": [
+        [
+          184.2,
+          189.2,
+          0,
+          35
+        ],
+        [
+          189.2,
+          213.1,
+          0,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "sensor-1",
+      "kind": "chute",
+      "ext": "#a09eaa",
+      "bodies": [
+        1,
+        0,
+        4,
+        10
+      ],
+      "en": "Pressure sensor, pre-chamber",
+      "tr": "Basınç sensörü, ön yanma odası",
+      "boxes": [
+        [
+          88.3,
+          101.3,
+          -55.4,
+          -37.7
+        ],
+        [
+          93.2,
+          96.4,
+          -110.4,
+          -55.4
+        ],
+        [
+          85.8,
+          103.8,
+          -132,
+          -94.2
+        ],
+        [
+          84.3,
+          105.3,
+          -182.6,
+          -116
+        ]
+      ]
+    },
+    {
+      "id": "sensor-2",
+      "kind": "chute",
+      "ext": "#a09eaa",
+      "bodies": [
+        11,
+        7,
+        8,
+        2
+      ],
+      "en": "Pressure sensor, post-chamber",
+      "tr": "Basınç sensörü, arka yanma odası",
+      "boxes": [
+        [
+          154.7,
+          167.7,
+          -55.4,
+          -37.7
+        ],
+        [
+          159.6,
+          162.8,
+          -110.4,
+          -55.4
+        ],
+        [
+          152.2,
+          170.2,
+          -132,
+          -94.2
+        ],
+        [
+          150.7,
+          171.7,
+          -182.6,
+          -116
+        ]
+      ]
+    }
+  ],
+  "sectionView": [
+    -12,
+    -192,
+    238,
+    240
+  ],
+  "stand": [
+    {
+      "id": "frame",
+      "en": "Steel frame",
+      "tr": "Çelik kasa",
+      "fill": "#8c2236",
+      "boxes": [
+        [
+          -139,
+          361,
+          78,
+          118
+        ],
+        [
+          -139,
+          -99,
+          118,
+          468
+        ],
+        [
+          321,
+          361,
+          118,
+          468
+        ],
+        [
+          -139,
+          361,
+          428,
+          468
+        ],
+        [
+          -139,
+          -104,
+          28,
+          78
+        ]
+      ]
+    },
+    {
+      "id": "feet",
+      "en": "Frame anchor foot",
+      "tr": "Kasa sabitleme ayağı",
+      "fill": "#474a61",
+      "boxes": [
+        [
+          -152,
+          -86,
+          468,
+          477
+        ],
+        [
+          308,
+          374,
+          468,
+          477
+        ]
+      ]
+    },
+    {
+      "id": "rail",
+      "en": "Linear rail",
+      "tr": "Ray kızağı",
+      "fill": "#a09eaa",
+      "boxes": [
+        [
+          -60,
+          300,
+          68,
+          78
+        ]
+      ]
+    },
+    {
+      "id": "carriages",
+      "en": "Rail carriage",
+      "tr": "Ray arabası",
+      "fill": "#6f6e7d",
+      "boxes": [
+        [
+          36,
+          82,
+          54,
+          68
+        ],
+        [
+          138,
+          184,
+          54,
+          68
+        ]
+      ]
+    },
+    {
+      "id": "plate",
+      "en": "Motor mounting plate",
+      "tr": "Motor sabitleme tablası",
+      "fill": "#c9c6c0",
+      "boxes": [
+        [
+          -40,
+          236,
+          42,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "load-cell",
+      "en": "Load cell",
+      "tr": "Yük hücresi",
+      "fill": "#474a61",
+      "boxes": [
+        [
+          -104,
+          -40,
+          40,
+          62
+        ]
+      ]
+    },
+    {
+      "id": "u-bolts",
+      "en": "U-bolt",
+      "tr": "U-saplama",
+      "fill": "#6f6e7d",
+      "front": true,
+      "boxes": [
+        [
+          110,
+          114,
+          -27,
+          42
+        ],
+        [
+          142,
+          146,
+          -27,
+          42
+        ]
+      ]
+    }
+  ]
+}
