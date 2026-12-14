@@ -32,7 +32,7 @@ export const HOME_COPY = {
     missions: {
       label: "Missions",
       headline: "Flight archive",
-      lede: "Every rocket the team has built, newest first.",
+      lede: "Every rocket and motor from the team, newest first.",
       details: "Mission details",
       all: "All missions",
       year: "Year",
@@ -102,7 +102,7 @@ export const HOME_COPY = {
     missions: {
       label: "Görevler",
       headline: "Uçuş arşivi",
-      lede: "Ekibin ürettiği bütün roketler, en yenisi en üstte.",
+      lede: "Ekibin bütün roketleri ve motorları, en yenisi en üstte.",
       details: "Görev detayları",
       all: "Tüm görevler",
       year: "Yıl",

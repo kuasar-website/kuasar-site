@@ -11,6 +11,7 @@ type MissionFactsProps = {
 export function MissionFacts({ mission }: MissionFactsProps) {
   const copy = MISSION_COPY[mission.locale];
   const { facts } = mission;
+  const launched = facts.status === "flown" || facts.status === "retired";
 
   return (
     <dl className={styles.facts}>
@@ -32,20 +33,26 @@ export function MissionFacts({ mission }: MissionFactsProps) {
           <dd>{facts.competition}</dd>
         </div>
       ) : null}
-      <div>
-        <dt>{copy.labels.launchDate}</dt>
-        <dd>
-          {facts.launchDate ? (
-            <DateTime startsAt={facts.launchDate} locale={mission.locale} />
-          ) : (
-            copy.notScheduled
-          )}
-        </dd>
-      </div>
-      <div>
-        <dt>{copy.labels.apogee}</dt>
-        <dd>{formatApogee(facts.apogeeMetres, mission.locale, copy.unconfirmed)}</dd>
-      </div>
+      {/* A mission that has not launched shows these two only once it has the fact:
+          a motor on a test stand has no launch date and no apogee to wait for. */}
+      {launched || facts.launchDate ? (
+        <div>
+          <dt>{copy.labels.launchDate}</dt>
+          <dd>
+            {facts.launchDate ? (
+              <DateTime startsAt={facts.launchDate} locale={mission.locale} />
+            ) : (
+              copy.notScheduled
+            )}
+          </dd>
+        </div>
+      ) : null}
+      {launched || facts.apogeeMetres !== null ? (
+        <div>
+          <dt>{copy.labels.apogee}</dt>
+          <dd>{formatApogee(facts.apogeeMetres, mission.locale, copy.unconfirmed)}</dd>
+        </div>
+      ) : null}
     </dl>
   );
 }

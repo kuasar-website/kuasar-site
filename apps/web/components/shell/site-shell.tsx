@@ -165,7 +165,7 @@ export function SiteShell({ children, locale }: SiteShellProps) {
 
         <div className={styles["footer-base"]}>
           <p>{copy.since}</p>
-          <span aria-hidden="true" className={styles["koc-mark"]} />
+          <span aria-hidden="true" className={styles["footer-mark"]} />
         </div>
       </footer>
     </div>
