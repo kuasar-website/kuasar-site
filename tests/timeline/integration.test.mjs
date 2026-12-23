@@ -52,7 +52,7 @@ for (const locale of ['en', 'tr']) {
       if (!count) assert.equal(html, '');
       else {
         assert.match(html, locale === 'tr' ? /<em>açıklama<\/em>/ : /<strong>caption<\/strong>/);
-        assert.match(html, /<time dateTime="2026-01-01">2026-01-01<\/time>/);
+        assert.match(html, /<time dateTime="2026-01-01">2026<\/time>/);
         assert.doesNotMatch(html, /<script|data-state/);
       }
     }

@@ -14,14 +14,14 @@
  * What it serves, in the Strapi 5 REST shape the loaders in apps/web/lib parse
  * (flattened rows with `documentId` and `locale`, `meta.pagination`), for `en` and `tr`:
  *   /api/stellar-talks  /api/nebula-nights  /api/schedule-events  /api/galactic-summits
- *   /api/announcements  /api/alumni  /api/platform-projects  /api/sponsors
+ *   /api/announcements  /api/alumni  /api/platform-projects  /api/sponsors  /api/resources
  *   /api/project-platform (single type)  /uploads/<kind>-<name>-<W>x<H>.svg (placeholders)
  * Any other /api path answers with an empty collection; anything else is a Strapi 404.
  *
  * The content: Stellar Talks, the Galactic Summit 2026 edition, the first twelve Schedule
  * Events and the first Announcement mirror what the team published (the `content-snapshots`
  * branch). EVERYTHING ELSE IS FICTIONAL sample data: the Nebula Nights, alumni, Project
- * Platform, platform projects, sponsors, the summit's speakers, programme and photos, the
+ * Platform, platform projects, resources, sponsors, the summit's speakers, programme and photos, the
  * whole 2027 summit edition, the second announcement, the two schedule events dated
  * relative to today, and every translation the team has not published (marked "mock
  * translation" below).
@@ -39,6 +39,8 @@
  *   API (they are private; the loader fails if it ever sees them). The loader therefore
  *   never shows an alumni photo, here or in production.
  * - `sponsorshipPdf` is null: the loader only accepts a PDF on https://media.kuasar.org.
+ * - A resource's `file` is a made-up address on https://media.kuasar.org, the only host the
+ *   loader accepts. Nothing is there: the page lists the files, and a download link is a 404.
  */
 import { createServer } from "node:http";
 
@@ -270,10 +272,25 @@ function content(origin, now) {
       ["Uydu yer istasyonu", "Örnek özet. Hava durumu uydularının görüntülerini ve amatör radyo uydularını almak için çatıya bir anten ve alıcı kuruyoruz; çözümleme yazılımını üyelerimiz yazıyor."]),
   ];
 
+  // --- Resources: fictional. The entry's locale is the language of its file. ---
+  const file = (name, mime, size) => ({ id: ++nextId, documentId: `mockfile${name.replace(/[^a-z0-9]/g, "")}`, name, url: `https://media.kuasar.org/mock/${name}`, mime, ext: name.slice(name.lastIndexOf(".")), size });
+  const PDF = "application/pdf";
+  const resources = [
+    ...doc("mockresource01aaaaaaaaaa", {}, {
+      en: { title: "Model rocketry handbook", description: "Sample text. How a model rocket flies, from motor classes to stability, written for new members.", file: file("model-rocketry-handbook-en.pdf", PDF, 2480.6) },
+      tr: { title: "Model roketçilik el kitabı", description: "Örnek metin. Motor sınıflarından stabiliteye, bir model roketin nasıl uçtuğunu yeni üyeler için anlatır.", file: file("model-roketcilik-el-kitabi-tr.pdf", PDF, 2512.3) } }),
+    // English only: reaches /tr through the fallback, marked as English.
+    ...doc("mockresource02aaaaaaaaaa", {}, {
+      en: { title: "OpenRocket simulation guide", description: "Sample text. Setting up a first simulation and reading its stability and altitude plots.", file: file("openrocket-simulation-guide.pdf", PDF, 884) } }),
+    // Turkish only: never appears on /en.
+    ...doc("mockresource03aaaaaaaaaa", {}, {
+      tr: { title: "Atölye güvenlik kuralları", description: "Örnek metin. Atölyede çalışmadan önce her üyenin okuduğu kurallar.", file: file("atolye-guvenlik-kurallari.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", 96.4) } }),
+  ];
+
   return {
     collections: {
       "stellar-talks": stellarTalks, "nebula-nights": nebulaNights, "schedule-events": scheduleEvents,
-      "galactic-summits": [...galacticSummits, ...nextSummit], announcements, alumni, "platform-projects": platformProjects, sponsors,
+      "galactic-summits": [...galacticSummits, ...nextSummit], announcements, alumni, "platform-projects": platformProjects, resources, sponsors,
     },
     singles: { "project-platform": projectPlatform },
   };

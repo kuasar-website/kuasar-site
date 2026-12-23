@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 import { startSmoothScroll } from "./smooth-scroll";
 
@@ -34,7 +34,9 @@ const SCENE_QUERY =
 export function PatchScene({ children, className }: PatchSceneProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  // A layout effect, because the pin moves the section into an element of GSAP's own and
+  // has to be undone before React removes the section; useEffect cleans up after that.
+  useLayoutEffect(() => {
     const root = rootRef.current;
 
     if (!root) return;

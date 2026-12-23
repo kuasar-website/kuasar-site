@@ -74,7 +74,9 @@ try {
   assert.ok(sitemap.includes(`${siteUrl}/en/timeline`));
   assert.ok(sitemap.includes(`${siteUrl}/tr/zaman-cizelgesi`));
   await run(join(root, 'scripts/checks/budgets.mjs'), [], root);
-  console.log('Timeline production route checks passed: empty/populated, both locales, metadata, shell, switcher, sitemap and budgets.');
+  // The scroll sequence, in a real browser, against the fifty-entry build that is still running.
+  await run(join(root, 'tests/timeline/node_modules/@playwright/test/cli.js'), ['test', '-c', 'playwright.sequence.config.ts'], join(root, 'tests/timeline'));
+  console.log('Timeline production route checks passed: empty/populated, both locales, metadata, shell, switcher, sitemap, budgets and the scroll sequence.');
 } finally {
   await stop();
   await rm(content, { recursive: true, force: true });

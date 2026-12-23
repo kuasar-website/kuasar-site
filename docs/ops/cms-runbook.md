@@ -451,6 +451,12 @@ granted by a Super Admin before the page's Vercel Preview is reviewed
 `?status=draft` request for either type still answers 403. Without the grant the frontend
 build fails with `Strapi HTTP 403`.
 
+Resource: `find` only, granted by a Super Admin (Settings → Users & Permissions plugin →
+Roles → Public → Resource → `find` → Save). This one page does not fail the build without
+the grant: it builds with an empty list and a `[resources] Strapi HTTP 403` warning in the
+build log, so the page could ship before the grant. After granting, redeploy the site or
+publish a Resource, and check that an anonymous `?status=draft` request still answers 403.
+
 **Editing notes for Project Platform and Platform Project** (`design/content-model.md`):
 
 - `projectStatus` is your call, `current` or `past`. It is never worked out from the years.

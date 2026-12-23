@@ -1,0 +1,33 @@
+name: Tier B resources
+# Resources page: mapper and published-only loader unit tests (file on the media host only,
+# Turkish fallback, ordering, a 403 that lists nothing), the registry tag, then real
+# production builds of /en/resources and /tr/kaynaklar against a synthetic Strapi: nothing
+# published, the Content API refusing with 403, everything populated in both locales, and a
+# file off the media host that must fail the build (routes, metadata, lang, footer link,
+# switcher, 404s, sitemap, no request-time CMS fetches, budgets). Not a required check;
+# path-filtered.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "apps/cms/src/api/resource/**"
+      - "tests/resources/**"
+      - "package*.json"
+      - ".nvmrc"
+      - ".github/workflows/tier-b-resources.yml"
+permissions:
+  contents: read
+jobs:
+  resources-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node --test apps/web/lib/cms/resources.test.ts apps/web/lib/strapi/registry.test.ts apps/web/lib/strapi/revalidate.test.ts
+      - run: node tests/resources/check-routes.mjs
