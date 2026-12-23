@@ -1,0 +1,425 @@
+/* The Missions archive: a header, the rocket scene, one row per mission, and the four at
+   one scale. The patches and the drawings are the only colour on the page. */
+.page {
+  --stage-length: min(30rem, 135vw);
+
+  /* The flame sits past the rocket's tail, outside the page's width. */
+  overflow-x: clip;
+}
+
+.scene,
+.empty {
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
+  margin-inline: auto;
+}
+
+.header {
+  padding-block: var(--space-section-tight) 2.5rem;
+}
+
+.label,
+.labels li,
+.designation,
+.lineup span,
+.inset small {
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.label {
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--color-border);
+  margin: 0;
+}
+
+.header h1 {
+  margin: 2rem 0 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10.5vw, 8rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-wrap: balance;
+
+  /* Room for the cedilla of Ç and Ş, which hangs below the line. */
+  padding-block-end: 0.14em;
+}
+
+.lede {
+  max-inline-size: 36rem;
+  margin: 1.25rem 0 0;
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+
+.empty {
+  padding-block: var(--space-section-tight);
+  color: var(--color-ink-muted);
+}
+
+/* The scene, still. This is the whole thing on a phone, under reduced motion and without
+   JavaScript: the assembled rocket, the three lines and the four labels. */
+.stage {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 1rem 3rem;
+}
+
+.messages {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4.4vw, 3.25rem);
+  line-height: 1.1;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.rocket,
+.turn {
+  position: relative;
+}
+
+/* Positioned, so the wrap paints over the cutaway that lies under it. */
+.skin {
+  position: relative;
+}
+
+.turn svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* The cutaway lies exactly under the wrap and shows only while the scene runs. */
+.inside {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.flame {
+  position: absolute;
+  inset-block-start: 33%;
+  inset-inline-start: 99.4%;
+  inline-size: 11%;
+  block-size: 34%;
+  visibility: hidden;
+  background: var(--color-state-live);
+  clip-path: polygon(0 18%, 30% 0, 100% 50%, 30% 100%, 0 82%);
+  transform-origin: 0 50%;
+}
+
+.labels {
+  position: relative;
+  block-size: 1.5rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  list-style: none;
+}
+
+.labels li {
+  position: absolute;
+  inset-inline-start: calc(var(--at) * 100%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Two of the parts sit close together; below a laptop's width their labels take two rows. */
+@media (width < 64rem) {
+  .labels {
+    block-size: 3rem;
+  }
+
+  .labels li:nth-child(even) {
+    inset-block-start: 1.5rem;
+  }
+}
+
+/* The scene, running (set by the script, wide screens with motion allowed): one full
+   screen, pinned. The rocket sits in the middle; the three lines share one place above it. */
+.scene[data-scene="on"] .screen {
+  position: relative;
+  display: grid;
+  min-block-size: 100svh;
+  grid-template-rows: auto 1fr;
+}
+
+/* Everything on the pinned screen is sized against the window's height as well as its
+   width, so the rocket is never pushed off a short laptop screen. */
+.scene[data-scene="on"] .header {
+  padding-block: 5.5rem 1rem;
+}
+
+.scene[data-scene="on"] h1 {
+  margin-block-start: 1.25rem;
+  font-size: clamp(3rem, min(10.5vw, 15svh), 8rem);
+}
+
+.scene[data-scene="on"] .stage {
+  align-content: center;
+  gap: 1.5rem;
+  padding-block: 0 2rem;
+}
+
+
+
+.scene[data-scene="on"] .messages {
+  display: grid;
+  min-block-size: 1.2em;
+  font-size: clamp(1.5rem, min(4.4vw, 6svh), 3.25rem);
+}
+
+.scene[data-scene="on"] .message {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+
+.scene[data-scene="on"] .inside,
+.scene[data-scene="on"] .flame {
+  visibility: visible;
+}
+
+/* Unlit until the script lights it, so it cannot show for a frame before then. */
+.scene[data-scene="on"] .flame {
+  transform: scaleX(0);
+}
+
+.scene[data-scene="on"] .labels li {
+  opacity: 0;
+}
+
+/* The mission rows. */
+.rows {
+  padding: 0;
+  margin: 3rem 0 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+  padding-block: 2rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.patch {
+  inline-size: 7.5rem;
+  block-size: auto;
+  transition-duration: var(--duration-base);
+  transition-property: transform;
+  transition-timing-function: var(--ease-out);
+}
+
+.designation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+}
+
+.row h3 {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.row h3 a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.row h3 a:focus-visible {
+  outline: 2px solid var(--color-orbit-400);
+  outline-offset: 4px;
+}
+
+.summary {
+  max-inline-size: 36rem;
+  margin: 0.875rem 0 0;
+}
+
+/* The four at one scale. --mm is the size of one millimetre of rocket on the page. */
+.lineup {
+  --mm: calc(var(--stage-length) / var(--longest) / 1.01);
+
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  margin: 4rem 0 0;
+  list-style: none;
+}
+
+.entry {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.entry[data-kind="motor"] {
+  flex: 1.6;
+}
+
+.inset {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  margin-block-end: 2.5rem;
+  justify-items: center;
+}
+
+.inset::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  block-size: 2.5rem;
+  content: "";
+  background: var(--color-border-strong);
+}
+
+.inset div {
+  inline-size: calc(var(--drawing-w) * var(--mm) * 5);
+}
+
+.inset svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* A rocket's drawing lies along the page; here it stands, turned a quarter turn. */
+.figure {
+  position: relative;
+  inline-size: calc(var(--drawing-h) * var(--mm));
+  block-size: calc(var(--drawing-w) * var(--mm));
+}
+
+.figure svg {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: calc(var(--drawing-w) * var(--mm));
+  block-size: calc(var(--drawing-h) * var(--mm));
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.entry[data-kind="motor"] .figure {
+  inline-size: calc(var(--drawing-w) * var(--mm));
+  block-size: auto;
+}
+
+.entry[data-kind="motor"] .figure svg {
+  position: static;
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  transform: none;
+}
+
+.lineup p {
+  display: grid;
+  inline-size: 100%;
+  gap: 0.25rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--color-border-strong);
+  margin: 0;
+  text-align: center;
+}
+
+.lineup strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(0.875rem, 2.6vw, 1.5rem);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .patch {
+    transform: rotate(-4deg) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patch {
+    transition: none;
+  }
+
+  .row:hover .patch {
+    transform: none;
+  }
+}
+
+/* Phones: the scene's rocket stands nose up, as on a mission page, and the four labels
+   are left to the mission page's own cutaway. */
+@media (width < 48rem) {
+  .stage {
+    align-items: center;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .messages {
+    display: grid;
+    order: 1;
+    gap: 1rem;
+  }
+
+  .rocket {
+    inline-size: calc(var(--stage-length) * var(--drawing-h) / var(--drawing-w));
+    block-size: var(--stage-length);
+  }
+
+  .turn {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: var(--stage-length);
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .labels {
+    display: none;
+  }
+}
+
+@media (width >= 48rem) {
+  .row {
+    align-items: center;
+    gap: 2.5rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .patch {
+    inline-size: clamp(10rem, 15vw, 13.75rem);
+  }
+
+  .page {
+    --stage-length: 36rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .header {
+    padding-block-start: var(--space-section);
+  }
+}

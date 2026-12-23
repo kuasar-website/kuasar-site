@@ -49,6 +49,23 @@ export type MissionCopy = {
   readonly neighboursTitle: string;
   readonly newer: string;
   readonly older: string;
+  readonly archive: {
+    readonly label: string;
+    readonly headline: string;
+    readonly lede: string;
+    readonly sceneAlt: string;
+    /** The four labels of the design brief, in the order propulsion, avionics, software, structures. */
+    readonly sceneLabels: Readonly<Record<"propulsion" | "avionics" | "software" | "structures", string>>;
+    readonly sceneMessages: readonly [string, string, string];
+    readonly listLabel: string;
+    readonly listHeadline: string;
+    readonly details: string;
+    readonly scaleLabel: string;
+    readonly scaleHeadline: string;
+    readonly scaleLede: string;
+    readonly scaleAlt: (name: string) => string;
+    readonly magnified: string;
+  };
 };
 
 export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
@@ -136,6 +153,27 @@ export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
     neighboursTitle: "Other missions",
     newer: "Newer mission",
     older: "Older mission",
+    archive: {
+      label: "Archive",
+      headline: "Mission archive",
+      lede: "Three rockets and one rocket motor, newest first. Each has its own page, drawn from the team's CAD models.",
+      sceneAlt: "TANK, the team's 2025 rocket, drawn from the side in the colours of its wrap",
+      sceneLabels: {
+        propulsion: "Propulsion",
+        avionics: "Avionics",
+        software: "Software",
+        structures: "Structures",
+      },
+      sceneMessages: ["Different disciplines. One mission.", "Built by students.", "Ready for launch."],
+      listLabel: "Missions",
+      listHeadline: "Every mission",
+      details: "Mission details",
+      scaleLabel: "Scale",
+      scaleHeadline: "Side by side",
+      scaleLede: "All four at one scale. Koçbaşı is a motor 213 mm long, so it is also shown five times larger.",
+      scaleAlt: (name) => `${name}, drawn to the same scale as the others`,
+      magnified: "Shown at 5×",
+    },
   },
   tr: {
     archiveEyebrow: "Arşiv",
@@ -221,5 +259,26 @@ export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
     neighboursTitle: "Diğer görevler",
     newer: "Daha yeni görev",
     older: "Daha eski görev",
+    archive: {
+      label: "Arşiv",
+      headline: "Görev arşivi",
+      lede: "Üç roket ve bir roket motoru; en yenisi en üstte. Her birinin, takımın CAD modellerinden çizilmiş kendi sayfası var.",
+      sceneAlt: "Takımın 2025 roketi TANK'ın yandan çizimi, kendi kaplamasının renkleriyle",
+      sceneLabels: {
+        propulsion: "İtki",
+        avionics: "Aviyonik",
+        software: "Yazılım",
+        structures: "Yapısal",
+      },
+      sceneMessages: ["Farklı disiplinler. Tek görev.", "Öğrenciler tasarladı ve üretti.", "Fırlatmaya hazır."],
+      listLabel: "Görevler",
+      listHeadline: "Bütün görevler",
+      details: "Görev detayları",
+      scaleLabel: "Ölçek",
+      scaleHeadline: "Yan yana",
+      scaleLede: "Dördü de aynı ölçekte. Koçbaşı 213 mm uzunluğunda bir motor; bu yüzden beş kat büyütülmüş hâli de gösteriliyor.",
+      scaleAlt: (name) => `${name}, diğerleriyle aynı ölçekte çizilmiş`,
+      magnified: "5 kat büyütülmüş",
+    },
   },
 };

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { InlineNode, ParsedMissionBody } from "./markdown";
-import styles from "./missions.module.css";
+import styles from "./mission-page.module.css";
 
 function inlineNodes(nodes: readonly InlineNode[], keyPrefix: string): ReactNode[] {
   return nodes.map((node, index) => {

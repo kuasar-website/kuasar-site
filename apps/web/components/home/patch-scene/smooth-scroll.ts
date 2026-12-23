@@ -2,11 +2,12 @@
  * The Lenis trial (docs/adr/0008-motion-library-scope.md): momentum scrolling for a mouse
  * or trackpad, from page load, never under reduced motion. Touch scrolling stays native.
  *
- * One module, one call site (patch-scene.tsx). Ending the trial is deleting this file,
- * that call and the `lenis` dependency.
+ * One module, called once by each route that has it: the home page (patch-scene.tsx) and
+ * the Missions archive (assembly-scene.tsx). Removing Lenis is deleting this file, those
+ * calls and the `lenis` dependency.
  *
  * Lenis's own stylesheet is not imported: its rules cover a fixed page height, stopping
- * the scroll, marked scroll areas and iframes, and the home page uses none of them.
+ * the scroll, marked scroll areas and iframes, and neither page uses any of them.
  */
 export function startSmoothScroll() {
   const allowed = window.matchMedia(

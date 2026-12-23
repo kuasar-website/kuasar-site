@@ -23,7 +23,7 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 | 3 | Black background with stars | Done (pull request 58) | |
 | 4 | Quasar opening animation | Done (pull request 58) | |
 | 5 | About text in both languages | Done in pull request 66. The Turkish mission text is the team's; the English and every heading were written in the redesign and wait for the team's check (see the note at the top of `apps/web/components/about-and-join/content.ts`) | Phase 3, About and Join |
-| 6 | Missions page animation | Not done | Phase 3, Missions |
+| 6 | Missions page animation | Done on `redesign/missions-archive`, waiting for review: the archive's rocket scene | Phase 3, Missions |
 | 7 | Project Platform page | Done on `redesign/project-platform`, waiting for review: the page is in the new design. Its text and projects are still to be entered in the CMS | |
 | 8 | Documents and trainings page | Done on `redesign/resources`, waiting for review: the Resources page lists files from the CMS. The Public role was given `find` on Resource on 2026-12-14; no Resource is published yet | Phase 3, Projects and Resources |
 | 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58); a second Instagram link for Galactic Summit and two account marks added by pull request 60 | |
@@ -416,12 +416,37 @@ launched, the lower-body wrap of ORIJIN-3C48, and the missing ORIJIN-3C273 paylo
 - The unique sections: TANK's planned flight and its reaction wheel, ORIJIN-3C273's six
   nose profiles, ORIJIN-3C48 as the first rocket, Koçbaşı's feed line from tank to nozzle.
   Every figure in them is a design or simulation value and says so.
-- The archive page still uses the old components (`mission-archive.tsx`,
-  `mission-facts.tsx`, `missions.module.css`); the second pull request replaces them.
 
 Not checked: a real phone, a screen reader, Lighthouse. The team should read the Turkish.
 
-**Next:** the archive and the scroll scene (step 4), second pull request.
+**Done: the archive and the scroll scene (step 4), second pull request.** Branch
+`redesign/missions-archive`, stacked on `redesign/missions-pages`.
+
+- `apps/web/components/missions/mission-archive.tsx` is the page: the header with the TANK
+  scene, one row per mission led by its patch, and the four at one scale. Koçbaşı is drawn
+  at true size (213 mm against rockets of about three metres) with a five-times inset
+  beside it, and says so.
+- `apps/web/app/[locale]/(missions)/_assembly/assembly-scene.tsx` is the only client code.
+  The server sends the rocket assembled in its wrap; the script takes it apart once, then
+  the scroll puts it together over two pinned screens: internal parts, the body sections
+  and fins, the wrap, the rocket standing up, the motor lighting. When the page moves
+  again the rocket leaves upward as the list arrives.
+- Below 48rem and under reduced motion there is no pin, no scene and no GSAP: the rocket
+  stands assembled beside the three lines.
+- The two section headlines arrive letter by letter (SplitText) while the scene runs, and
+  by the CSS word reveal otherwise. Lenis runs through the home page's module
+  (`components/home/patch-scene/smooth-scroll.ts`), which now has two callers.
+- Deferred animation code measured 53.4 KB; the limit is 55 KB (`apps/web/budgets.json`,
+  `design/motion.md`). First-load JavaScript measured 145.0 KB against 175 KB.
+- `mission-facts.tsx` and `missions.module.css` are gone; the prose styles moved to
+  `mission-page.module.css`.
+
+Not checked: a real phone, a screen reader, Safari and Firefox, Lighthouse. The scene was
+watched in Chrome at 1440 and 768 px wide, and its fallbacks at 375 px with a slowed CPU
+and network and under reduced motion.
+
+**Next:** the club president's answers (above), then results and photographs for each
+mission once the team supplies them.
 
 ## Left over from the triage
 
