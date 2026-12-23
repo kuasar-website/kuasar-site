@@ -2,7 +2,7 @@
 
 Every entity, its fields, and where it is stored.
 
-- **Last updated:** 2026-12-11
+- **Last updated:** 2026-12-24
 - **Related:** [../docs/adr/0002-cms.md](../docs/adr/0002-cms.md),
   [../docs/adr/0007-design-system-and-site-artwork.md](../docs/adr/0007-design-system-and-site-artwork.md),
   [i18n.md](i18n.md)
@@ -24,7 +24,7 @@ request a year and costs every future editor an inexplicable half-empty record.
 | Storage | Entities | Edited by |
 | --- | --- | --- |
 | **Git** | Mission, Timeline Entry | Developers, through pull requests |
-| **Strapi** | Stellar Talk, Nebula Night, Galactic Summit, Schedule Event, Announcement, Alumni, Sponsor, Platform Project, Project Platform, Resource | Editors, in the admin panel |
+| **Strapi** | Stellar Talk, Nebula Night, Galactic Summit, Schedule Event, Announcement, Person, Sponsor, Platform Project, Project Platform, Resource | Editors, in the admin panel |
 
 ## Locale conventions
 
@@ -273,44 +273,52 @@ the entity where that mistake is most tempting and most visible.
 | `body` | rich text | L | |
 | `coverImage` | image? | F | |
 
-## Alumni
+## People
 
-Styled slightly apart from its navbar siblings.
+One type, Person, for the current team and the alumni. It replaced the Alumni type in
+December 2026. A person is in exactly one of the two lists, because `membership` is one field:
+when a member leaves, an editor changes it to `alumni` and publishes, and nothing is retyped.
 
 | Field | Type | | Notes |
 | --- | --- | --- | --- |
-| `name` | string | F | |
-| `yearJoined` | number | F | |
-| `yearLeft` | number? | F | |
-| `subTeam` | enum | F | Propulsion \| Avionics \| Structures \| Software |
-| `roleHeld` | string | L | Their role at KUASAR |
-| `photo` | image? | F | **Requires consent** |
-| `linkedinUrl` | url? | F | **Requires consent** |
-| `consentRecordedAt` | date | F | **Required** |
-| `consentSource` | string | F | **Required.** Where consent came from |
+| `name` | string | F | **Required** |
+| `membership` | enum | F | **Required.** `member` (the Team page) or `alumni` (the Alumni page) |
+| `branch` | enum | F | **Required for a member**, hidden for an alumnus. Where they sit in the team's tree: `rocket`, `rocket_mechanical`, `rocket_avionics`, `kocbasi`, `kocbasi_mechanical_propulsion`, `kocbasi_avionics_communication` |
+| `role` | enum? | F | `captain` or `co_captain`; empty for everyone else. Members only |
+| `missions` | component[] | F | Mission ids: folder names in `content/missions/`. The site ignores an id it does not know |
+| `linkedinUrl` | url? | F | Shown for alumni only. **Private**: the CMS serves it for alumni and never for a member |
+| `consentRecordedAt` | date | F | **Required, private** |
+| `consentSource` | string | F | **Required, private.** Where consent came from |
+
+- **The type is not localized.** No field is translated: names are names, and the labels of
+  branches and roles are in the site's code. One person is one record, not one per language.
+- **`branch` is one field, not a team and a sub-team**, so the two cannot contradict each
+  other. The two plain values, `rocket` and `kocbasi`, are for someone who belongs to the
+  whole team: today, the captain.
+- **It is `membership`, not `status`**, because Strapi 5 reserves `status` for draft and
+  published.
+- **No photo, no years.** The pages do not show them, so they are not collected.
 
 **The consent fields are required, and that is deliberate design rather than
-bureaucracy.** Alumni are people who have left and cannot easily be re-consented, and
-their photograph and LinkedIn URL are personal data. Making the fields required means an
-editor **physically cannot** publish a portrait without recording where consent came from.
+bureaucracy.** A name, a team and a LinkedIn address are personal data, and alumni are people
+who have left and cannot easily be re-consented. Making the fields required means an editor
+**physically cannot** publish a person without recording where consent came from. The rule was
+written for alumni ([ADR 0002](../docs/adr/0002-cms.md)) and covers current members in the
+same way: they are the next alumni, and the record moves with its consent.
 
 A policy in a document nobody reads does not survive turnover. A required field does.
-[ADR 0002](../docs/adr/0002-cms.md) records this as the one part of the KVKK position that
-is **not** deferred.
+ADR 0002 records this as the one part of the KVKK position that is **not** deferred.
 
-**Alumni are excluded from the content snapshots — the whole entity.** The repository is
-public ([ADR 0005](../docs/adr/0005-repository-visibility.md)) and git history cannot be
-erased, so an alumnus asking to be removed could be honoured on the site and never in the
-backup. Keeping them out of the dump is what makes that request answerable.
+**People are excluded from the content snapshots — the whole entity**, current members
+included. The repository is public ([ADR 0005](../docs/adr/0005-repository-visibility.md)) and
+git history cannot be erased, so someone asking to be removed could be honoured on the site
+and never in the backup. Keeping them out of the dump is what makes that request answerable.
+For the same reason a real name never goes into a test, a fixture or the mock CMS.
 
-Two consequences for anyone changing this entity: **alumni records have no backup**, so a
-lost database means re-entering them by hand; and adding a field here adds nothing to any
-dump, so do not reason about a new field's recoverability from how the other entities
-behave. Both are argued in [ADR 0002](../docs/adr/0002-cms.md).
-
-If consent cannot be obtained, the record still works: name, years, sub-team and role
-render fine without a photo. Design the card so the photo is genuinely optional rather
-than leaving a hole.
+Two consequences for anyone changing this entity: **people have no backup**, so a lost
+database means entering them again; and adding a field here adds nothing to any dump, so do
+not reason about a new field's recoverability from how the other entities behave. Both are
+argued in ADR 0002, which says Alumni where this file now says People.
 
 ## Sponsor
 
@@ -352,8 +360,8 @@ Displaying a company's logo is using their trademark on a public website, and th
 have not been asked yet. **Do not ship this section until permission has been collected**
 per sponsor and recorded somewhere durable.
 
-This is the same shape as the Alumni consent rule and for the same reason — the difference
-is only that alumni are people and sponsors are organisations, so the request goes to a
+This is the same shape as the People consent rule and for the same reason — the difference
+is only that people are individuals and sponsors are organisations, so the request goes to a
 marketing contact rather than an individual. Neither is a formality that can be assumed
 because a logo is "already public."
 

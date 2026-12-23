@@ -31,7 +31,7 @@ inconvenient.
 - [ ] Adding this record required **no** component or layout edit
 - [ ] The entity lives entirely in git **or** entirely in Strapi, never split across both
 - [ ] The collection still renders sensibly with zero, one, and fifty entries
-- [ ] Alumni only: consent for the photograph and LinkedIn URL is recorded on the record
+- [ ] People only: consent is recorded on the record, and no real name is in this pull request
 
 ### If motion changed
 

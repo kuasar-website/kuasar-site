@@ -32,7 +32,7 @@ To change a rule, write a new ADR that supersedes the one behind it, then update
 
 - Missions and the timeline live in git. Everything else lives in Strapi. An entity is never
   split across both. [ADR 0002](adr/0002-cms.md), [design/content-model.md](../design/content-model.md)
-- Adding a talk, event, alumnus, sponsor, timeline entry or any other record is a data
+- Adding a talk, event, person, sponsor, timeline entry or any other record is a data
   operation. Never edit a component or a layout to add one.
   [design/content-model.md](../design/content-model.md)
 - The one exception: a mission page may be individually designed, so a new mission may need
@@ -87,8 +87,8 @@ To change a rule, write a new ADR that supersedes the one behind it, then update
 - No third-party analytics, embeds, pixels or tag managers. KVKK is unresolved. Google Forms
   may be linked, never embedded. [ADR 0001](adr/0001-stack.md), [ADR 0002](adr/0002-cms.md)
 - Git history cannot be erased, so never commit a secret. The content snapshot leaves out
-  drafts and the whole Alumni entity so that an erasure request can be honoured; alumni
-  therefore have no backup, on purpose. [ADR 0002](adr/0002-cms.md),
+  drafts and the whole People entity (members and alumni) so that an erasure request can be
+  honoured; people therefore have no backup, on purpose, and no real name goes into git. [ADR 0002](adr/0002-cms.md),
   [ADR 0005](adr/0005-repository-visibility.md)
 - No account is ever on a member's personal card. [ADR 0002](adr/0002-cms.md),
   [HANDOVER.md](HANDOVER.md)

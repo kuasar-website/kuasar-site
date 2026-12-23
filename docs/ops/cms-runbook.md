@@ -294,7 +294,7 @@ Environment variables (names only; values are never written down anywhere else):
 | Where | Variable | What |
 | --- | --- | --- |
 | Vercel | `PREVIEW_SECRET` | Shared preview secret, the same value as in App Platform |
-| Vercel | `STRAPI_PREVIEW_TOKEN` | A Strapi **custom** API token with `find`/`findOne` on Stellar Talk, Nebula Night, Schedule Event and Galactic Summit. It reads drafts for preview only. Never Alumni |
+| Vercel | `STRAPI_PREVIEW_TOKEN` | A Strapi **custom** API token with `find`/`findOne` on Stellar Talk, Nebula Night, Schedule Event and Galactic Summit. It reads drafts for preview only. Never Person |
 | App Platform | `CLIENT_URL` | The frontend origin, e.g. `https://<DOMAIN>` |
 | App Platform | `PREVIEW_SECRET` | The same value as in Vercel |
 
@@ -342,7 +342,7 @@ Actions secrets make it work:
 
 | Secret | What it is |
 | --- | --- |
-| `CONTENT_BACKUP_API_TOKEN` | A Strapi **custom**-type API token (Settings → API Tokens), granted `find`/`findOne` on exactly the nine exported content types below (`find` only on Project Platform, a single type, which has no `findOne`) — no other action, no other content type, and explicitly **never** Alumni |
+| `CONTENT_BACKUP_API_TOKEN` | A Strapi **custom**-type API token (Settings → API Tokens), granted `find`/`findOne` on exactly the nine exported content types below (`find` only on Project Platform, a single type, which has no `findOne`) — no other action, no other content type, and explicitly **never** Person |
 | `CMS_BASE_URL` | The production Strapi host |
 
 Neither secret exists yet as of this writing — create the token and add both secrets before
@@ -355,10 +355,10 @@ risks a write/migration path this read-only job has no need for).
 repository is public** (see
 [../adr/0005-repository-visibility.md](../adr/0005-repository-visibility.md)):
 
-- **Alumni are excluded from the export entirely** — the whole content type, not just its
-  consent fields. Git history cannot be erased once it is public, so an alumnus asking to be
+- **People are excluded from the export entirely** — the whole content type, not just its
+  consent fields. Git history cannot be erased once it is public, so a person asking to be
   removed could be honoured on the site and not in the backup. Keeping them out of the dump
-  is what makes that request answerable. This export never queries Alumni at all, and the API
+  is what makes that request answerable. This export never queries Person at all, and the API
   token above is never granted permission on it either — two independent layers, not one.
 - **The export is restricted to published entries.** Every request explicitly asks for
   `status=published`; nothing in the workflow, the script, or its configuration can ask for
@@ -371,13 +371,13 @@ be relaxed to make restores easier.
 
 **Exactly nine content types are exported** — Stellar Talk, Nebula Night, Galactic Summit,
 Schedule Event, Announcement, Sponsor, Platform Project, Project Platform and Resource — in
-both `en` and `tr`. Alumni is the one CMS content type not among them. Project Platform is a single
+both `en` and `tr`. Person is the one CMS content type not among them. Project Platform is a single
 type: its file holds at most one entry per locale, and a locale with nothing published is
 simply absent (`[]` when neither locale is published), never an error. A missing token
 permission is a 403, which fails the whole run and writes nothing.
 
 **Trigger the workflow by hand once and open the dump before trusting the schedule.** Search
-it for an alumnus's name and for a known draft. Finding either means the filters are not
+it for a member's or an alumnus's name and for a known draft. Finding either means the filters are not
 working. Then confirm it landed:
 
 ```bash
@@ -430,7 +430,7 @@ is Resource (`openspec/changes/resources-cms/`, which records its own).
    Strapi creates the new tables on boot; nothing is migrated by hand.
 2. **Super Admin:** Settings → API Tokens → the backup token (`CONTENT_BACKUP_API_TOKEN`).
    Add `find`/`findOne` on each new collection type and `find` on each new single type.
-   Nothing else; never Alumni. The token value does not change, so no secret is updated.
+   Nothing else; never Person. The token value does not change, so no secret is updated.
 3. **Run the content snapshot by hand** (Actions → Content snapshot → Run workflow).
 4. **Confirm it went green and the new files exist** on `content-snapshots` (for Project
    Platform: `platform-projects.json` and `project-platforms.json`, both `[]` at this point).
@@ -456,6 +456,23 @@ Roles → Public → Resource → `find` → Save). This one page does not fail 
 the grant: it builds with an empty list and a `[resources] Strapi HTTP 403` warning in the
 build log, so the page could ship before the grant. After granting, redeploy the site or
 publish a Resource, and check that an anonymous `?status=draft` request still answers 403.
+
+Person: `find` only, granted the same way (Roles → Public → Person → `find` → Save). Like
+Resource, the Team and Alumni pages build without the grant, with nobody listed and a
+`[people] Strapi HTTP 403` warning. Person is never in the backup, so of the numbered steps
+above only 1 and 5 apply to it. After granting, publish any person or redeploy the site.
+
+**Editing notes for Person** (`design/content-model.md`, People):
+
+- **When a member leaves**, change `membership` to `alumni` and publish. Their LinkedIn
+  address, if there is one, then appears on the Alumni page.
+- **When someone asks to be removed**, delete the entry. Unpublishing also takes them off the
+  site, but keeps their data in the CMS.
+- A person cannot be published without the two consent fields, and a member not without a
+  `branch`.
+- `missions` takes mission ids such as `orijin-3c48`: the folder names in `content/missions/`.
+- To enter many people at once, a developer runs `scripts/people/import.mjs`; its header
+  explains the token it needs. Delete that token afterwards.
 
 **Editing notes for Project Platform and Platform Project** (`design/content-model.md`):
 
@@ -616,7 +633,7 @@ Then import into Strapi with its transfer/import tooling, pointing at the chosen
 Verify the Strapi major version matches the one the dump was taken from before importing —
 a dump from a different major is not guaranteed to import cleanly.
 
-**The dumps contain data only — never media, never drafts, and never Alumni.**
+**The dumps contain data only — never media, never drafts, and never People.**
 
 Two of those will bite you during a restore, so know them before you start:
 
@@ -627,16 +644,16 @@ Two of those will bite you during a restore, so know them before you start:
 - **Resource files are not in the dump.** Each entry records its file's URL, original file
   name and type. If the Media Library still has the file, select it by that URL; if not,
   re-upload the original from the media archive, found by its name.
-- **Alumni will be missing entirely, and no dump anywhere has them.** You will have to
-  re-enter the records by hand from the club's own membership records; the portraits are in
-  the media Shared Drive. This is deliberate and is explained in
-  [../adr/0002-cms.md](../adr/0002-cms.md) — do not "fix" it by adding Alumni to the export.
+- **People will be missing entirely, current members and alumni, and no dump anywhere has
+  them.** You will have to enter the records again from the club's own membership records;
+  `scripts/people/import.mjs` creates them from a local file. This is deliberate and is
+  explained in [../adr/0002-cms.md](../adr/0002-cms.md) — do not "fix" it by adding Person to
+  the export.
 
-  **Do not re-publish a portrait you cannot evidence consent for.** The `consentSource` and
+  **Do not re-publish anyone you cannot evidence consent for.** The `consentSource` and
   `consentRecordedAt` fields are lost with everything else, and they are records of a past
-  event rather than facts you can look up. Re-enter the alumnus without the photograph and
-  the LinkedIn URL until consent is obtained again. The content model is designed so the
-  card still renders without them.
+  event rather than facts you can look up. Leave the person out until consent is obtained
+  again.
 
 ## Troubleshooting
 
@@ -674,7 +691,7 @@ Before the person who set this up leaves:
 - [ ] A restore from `content-snapshots` has been performed at least once, by someone
       other than the person who set up the export
 - [ ] The export filters are verified: a dump has been opened and searched, and it contains
-      **no Alumni record and no draft**
+      **no Person record and no draft**
 - [ ] The media system-of-record questions above are answered in writing, and the archive
       is a Shared Drive rather than an individual's My Drive
 - [ ] `main` is protected by a ruleset, and the repository is still public — the two are

@@ -161,7 +161,8 @@ fixed part of the Summit sub-brand, not as an editor choice.
 - **Depth without glow:** surfaces step up in lightness; the starfield sits behind everything
   at low contrast; technical line drawings, in the style of the "Actually, it is rocket
   science" sticker, appear as faint background detail in two or three places.
-- **Navigation.** Desktop: wordmark left; About, Schedule, Galactic Summit, Missions, Events,
+- **Navigation.** (Changed 2026-12-24: Team takes the place of Alumni, in the row with the
+  others, and Alumni moves to the footer.) Desktop: wordmark left; About, Schedule, Galactic Summit, Missions, Events,
   Projects in the middle; Alumni set apart as a quieter link; Join Us as the one filled
   button; TR / EN at the far right. News and Resources move to the footer and to the home
   page. Phones: wordmark, TR / EN and a menu button; the menu opens as a full-screen sheet.
@@ -361,7 +362,7 @@ OpenSpec is no longer used. Proposal for how the docs should say so:
 | 6 | About and Join | Mission and Vision, the team's story since 2022, how it works, sub-teams. The text is written here in both languages for the team to edit (fix 5) | |
 | 7 | Projects and Resources | Restyle of PR #56; the new Resources page (fixes 7 and 8) | |
 | 8 | Timeline | First entries from the all-missions poster; the scroll version built on PR #37 | Needs content first |
-| 9 | Alumni | Directory, set apart from the other pages | Empty today |
+| 9 | Team and Alumni | Changed 2026-12-24: the current team as an organisation tree, and the alumni as one flat list behind it | The Alumni page was empty; the team wanted to show who it is now |
 | 10 | Closing | Error and notice pages, sponsors strip (built, hidden until logos are cleared), accessibility and speed pass, final doc update | |
 
 ## Decisions

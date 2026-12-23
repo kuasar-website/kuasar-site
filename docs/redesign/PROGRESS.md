@@ -3,7 +3,7 @@
 Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) says why and
 [DIRECTION.md](DIRECTION.md) says what.
 
-- **Last updated:** 2026-12-14
+- **Last updated:** 2026-12-24
 - **Phase:** 3 of 3. Galactic Summit, Events, Schedule, News, and About and Join are merged;
   the remaining pages and home-motion pass continue one pull request at a time
 - **Waiting on:** CAD renders of the rocket, payload and circuit boards from the club
@@ -78,7 +78,7 @@ Phase 2, merged into `main` as pull request 58:
   and canonical links are relative without `NEXT_PUBLIC_SITE_URL`.
 - Not measured on a real phone. The hero's slow-device fallback is written but has only
   been exercised by turning WebGL off.
-- The Tier B suites for pages not yet redesigned (alumni, timeline, project platform) have
+- The Tier B suites for pages not yet redesigned (timeline, project platform) have
   not been run against the new shell. The Summit suite was rewritten with its page; the
   Events, Schedule and News suites passed against their redesigned pages.
 - News is redesigned. It moves `dynamicParams = false` from the locale layout to each page,
@@ -364,6 +364,33 @@ Order of work, one pull request each:
 - The sequence reuses the approach of pull request 37 (check first, then download; move
   the list by its overflow). The owner closed that pull request on 2026-12-14; its branch is
   kept.
+
+## Team and Alumni, 2026-12-24
+
+On `feat/team-alumni`, waiting for review. Decided by the owner:
+
+- **The navigation shows the team, not the alumni.** "Alumni" in the header and the phone menu
+  became "Team" ("Ekip"). Alumni is linked from the footer and from the end of the Team page.
+- **Team is an organisation tree that draws itself**, CSS and inline SVG only. **Alumni is one
+  flat list**, name, LinkedIn link and mission patches. Who gets what is in
+  `apps/web/components/people/README.md`.
+- **Members carry the patches of earlier missions**, which is what the page has to say.
+- **One CMS type, Person, replaced Alumni.** The shape and the reasons are in
+  [design/content-model.md](../../design/content-model.md#people). ADR 0002 still holds as
+  written: the consent rule and the exclusion from the snapshots now cover members too, so it
+  needed no amendment.
+
+Measured: 142.9 KB of first-load JavaScript on both pages, nothing deferred.
+
+Still to do after the merge, in this order: the CMS deploy (Strapi drops the empty `alumni`
+table and creates `people`), Public `find` on Person, the import. Until then both pages show
+their empty state. The steps are in [the runbook](../ops/cms-runbook.md).
+
+To be checked by the team: the English names of Koçbaşı's two sub-teams, and all the text in
+`apps/web/components/people/copy.ts`. About calls Koçbaşı the "Hybrid Rocket Engine Team";
+the Team page says "motor".
+
+Not checked: Safari, Firefox, a real phone.
 
 ## Left over from the triage
 

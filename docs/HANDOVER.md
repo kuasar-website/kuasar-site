@@ -34,7 +34,7 @@ There are two deployed pieces and they are deliberately independent.
 built once and served as files. Visitors never wait on a database.
 
 **The CMS** is Strapi, running on DigitalOcean App Platform with a Postgres database on
-Neon. Editors log in there to add talks, events, announcements, alumni and sponsors. When they publish, Strapi
+Neon. Editors log in there to add talks, events, announcements, people and sponsors. When they publish, Strapi
 pings the website, which rebuilds the affected pages.
 
 **Photographs and files** live in Cloudflare R2, served from `media.<DOMAIN>`, and are
@@ -218,9 +218,9 @@ purpose, and both matter if you ever restore:
 
 - **Drafts.** This repository is public and git history cannot be erased, so unpublished
   work stays out of it.
-- **Alumni — the entire content type.** If an alumnus asks to be removed, unpublishing in
+- **People, current members and alumni — the entire content type.** If someone asks to be removed, unpublishing in
   Strapi has to actually remove them; a copy sitting in a public branch forever would make
-  that promise false. The cost is that **alumni records have no backup at all** and would be
+  that promise false. The cost is that **these records have no backup at all** and would be
   re-entered by hand. That is accepted deliberately in
   [adr/0002-cms.md](adr/0002-cms.md) — do not add them to the export to make a restore
   easier.

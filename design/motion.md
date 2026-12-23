@@ -5,7 +5,7 @@ motion and narrative motion answer to different authorities, different durations
 different limits. Merging them is how a marketing site ends up with a 600ms dropdown, or a
 hero sequence built out of button transitions.
 
-- **Last updated:** 2026-12-13
+- **Last updated:** 2026-12-24
 - **Related:** [../docs/adr/0008-motion-library-scope.md](../docs/adr/0008-motion-library-scope.md)
   (which amends 0006),
   [../docs/adr/0006-motion-and-budgets.md](../docs/adr/0006-motion-and-budgets.md)
@@ -130,6 +130,12 @@ section size, 450ms reads as a twitch.
   (`components/home/home.module.css`). Each piece is tied to its own scroll position, so
   it is still one reveal per piece and nothing plays off screen. It exists only where the
   browser has scroll timelines; elsewhere the section's single reveal is all there is.
+- **The Team page's tree draws itself** as it is scrolled: the lines run down from KUASAR
+  into each team and sub-team and each name arrives as its line reaches it
+  (`components/people/people.module.css`). It is this same reveal, told as a drawing: CSS
+  scroll timelines and one inline SVG curve, no library, no pin, no client code. Phones and
+  reduced motion get plain grouped lists without the lines; a browser without scroll
+  timelines gets the finished tree.
 - **At most one light parallax per page** (a photograph or a patch). On the home page it is
   the hero: as it is scrolled away the picture dims and falls behind and the text leaves a
   little more slowly (`components/hero/hero.module.css`).
