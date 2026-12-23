@@ -7,7 +7,9 @@ import {
   detailAlternates,
   findMissionView,
   formatApogee,
+  missionNeighbours,
   missionViews,
+  placeMarkers,
 } from "./model.ts";
 
 function mission(id: string, year: number, enSlug = `${id}-en`, trSlug = `${id}-tr`): Mission {
@@ -25,6 +27,9 @@ function mission(id: string, year: number, enSlug = `${id}-en`, trSlug = `${id}-
       gallery: [],
       links: [],
       team: [],
+      accent: null,
+      specs: {},
+      drawing: null,
     },
     locales: {
       en: {
@@ -48,6 +53,15 @@ test("zero missions returns an empty archive model", () => {
 test("missions sort newest-first with stable id tie-breaking", () => {
   const views = missionViews("en", [mission("zeta", 2025), mission("alpha", 2025), mission("new", 2026)]);
   assert.deepEqual(views.map(({ id }) => id), ["new", "alpha", "zeta"]);
+});
+
+test("missions of one year sort by launch date, an unlaunched one first", () => {
+  const on = (id: string, launchDate: string | null): Mission => {
+    const base = mission(id, 2025);
+    return { ...base, facts: { ...base.facts, launchDate } };
+  };
+  const views = missionViews("en", [on("june", "2025-06"), on("planned", null), on("september", "2025-09")]);
+  assert.deepEqual(views.map(({ id }) => id), ["planned", "september", "june"]);
 });
 
 test("fifty missions remain present after normalization", () => {
@@ -93,4 +107,20 @@ test("missing localized name fails with mission and locale context", () => {
     },
   };
   assert.throws(() => missionViews("en", [invalid]), /missing-name.*en\.mdx.*name/);
+});
+
+test("neighbours follow the archive order and stop at its ends", () => {
+  const views = missionViews("en", [mission("a", 2024), mission("b", 2025), mission("c", 2026)]);
+  assert.deepEqual(
+    [missionNeighbours(views[1], views).newer?.id, missionNeighbours(views[1], views).older?.id],
+    ["c", "a"],
+  );
+  assert.equal(missionNeighbours(views[0], views).newer, null);
+  assert.equal(missionNeighbours(views[2], views).older, null);
+});
+
+test("markers that would touch move to the next row", () => {
+  const parts = [0.1, 0.12, 0.13, 0.5].map((at, index) => ({ id: `p${index}`, at, depth: 0, en: "", tr: "", inCad: true }));
+  assert.deepEqual(placeMarkers(parts, 0.05).map((marker) => marker.row), [0, 1, 2, 0]);
+  assert.deepEqual(placeMarkers(parts, 0.05).map((marker) => marker.number), [1, 2, 3, 4]);
 });

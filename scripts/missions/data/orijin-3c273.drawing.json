@@ -1,0 +1,260 @@
+{
+  "id": "orijin-3c273",
+  "source": "the Spaceport America Cup assembly STEP file; wrap artwork; ORIJIN-3C273 poster and design report",
+  "tail": [
+    {
+      "fill": "#3a3540",
+      "profile": [
+        [
+          0,
+          36
+        ],
+        [
+          38,
+          17
+        ]
+      ]
+    },
+    {
+      "fill": "#d9d4de",
+      "profile": [
+        [
+          26,
+          41
+        ],
+        [
+          156,
+          68
+        ]
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "motor-body",
+      "from": 156,
+      "to": 1225.9
+    },
+    {
+      "id": "upper-body",
+      "from": 1225.9,
+      "to": 2430.9
+    },
+    {
+      "id": "nose",
+      "from": 2430.9,
+      "to": 2883.7
+    }
+  ],
+  "livery": {
+    "fin": "#f4efe6",
+    "finEdge": "#b9b3c4",
+    "tail": "#d9d4de",
+    "base": {
+      "motor-body": "#f4efe6",
+      "upper-body": "#67009e",
+      "nose": "#f4efe6"
+    },
+    "marks": [
+      {
+        "type": "band",
+        "section": "motor-body",
+        "from": 156,
+        "to": 163,
+        "fill": "#67009e"
+      },
+      {
+        "type": "band",
+        "section": "motor-body",
+        "from": 168,
+        "to": 176,
+        "fill": "#67009e"
+      },
+      {
+        "type": "band",
+        "section": "motor-body",
+        "from": 183,
+        "to": 192,
+        "fill": "#67009e"
+      },
+      {
+        "type": "band",
+        "section": "motor-body",
+        "from": 207,
+        "to": 219,
+        "fill": "#67009e"
+      },
+      {
+        "type": "band",
+        "section": "motor-body",
+        "from": 518,
+        "to": 532,
+        "fill": "#67009e"
+      },
+      {
+        "type": "band",
+        "section": "motor-body",
+        "from": 547,
+        "to": 947,
+        "fill": "#67009e"
+      },
+      {
+        "type": "band",
+        "section": "motor-body",
+        "from": 961,
+        "to": 971,
+        "fill": "#67009e"
+      },
+      {
+        "type": "wordmark",
+        "section": "upper-body",
+        "from": 1834,
+        "to": 2295,
+        "fill": "#ffffff",
+        "side": 0
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "motor",
+      "kind": "motor",
+      "from": 0,
+      "to": 973.6,
+      "r": 39.7,
+      "nozzle": 38,
+      "bodies": [
+        80
+      ],
+      "en": "Rocket motor",
+      "tr": "Roket motoru",
+      "note": "AeroTech M1850W per the poster"
+    },
+    {
+      "id": "boat-tail",
+      "kind": "sleeve",
+      "from": 26,
+      "to": 176,
+      "r": 60,
+      "taper": 41,
+      "bodies": [
+        79
+      ],
+      "en": "Boat tail",
+      "tr": "Kuyruk konisi",
+      "taperTo": 156
+    },
+    {
+      "id": "ring-1",
+      "kind": "structure",
+      "from": 662,
+      "to": 677,
+      "r": 65,
+      "hole": 39.7,
+      "en": "Centering ring",
+      "tr": "Merkezleme halkası"
+    },
+    {
+      "id": "motor-bulkhead",
+      "kind": "structure",
+      "from": 973.6,
+      "to": 991,
+      "r": 65,
+      "en": "Motor bulkhead",
+      "tr": "Motor sabitleme duvarı"
+    },
+    {
+      "id": "coupler",
+      "kind": "sleeve",
+      "from": 1086,
+      "to": 1386,
+      "r": 65,
+      "bodies": [
+        70
+      ],
+      "en": "Integration body",
+      "tr": "Entegrasyon gövdesi"
+    },
+    {
+      "id": "main-chute",
+      "kind": "chute",
+      "from": 1046,
+      "to": 1538,
+      "r": 54,
+      "bodies": [
+        72
+      ],
+      "en": "Main parachute",
+      "tr": "Ana paraşüt"
+    },
+    {
+      "id": "gas-lower",
+      "kind": "recovery",
+      "from": 1558,
+      "to": 1618,
+      "r": 40,
+      "en": "Hot gas generator",
+      "tr": "Sıcak gaz üreteci"
+    },
+    {
+      "id": "avionics",
+      "kind": "avionics",
+      "from": 1618,
+      "to": 1910,
+      "r": 62,
+      "en": "Avionics bay",
+      "tr": "Aviyonik"
+    },
+    {
+      "id": "gas-upper",
+      "kind": "recovery",
+      "from": 1910,
+      "to": 1970,
+      "r": 40,
+      "en": "Hot gas generator",
+      "tr": "Sıcak gaz üreteci"
+    },
+    {
+      "id": "payload",
+      "kind": "missing",
+      "from": 1991,
+      "to": 2299,
+      "r": 60,
+      "en": "Payload: reaction wheel",
+      "tr": "Görev yükü: tepki çarkı"
+    },
+    {
+      "id": "chute-a",
+      "kind": "chute2",
+      "from": 2321,
+      "to": 2491,
+      "r": 54,
+      "bodies": [
+        76
+      ],
+      "en": "Payload parachute",
+      "tr": "Görev yükü paraşütü"
+    },
+    {
+      "id": "chute-b",
+      "kind": "chute3",
+      "from": 2492,
+      "to": 2622,
+      "r": 54,
+      "bodies": [
+        78
+      ],
+      "en": "Drogue parachute",
+      "tr": "Sürüklenme paraşütü"
+    },
+    {
+      "id": "nose-bulkhead",
+      "kind": "structure",
+      "from": 2621,
+      "to": 2666,
+      "r": 30.4,
+      "en": "Nose cone bulkhead",
+      "tr": "Burun konisi duvarı"
+    }
+  ]
+}

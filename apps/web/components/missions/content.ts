@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n/segments";
 import type {
   MissionLifecycleStatus,
+  MissionSpecKey,
   MissionType,
 } from "@/lib/content/missions";
 
@@ -33,6 +34,21 @@ export type MissionCopy = {
   readonly incompleteBody: string;
   readonly incompleteLink: string;
   readonly externalNotice: string;
+  readonly apogeeRecorded: string;
+  readonly specs: Readonly<Record<MissionSpecKey, string>>;
+  readonly drawingAlt: (name: string, kind: "rocket" | "motor") => string;
+  readonly cutawayAlt: (name: string, kind: "rocket" | "motor") => string;
+  readonly ledgerTitle: string;
+  readonly inside: Readonly<
+    Record<"rocket" | "motor", { readonly label: string; readonly headline: string; readonly lede: string }>
+  >;
+  readonly partsTitle: string;
+  readonly notInCad: string;
+  readonly recordLabel: string;
+  readonly recordHeadline: string;
+  readonly neighboursTitle: string;
+  readonly newer: string;
+  readonly older: string;
 };
 
 export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
@@ -76,6 +92,50 @@ export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
       "This page contains the English material currently available. The Turkish mission record may contain more complete information.",
     incompleteLink: "Open the Turkish mission record",
     externalNotice: "External link opens in a new tab.",
+    apogeeRecorded: "Apogee, recorded",
+    specs: {
+      lengthMm: "Length",
+      diameterMm: "Diameter",
+      motor: "Motor",
+      noseProfile: "Nose profile",
+      finCount: "Fins",
+      designLiftoffMassKg: "Lift-off mass, design",
+      simApogeeM: "Apogee, simulated",
+      simMaxSpeedMs: "Top speed, simulated",
+      simStabilityCal: "Stability, simulated",
+      designThrustN: "Thrust, design",
+      designBurnTimeS: "Burn time, design",
+      designChamberPressureBar: "Chamber pressure, design",
+      designTotalImpulseNs: "Total impulse, design",
+    },
+    drawingAlt: (name, kind) =>
+      kind === "rocket"
+        ? `${name} drawn from the side, in the colours of its wrap`
+        : `The ${name} motor drawn from the side, on its static-fire stand`,
+    cutawayAlt: (name, kind) =>
+      kind === "rocket"
+        ? `${name} cut open along its length; the numbered parts are listed below`
+        : `The ${name} motor cut open along its axis; the numbered parts are listed below`,
+    ledgerTitle: "Mission facts",
+    inside: {
+      rocket: {
+        label: "Cutaway",
+        headline: "Inside the rocket",
+        lede: "Positions and lengths are measured from the team's CAD model. The shapes are simplified.",
+      },
+      motor: {
+        label: "Section",
+        headline: "Inside the motor",
+        lede: "A section along the motor's axis, measured from the team's CAD model. The shapes are simplified.",
+      },
+    },
+    partsTitle: "Parts, numbered as in the drawing",
+    notInCad: "Outline only: known from the team's documents, not in the CAD model.",
+    recordLabel: "Record",
+    recordHeadline: "Mission record",
+    neighboursTitle: "Other missions",
+    newer: "Newer mission",
+    older: "Older mission",
   },
   tr: {
     archiveEyebrow: "Arşiv",
@@ -117,5 +177,49 @@ export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
       "Bu sayfada şu anda mevcut olan Türkçe içerik yer alıyor. İngilizce görev kaydı tamamlanmıştır.",
     incompleteLink: "Tam İngilizce görev kaydını aç",
     externalNotice: "Harici bağlantı yeni sekmede açılır.",
+    apogeeRecorded: "Tepe irtifası (ölçülen)",
+    specs: {
+      lengthMm: "Uzunluk",
+      diameterMm: "Çap",
+      motor: "Motor",
+      noseProfile: "Burun profili",
+      finCount: "Kanatçık",
+      designLiftoffMassKg: "Kalkış kütlesi (tasarım)",
+      simApogeeM: "Tepe irtifası (simülasyon)",
+      simMaxSpeedMs: "En yüksek hız (simülasyon)",
+      simStabilityCal: "Kararlılık (simülasyon)",
+      designThrustN: "İtki (tasarım)",
+      designBurnTimeS: "Yanma süresi (tasarım)",
+      designChamberPressureBar: "Yanma odası basıncı (tasarım)",
+      designTotalImpulseNs: "Toplam itki (tasarım)",
+    },
+    drawingAlt: (name, kind) =>
+      kind === "rocket"
+        ? `${name} roketinin yandan çizimi, kendi kaplamasının renkleriyle`
+        : `${name} motorunun statik ateşleme standı üzerinde yandan çizimi`,
+    cutawayAlt: (name, kind) =>
+      kind === "rocket"
+        ? `${name} roketinin boyuna kesiti; numaralı parçalar aşağıda listelenmiştir`
+        : `${name} motorunun ekseni boyunca kesiti; numaralı parçalar aşağıda listelenmiştir`,
+    ledgerTitle: "Görev bilgileri",
+    inside: {
+      rocket: {
+        label: "Kesit",
+        headline: "Roketin içi",
+        lede: "Konumlar ve uzunluklar takımın CAD modelinden ölçüldü. Şekiller sadeleştirildi.",
+      },
+      motor: {
+        label: "Kesit",
+        headline: "Motorun içi",
+        lede: "Motorun ekseni boyunca bir kesit; ölçüler takımın CAD modelinden alındı. Şekiller sadeleştirildi.",
+      },
+    },
+    partsTitle: "Parçalar, çizimdeki numaralarıyla",
+    notInCad: "Yalnızca dış hat: takımın belgelerinde var, CAD modelinde yok.",
+    recordLabel: "Kayıt",
+    recordHeadline: "Görev kaydı",
+    neighboursTitle: "Diğer görevler",
+    newer: "Daha yeni görev",
+    older: "Daha eski görev",
   },
 };
