@@ -1,6 +1,6 @@
 name: Content snapshot
 
-# Weekly (plus on-demand) export of published, non-Alumni Strapi content into
+# Weekly (plus on-demand) export of published, non-People Strapi content into
 # the dedicated content-snapshots branch — docs/adr/0002-cms.md decision 2
 # (rule 2), openspec/changes/content-backup/design.md.
 #
@@ -66,7 +66,7 @@ jobs:
             cat > "$WORKTREE/README.md" <<'EOF'
           # content-snapshots
 
-          Weekly, automated export of published, non-Alumni Strapi content —
+          Weekly, automated export of published, non-People Strapi content —
           see docs/adr/0002-cms.md decision 2 and docs/ops/cms-runbook.md,
           step 8, on `main`.
 
@@ -74,7 +74,7 @@ jobs:
           Do not commit to it by hand; a manual snapshot is triggered from the
           Actions tab ("Run workflow"), never by editing this branch directly.
 
-          Content only, never media, never drafts, never Alumni. See the
+          Content only, never media, never drafts, never People. See the
           runbook for how to restore.
           EOF
           fi

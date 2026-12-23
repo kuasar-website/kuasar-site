@@ -234,11 +234,11 @@ decoration.
   laboratories, no AI-generated imagery. A slightly blurry photo of an actual launch beats
   a perfect photo of somebody else's.
 - **Prefer the moment over the pose.** Assembly, integration, the pad, the recovery walk.
-  Group photos are for Alumni, not for the hero.
+  Group photos are not for the hero.
 - **Dark and high-contrast**, so images sit inside the palette rather than fighting it.
   Photographs that are bright and flat will look pasted on against
   `--color-canvas`.
-- **Faces need consent**, and for alumni it is a required field
+- **Faces need consent.** So does a name: for people it is a required field
   ([content-model.md](content-model.md)).
 - **Every image needs alt text in both locales.** The accessibility gate in
   [../docs/adr/0004-verification.md](../docs/adr/0004-verification.md) enforces presence;

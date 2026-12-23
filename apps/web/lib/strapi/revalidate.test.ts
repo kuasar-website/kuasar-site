@@ -51,7 +51,7 @@ test('events, Dev 3 reserved types and the model fallback', async () => {
     [{ event: 'entry.update', uid: 'api::stellar-talk.stellar-talk' }, 'events-showcase'],
     [{ event: 'entry.unpublish', uid: 'api::nebula-night.nebula-night' }, 'events-showcase'],
     [{ event: 'entry.unpublish', uid: 'api::announcement.announcement' }, 'announcements'],
-    [{ event: 'entry.delete', uid: 'api::alumnus.alumnus' }, 'alumni-directory'],
+    [{ event: 'entry.delete', uid: 'api::person.person' }, 'people'],
     [{ event: 'entry.publish', model: 'galactic-summit' }, 'galactic-summit'],
     // Project Platform: the single type and the collection share one tag (project-platform-page D7).
     [{ event: 'entry.publish', uid: 'api::project-platform.project-platform' }, 'project-platform'],
@@ -69,7 +69,7 @@ test('events, Dev 3 reserved types and the model fallback', async () => {
 test('media changes revalidate every registered tag and path', async () => {
   const s = setup();
   assert.equal((await handleRevalidate(post({ event: 'media.update', media: {} }), s.deps)).status, 200);
-  assert.deepEqual(s.tags.map(([t]) => t).sort(), ['alumni-directory', 'announcements', 'events-showcase', 'galactic-summit', 'project-platform', 'resources', 'schedule-calendar']);
+  assert.deepEqual(s.tags.map(([t]) => t).sort(), ['announcements', 'events-showcase', 'galactic-summit', 'people', 'project-platform', 'resources', 'schedule-calendar']);
   assert.ok(s.tags.every(([, p]) => p === 'max'));
 });
 

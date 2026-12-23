@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "people",
+  "info": {
+    "singularName": "person",
+    "pluralName": "people",
+    "displayName": "Person",
+    "description": "Current members (the Team page) and alumni (the Alumni page). When a member leaves, change membership to alumni and publish. consentRecordedAt and consentSource are required at publish: nobody can be published without recording where their consent came from. Both are private: visible here, never returned or filterable through the Content API. linkedinUrl is shown for alumni only."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "membership": {
+      "type": "enumeration",
+      "enum": ["member", "alumni"],
+      "required": true
+    },
+    "branch": {
+      "type": "enumeration",
+      "enum": [
+        "rocket",
+        "rocket_mechanical",
+        "rocket_avionics",
+        "kocbasi",
+        "kocbasi_mechanical_propulsion",
+        "kocbasi_avionics_communication"
+      ],
+      "required": true,
+      "conditions": { "visible": { "==": [{ "var": "membership" }, "member"] } }
+    },
+    "role": {
+      "type": "enumeration",
+      "enum": ["captain", "co_captain"],
+      "conditions": { "visible": { "==": [{ "var": "membership" }, "member"] } }
+    },
+    "missions": {
+      "type": "component",
+      "component": "person.mission",
+      "repeatable": true
+    },
+    "linkedinUrl": {
+      "type": "string",
+      "regex": "^https://([a-z]+\\.)?linkedin\\.com/",
+      "private": true
+    },
+    "consentRecordedAt": {
+      "type": "date",
+      "required": true,
+      "private": true
+    },
+    "consentSource": {
+      "type": "string",
+      "required": true,
+      "private": true
+    }
+  }
+}

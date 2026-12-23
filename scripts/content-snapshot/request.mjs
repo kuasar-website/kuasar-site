@@ -13,7 +13,7 @@
  *
  * The page size is fixed rather than configurable for the same reason:
  * every parameter this function does not expose is one less way the
- * published-only, non-Alumni contract could be loosened by a caller.
+ * published-only, non-People contract could be loosened by a caller.
  */
 
 const PAGE_SIZE = 100;

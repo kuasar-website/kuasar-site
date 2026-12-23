@@ -5,7 +5,7 @@
  *
  * Previewable types mirror apps/web/lib/strapi/registry.ts (`preview: true`); a test in
  * apps/web/lib/strapi/registry.test.ts asserts the two lists agree. Sponsor has no page
- * (showcase held); Announcement and Alumni join when Dev 3's routes exist.
+ * (showcase held); Announcement joins when its preview is enabled; Person never does.
  */
 export const PREVIEWABLE_UIDS: ReadonlySet<string> = new Set([
   "api::stellar-talk.stellar-talk",

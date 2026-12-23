@@ -1,0 +1,644 @@
+/* Team and Alumni (docs/redesign/DIRECTION.md). Tokens only (design/tokens.md). The mission
+   patches are the only colour. Names come from the CMS: they stay in Inter and are never
+   upper-cased, because a Turkish name under lang="en" would lose its dotted İ. */
+
+.page {
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
+  min-inline-size: 0;
+  padding-block-end: var(--space-section-tight);
+  margin-inline: auto;
+}
+
+.head {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: var(--space-section-tight);
+}
+
+.label {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 12vw, 8.5rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.lead {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.intro {
+  max-inline-size: 36rem;
+  margin: 0;
+  color: var(--color-ink-body);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.empty {
+  max-inline-size: 36rem;
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--color-border);
+  margin: 0;
+  color: var(--color-ink-body);
+  font-size: var(--text-xl);
+  line-height: 1.4;
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.legend,
+.credits,
+.tree,
+.teams,
+.subteams,
+.names {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ── Patches ────────────────────────────────────────────────────────────── */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+}
+
+.legend li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.legend img {
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  object-fit: contain;
+}
+
+.legend strong {
+  display: block;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.legend strong + span {
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.patches {
+  display: inline-flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.patches img {
+  inline-size: var(--patch, 1.75rem);
+  block-size: var(--patch, 1.75rem);
+  object-fit: contain;
+}
+
+/* ── The team: plain grouped lists, on every screen ─────────────────────── */
+
+.wordmark {
+  display: block;
+  inline-size: 8rem;
+  block-size: auto;
+  color: var(--color-ink);
+}
+
+/* The tree's root. The plain lists do without it: the page header says KUASAR already. */
+.root {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  margin: 0;
+  clip-path: inset(50%);
+}
+
+.teams {
+  display: grid;
+  gap: 4rem;
+}
+
+.subteams {
+  display: grid;
+  gap: 2.5rem;
+  padding-block-start: 2.5rem;
+}
+
+.fork {
+  display: none;
+}
+
+.title {
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+}
+
+.title img {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  object-fit: contain;
+}
+
+.team h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.team h2 + img {
+  margin-block: -0.25rem;
+}
+
+.title + .label {
+  /* Clear of the cedillas in KOÇBAŞI. */
+  margin-block-start: 0.875rem;
+}
+
+.subteam h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.names {
+  padding-block-start: 0.75rem;
+}
+
+.person {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.625rem;
+  align-items: center;
+  min-block-size: 2.25rem;
+}
+
+.name {
+  color: var(--color-ink-body);
+  line-height: 1.35;
+}
+
+/* The captain and the co-captains, at the branch points. */
+.names li[data-role] {
+  padding-block: 0.375rem;
+}
+
+.names li[data-role] .name {
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.names li[data-role] .label {
+  flex-basis: 100%;
+}
+
+.names li[data-role="captain"] {
+  --patch: 2.5rem;
+}
+
+.names li[data-role="captain"] .name {
+  font-size: var(--text-xl);
+}
+
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--color-border);
+  margin: var(--space-section) 0 0;
+  color: var(--color-ink-body);
+  font-size: var(--text-lg);
+}
+
+.empty + .closing {
+  margin-block-start: 2rem;
+  border-block-start: 0;
+}
+
+@media (width >= 48rem) {
+  .subteams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--column-gap);
+  }
+
+  .tree {
+    --column-gap: 2rem;
+  }
+}
+
+@media (width >= 72rem) {
+  .lead {
+    grid-template-columns: minmax(0, 36rem) auto;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Four columns, one per sub-team; the rows are shared so that both teams' sub-teams start
+     on one line however tall the captain's block is. */
+  .teams {
+    grid-template-rows: auto auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--column-gap);
+  }
+
+  .team {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+/* Just wide enough for four columns: a long name keeps its patches on its line. */
+@media (72rem <= width < 80rem) {
+  .tree {
+    --column-gap: 1.5rem;
+    --patch: 1.5rem;
+  }
+}
+
+/* ── The team as a tree: the lines, on wide screens with motion allowed ─────
+   Every line sits on the left edge of its column. The first child's line goes straight on
+   from its parent's; the second child's peels off it and down into the next column. */
+
+@media screen and (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  .tree {
+    --fork: 6rem;
+    --inset: 1.5rem;
+    --line: var(--color-orbit-500);
+  }
+
+  .root {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    padding-block-end: 1rem;
+    margin-inline-start: -0.375rem;
+    clip-path: none;
+  }
+
+  .teams,
+  .subteams {
+    padding-block-start: var(--fork);
+  }
+
+  .team,
+  .subteam,
+  .node,
+  .subteam h3,
+  .names li {
+    position: relative;
+  }
+
+  .node,
+  .subteam h3,
+  .names li {
+    padding-inline-start: var(--inset);
+  }
+
+  .node .names li {
+    position: static;
+    padding-inline-start: 0;
+  }
+
+  .subteam .names {
+    padding-block-start: 0;
+  }
+
+  .subteam h3 {
+    padding-block-end: 0.75rem;
+  }
+
+  /* Straight pieces: into a first child, and down past a node's text. */
+  .team:first-child::before,
+  .subteam:first-child::before,
+  .node::before,
+  .subteam h3::before,
+  .subteam .names li::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    content: "";
+    background: var(--line);
+    transform-origin: 50% 0;
+  }
+
+  .team:first-child::before,
+  .subteam:first-child::before {
+    inset-block: calc(-1 * var(--fork)) auto;
+    block-size: var(--fork);
+  }
+
+  /* The curve into a second child, from the first column's line. */
+  .team:not(:first-child) > .fork,
+  .subteam:not(:first-child) > .fork {
+    position: absolute;
+    inset-block-start: calc(-1 * var(--fork));
+    inset-inline-end: 100%;
+    display: block;
+    inline-size: calc(100% + var(--column-gap));
+    block-size: var(--fork);
+    overflow: visible;
+    margin-inline-end: -0.5px;
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1px;
+  }
+
+  /* A ring where a line meets a team or a sub-team. */
+  .node::after,
+  .subteam h3::after {
+    position: absolute;
+    inset-block-start: 0.5em;
+    inset-inline-start: calc(-0.3125rem + 0.5px);
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border: 1px solid var(--color-orbit-400);
+    border-radius: 50%;
+    content: "";
+    background: var(--color-canvas);
+  }
+
+  .node::after {
+    inset-block-start: 1.375rem;
+  }
+
+  /* A tick from the line to each name; the line stops at the last one. */
+  .subteam .names li::after {
+    position: absolute;
+    inset-block-start: 1.125rem;
+    inset-inline-start: 0;
+    inline-size: 0.875rem;
+    block-size: 1px;
+    content: "";
+    background: var(--line);
+    transform-origin: 0 50%;
+  }
+
+  .subteam .names li[data-role]::after {
+    inset-block-start: 1.5rem;
+  }
+
+  .subteam .names li:last-child::before {
+    inset-block-end: auto;
+    block-size: 1.125rem;
+  }
+
+  .subteam .names li[data-role]:last-child::before {
+    block-size: 1.5rem;
+  }
+}
+
+/* Between the two layouts the teams stack, on a trunk of their own at the left. */
+@media screen and (48rem <= width < 72rem) and (prefers-reduced-motion: no-preference) {
+  .teams {
+    --trunk: 2.5rem;
+
+    gap: 0;
+    padding-inline-start: var(--trunk);
+  }
+
+  .team:not(:first-child) {
+    padding-block-start: var(--fork);
+  }
+
+  /* From the trunk into each team, rather than from the column beside it. */
+  .teams > .team:first-child::before {
+    display: none;
+  }
+
+  .teams > .team > .fork {
+    position: absolute;
+    inset-block-start: calc(-1 * var(--fork));
+    inset-inline: calc(-1 * var(--trunk)) auto;
+    display: block;
+    inline-size: var(--trunk);
+    block-size: var(--fork);
+    overflow: visible;
+    margin: 0;
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1px;
+  }
+
+  .teams > .team:not(:first-child) > .fork {
+    inset-block-start: 0;
+  }
+
+  .teams > .team:not(:last-child)::after {
+    position: absolute;
+    inset-block: calc(-1 * var(--fork)) 0;
+    inset-inline-start: calc(-1 * var(--trunk));
+    inline-size: 1px;
+    content: "";
+    background: var(--line);
+    transform-origin: 50% 0;
+  }
+}
+
+/* ── The tree draws itself ──────────────────────────────────────────────────
+   One drawing front, a fixed height above the bottom of the screen (--front). A line is
+   drawn exactly as far as the front has passed it, so the pieces join up while the reader
+   scrolls, and a name arrives once its line has reached it. Columns side by side start a
+   little after one another, left to right (--step). Where the browser has no scroll
+   timelines the finished tree is simply there. */
+
+@supports (animation-timeline: view()) {
+  @media screen and (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+    .team,
+    .subteam {
+      --front: calc(8vh + var(--step, 0) * 5vh);
+    }
+
+    .subteam:nth-child(2) {
+      --step: 1;
+    }
+
+    .team::before,
+    .teams > .team:not(:last-child)::after,
+    .node::before,
+    .subteam::before,
+    .subteam h3::before,
+    .subteam .names li::before {
+      animation: line-down var(--duration-reveal) linear both;
+      animation-range: entry calc(0% + var(--front)) entry calc(100% + var(--front));
+      animation-timeline: view(block);
+    }
+
+    .team > .fork,
+    .subteam > .fork {
+      animation: fork-out var(--duration-reveal) linear both;
+      animation-range: entry calc(0% + var(--front)) entry calc(100% + var(--front));
+      animation-timeline: view(block);
+    }
+
+    .subteam .names li::after {
+      animation: line-across var(--duration-reveal) linear both;
+      animation-range: entry calc(100% + var(--front)) entry calc(100% + var(--front) + 3vh);
+      animation-timeline: view(block);
+    }
+
+    .title,
+    .node > .label,
+    .subteam h3,
+    .person {
+      animation: name-arrives var(--duration-reveal) var(--ease-out) both;
+      animation-range: entry calc(50% + var(--front)) entry calc(100% + var(--front) + 12vh);
+      animation-timeline: view(block);
+    }
+
+    /* The heading holds a piece of the line, so it only fades. */
+    .subteam h3 {
+      animation-name: arrive;
+    }
+  }
+
+  /* All four columns share the rows here, so the order runs across both teams. */
+  @media screen and (width >= 72rem) and (prefers-reduced-motion: no-preference) {
+    .team:nth-child(2) {
+      --step: 1;
+    }
+
+    .team:nth-child(2) .subteam:nth-child(1) {
+      --step: 2;
+    }
+
+    .team:nth-child(2) .subteam:nth-child(2) {
+      --step: 3;
+    }
+  }
+}
+
+@keyframes line-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes line-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fork-out {
+  from {
+    clip-path: inset(-1px 100% 100% -1px);
+  }
+
+  to {
+    clip-path: inset(-1px);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes name-arrives {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+}
+
+/* ── Alumni: one list, run together like the credits of a film ──────────── */
+
+.credits {
+  --patch: 1.75rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.75rem;
+  padding-block-start: 2.5rem;
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-ink);
+  font-size: clamp(1.375rem, 2.7vw, 2.125rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+@media (width >= 48rem) {
+  .credits {
+    --patch: 2.25rem;
+  }
+}
+
+.credits li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+
+.credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.credits a:focus-visible {
+  outline: 2px solid var(--color-orbit-400);
+  outline-offset: 0.25rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .credits a:hover {
+    text-decoration-color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credits a {
+    transition: none;
+  }
+}

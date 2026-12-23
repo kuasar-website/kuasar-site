@@ -134,16 +134,6 @@
   color: var(--color-ink);
 }
 
-/* Alumni is in the navigation but set apart from the sections around it. */
-.navigation-list .apart {
-  padding-inline-start: 1.75rem;
-  border-inline-start: 1px solid var(--color-border);
-}
-
-.navigation-list .apart a {
-  color: var(--color-ink-muted);
-}
-
 .header-end {
   display: flex;
   gap: 1rem;

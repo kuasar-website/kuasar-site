@@ -5,7 +5,7 @@
  * Why this exists: in Strapi 5 the Content API honours `?status=draft` for ANY caller with
  * `find` — including the Public role. Verified on 2026-10-02 against Strapi 5.52.3: an
  * unauthenticated `GET /api/schedule-events?status=draft` returned draft-only entries.
- * Production grants Public `find` on all seven collections, Alumni included, so without
+ * Production grants Public `find` on every collection the site reads, Person included, so without
  * this guard every saved draft would be public (docs/adr/0002-cms.md, Known debt: KVKK).
  *
  * How: a document-service middleware (src/index.ts), so the decision is made AFTER authentication (the

@@ -104,7 +104,7 @@ export const SOCIAL_LINKS = [
   },
 ] as const;
 
-/** Header: these six, then Alumni set apart, then Join as the one filled action. */
+/** Header: these seven, then Join as the one filled action. */
 const HEADER_SECTIONS: readonly SectionKey[] = [
   "about",
   "schedule",
@@ -112,6 +112,7 @@ const HEADER_SECTIONS: readonly SectionKey[] = [
   "missions",
   "events",
   "projects",
+  "team",
 ];
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
@@ -127,18 +128,28 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
     section: "projects",
     label: { en: "Project Platform", tr: "Proje Platformu" },
   },
-  { section: "alumni", label: { en: "Alumni", tr: "Mezunlar" } },
+  { section: "team", label: { en: "Team", tr: "Ekip" } },
   { section: "join", label: { en: "Join", tr: "Bize Katıl" } },
   { section: "news", label: { en: "News", tr: "Duyurular" } },
   { section: "resources", label: { en: "Resources", tr: "Kaynaklar" } },
 ];
 
-export function navigationFor(locale: Locale) {
-  return NAVIGATION_ITEMS.map(({ section, label }) => ({
+/** In the footer only: one step behind the Team page, which links to it. */
+const FOOTER_ONLY: NavigationItem = { section: "alumni", label: { en: "Alumni", tr: "Mezunlar" } };
+
+const localized = (items: readonly NavigationItem[], locale: Locale) =>
+  items.map(({ section, label }) => ({
     href: sectionPath(section, locale),
     label: label[locale],
     section,
   }));
+
+export function navigationFor(locale: Locale) {
+  return localized(NAVIGATION_ITEMS, locale);
+}
+
+export function footerNavigationFor(locale: Locale) {
+  return localized([...NAVIGATION_ITEMS, FOOTER_ONLY], locale);
 }
 
 export function headerNavigationFor(locale: Locale) {
@@ -146,7 +157,6 @@ export function headerNavigationFor(locale: Locale) {
   const find = (section: SectionKey) => all.find((item) => item.section === section)!;
   return {
     primary: HEADER_SECTIONS.map(find),
-    alumni: find("alumni"),
     join: find("join"),
   };
 }

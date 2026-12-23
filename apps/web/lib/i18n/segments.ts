@@ -31,6 +31,7 @@ export type SectionKey =
   | "missions"
   | "events"
   | "projects"
+  | "team"
   | "alumni"
   | "join"
   | "timeline"
@@ -60,6 +61,7 @@ const SEGMENTS: Readonly<Record<SectionKey, SegmentEntry>> = {
   missions: { en: "missions", tr: "gorevler" },
   events: { en: "events", tr: "etkinlikler" },
   projects: { en: "projects", tr: "projeler" },
+  team: { en: "team", tr: "ekip" },
   alumni: { en: "alumni", tr: "mezunlar" },
   join: { en: "join", tr: "bize-katil" },
   timeline: { en: "timeline", tr: "zaman-cizelgesi" },

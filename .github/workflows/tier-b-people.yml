@@ -1,0 +1,34 @@
+name: Tier B people
+# The Team and Alumni pages: loader unit tests (including the consent privacy canary) and the
+# import script's tests, then real production builds of /en/team, /tr/ekip, /en/alumni and
+# /tr/mezunlar against a synthetic Strapi. A build MUST fail if the CMS exposes a consent
+# field; see tests/people/check-routes.mjs for the rest.
+# The real-Strapi proof that the private fields are private is Tier B CMS drafts
+# (tests/cms-drafts/check.mjs). Not a required check; path-filtered.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "apps/cms/src/api/person/**"
+      - "content/missions/**"
+      - "scripts/people/**"
+      - "tests/people/**"
+      - "package*.json"
+      - ".nvmrc"
+      - ".github/workflows/tier-b-people.yml"
+permissions:
+  contents: read
+jobs:
+  people:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node --test apps/web/lib/cms/people.test.ts scripts/people/import.test.mjs
+      - run: node tests/people/check-routes.mjs

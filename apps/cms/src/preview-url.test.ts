@@ -14,7 +14,7 @@ test('builds the frontend preview URL from uid, documentId, locale and status on
 });
 
 test('no preview for sponsor, Dev 3 types until their routes exist, or when unconfigured', () => {
-  for (const uid of ['api::sponsor.sponsor', 'api::announcement.announcement', 'api::alumnus.alumnus']) assert.equal(previewUrl({ ...base, uid }), null);
+  for (const uid of ['api::sponsor.sponsor', 'api::announcement.announcement', 'api::person.person']) assert.equal(previewUrl({ ...base, uid }), null);
   assert.equal(previewUrl({ ...base, clientUrl: undefined }), null);
   assert.equal(previewUrl({ ...base, secret: undefined }), null);
   assert.equal(previewUrl({ ...base, clientUrl: 'not a url' }), null);

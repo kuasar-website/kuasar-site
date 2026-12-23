@@ -92,7 +92,7 @@ purpose — it is what makes branch protection and unlimited CI free
 
 ## Contributing
 
-Content changes are usually *data* changes, not code changes — adding a talk, event, alumnus
+Content changes are usually *data* changes, not code changes — adding a talk, event, person
 or sponsor happens in the CMS, and missions and the timeline are edited as files in this
 repository. If adding a record seems to require editing a component or a layout, that is a
 design defect worth reporting.

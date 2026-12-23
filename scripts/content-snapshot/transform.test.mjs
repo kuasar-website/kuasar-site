@@ -71,7 +71,7 @@ test("warnUnexpectedKeys warns on an unanticipated field (e.g. an unexpected rel
   console.warn = (msg) => messages.push(msg);
   try {
     warnUnexpectedKeys(
-      { documentId: "x", name: "Acme", alumniRelation: [{ documentId: "should-never-appear" }] },
+      { documentId: "x", name: "Acme", peopleRelation: [{ documentId: "should-never-appear" }] },
       ["name"],
       "sponsor",
     );
@@ -79,10 +79,10 @@ test("warnUnexpectedKeys warns on an unanticipated field (e.g. an unexpected rel
     console.warn = originalWarn;
   }
   assert.equal(messages.length, 1);
-  assert.match(messages[0], /alumniRelation/);
+  assert.match(messages[0], /peopleRelation/);
 });
 
-test("reduceEntry for galactic-summit drops an unexpected Alumni-shaped relation entirely", () => {
+test("reduceEntry for galactic-summit drops an unexpected Person-shaped relation entirely", () => {
   const originalWarn = console.warn;
   console.warn = () => {};
   let entry;
@@ -95,14 +95,14 @@ test("reduceEntry for galactic-summit drops an unexpected Alumni-shaped relation
         sponsors: [{ documentId: "sponsor-1" }],
         // An unexpected field a future schema/API change might introduce —
         // must never reach the snapshot output.
-        alumniRelation: [{ documentId: "alum-1" }],
+        peopleRelation: [{ documentId: "alum-1" }],
       },
       "en",
     );
   } finally {
     console.warn = originalWarn;
   }
-  assert.equal(entry.alumniRelation, undefined);
+  assert.equal(entry.peopleRelation, undefined);
   assert.deepEqual(JSON.stringify(entry).includes("alum-1"), false);
 });
 
