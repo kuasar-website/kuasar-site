@@ -6,5 +6,135 @@
   "patch": "/missions/kocbasi/patch.webp",
   "gallery": [],
   "links": [],
-  "team": []
+  "team": [],
+  "accent": "#b23a55",
+  "specs": {
+    "lengthMm": 213,
+    "diameterMm": 70,
+    "designThrustN": 100,
+    "designBurnTimeS": 8,
+    "designChamberPressureBar": 10,
+    "designTotalImpulseNs": 800
+  },
+  "drawing": {
+    "kind": "motor",
+    "viewBox": [
+      -165,
+      -195,
+      550,
+      680
+    ],
+    "sectionViewBox": [
+      -10,
+      -64,
+      233,
+      112
+    ],
+    "parts": [
+      {
+        "id": "inlet",
+        "at": 0.077,
+        "depth": 0.481,
+        "en": "Oxidiser inlet fitting",
+        "tr": "Oksitleyici giriş rakoru",
+        "inCad": true
+      },
+      {
+        "id": "funnel",
+        "at": 0.236,
+        "depth": 0.366,
+        "en": "Funnel",
+        "tr": "Huni",
+        "inCad": true
+      },
+      {
+        "id": "injector",
+        "at": 0.399,
+        "depth": 0.375,
+        "en": "Injector plate",
+        "tr": "Enjektör plakası",
+        "inCad": true
+      },
+      {
+        "id": "pre-chamber",
+        "at": 0.416,
+        "depth": 0.402,
+        "en": "Pre-combustion chamber",
+        "tr": "Ön yanma odası",
+        "inCad": true
+      },
+      {
+        "id": "igniter",
+        "at": 0.442,
+        "depth": 0.446,
+        "en": "Igniter",
+        "tr": "Ateşleyici",
+        "inCad": false
+      },
+      {
+        "id": "sensor-1",
+        "at": 0.45,
+        "depth": 0.125,
+        "en": "Pressure sensor, pre-chamber",
+        "tr": "Basınç sensörü, ön yanma odası",
+        "inCad": true
+      },
+      {
+        "id": "grain",
+        "at": 0.524,
+        "depth": 0.402,
+        "en": "Fuel grain (paraffin)",
+        "tr": "Yakıt bloğu (parafin)",
+        "inCad": true
+      },
+      {
+        "id": "chamber",
+        "at": 0.592,
+        "depth": 0.348,
+        "en": "Chamber body",
+        "tr": "Yanma odası gövdesi",
+        "inCad": true
+      },
+      {
+        "id": "liner",
+        "at": 0.644,
+        "depth": 0.393,
+        "en": "Insulation tube",
+        "tr": "Yalıtım tüpü",
+        "inCad": false
+      },
+      {
+        "id": "sensor-2",
+        "at": 0.735,
+        "depth": 0.125,
+        "en": "Pressure sensor, post-chamber",
+        "tr": "Basınç sensörü, arka yanma odası",
+        "inCad": true
+      },
+      {
+        "id": "post-chamber",
+        "at": 0.76,
+        "depth": 0.402,
+        "en": "Post-combustion chamber",
+        "tr": "Arka yanma odası",
+        "inCad": true
+      },
+      {
+        "id": "graphite-nozzle",
+        "at": 0.88,
+        "depth": 0.375,
+        "en": "Inner nozzle (graphite)",
+        "tr": "İç lüle (grafit)",
+        "inCad": true
+      },
+      {
+        "id": "steel-nozzle",
+        "at": 0.927,
+        "depth": 0.348,
+        "en": "Nozzle outer steel sleeve",
+        "tr": "Lüle dış çelik kovanı",
+        "inCad": true
+      }
+    ]
+  }
 }

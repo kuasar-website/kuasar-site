@@ -23,7 +23,7 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 | 3 | Black background with stars | Done (pull request 58) | |
 | 4 | Quasar opening animation | Done (pull request 58) | |
 | 5 | About text in both languages | Done in pull request 66. The Turkish mission text is the team's; the English and every heading were written in the redesign and wait for the team's check (see the note at the top of `apps/web/components/about-and-join/content.ts`) | Phase 3, About and Join |
-| 6 | Missions page animation | Not done | Phase 3, Missions |
+| 6 | Missions page animation | Done on `redesign/missions-archive`, waiting for review: the archive's rocket scene | Phase 3, Missions |
 | 7 | Project Platform page | Done on `redesign/project-platform`, waiting for review: the page is in the new design. Its text and projects are still to be entered in the CMS | |
 | 8 | Documents and trainings page | Done on `redesign/resources`, waiting for review: the Resources page lists files from the CMS. The Public role was given `find` on Resource on 2026-12-14; no Resource is published yet | Phase 3, Projects and Resources |
 | 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58); a second Instagram link for Galactic Summit and two account marks added by pull request 60 | |
@@ -94,8 +94,6 @@ Phase 2, merged into `main` as pull request 58:
 - Project Platform: the page is rows, not cards, with the WhatsApp group as its one primary
   action. The real CMS has no entry and no projects yet, so the live page shows the heading
   and two empty sections until an editor adds them.
-- `requiresSansHeading` in the missions code is a leftover of the old display face; remove
-  it when the Missions page is rebuilt.
 - Resources: the page is linked from the footer and the phone menu. The home page does not
   link to it yet. The Public role was given `find` on Resource on 2026-12-14, so the live
   page shows its empty state only until an editor publishes a Resource.
@@ -364,6 +362,91 @@ Order of work, one pull request each:
 - The sequence reuses the approach of pull request 37 (check first, then download; move
   the list by its overflow). The owner closed that pull request on 2026-12-14; its branch is
   kept.
+
+## Missions pages, started 2026-12-14
+
+Branch `redesign/missions-pages`, cut from `feat/kocbasi-mission` (pull request 78 was
+still open). Two pull requests are planned: the drawings and the mission pages, then the
+archive and its scroll scene.
+
+**Done: the measured reference and the four drawings (steps 1 and 2).** The owner approved
+the drawings on 2026-12-14.
+
+- `scripts/missions/measure.py` reads the CAD meshes (not in git) and writes
+  `scripts/missions/data/<id>.measured.json`: length, body radius, nose profile, fin
+  outline, and every large body's position along the axis.
+- `scripts/missions/data/<id>.drawing.json` is written by hand: section joints, the parts
+  with their names in both languages, and the livery. Stations are millimetres from the
+  tail.
+- `node scripts/missions/draw.mjs` builds `apps/web/public/missions/<id>/rocket.svg` (the
+  outside, in its wrap) and `cutaway.svg` (internal parts as groups with `data-part`).
+  Koçbaşı also gets `motor.svg`, the motor without its stand, for the true-scale line-up.
+  The largest file is under 8 KB.
+
+What the measuring found:
+
+- The STEP files carry no part names: every product is named "0". Names come from the
+  SolidWorks file names, the three design reports and the TANK poster.
+- TANK's nose is a Von Kármán profile and ORIJIN-3C273's an LV-Haack, both 453 mm; the CAD
+  matches what the poster and the report say. ORIJIN-3C48's is 200 mm.
+- ORIJIN-3C273's CAD file has no payload: the bay between the avionics and the nose
+  parachutes is empty. The drawing shows it as a dashed outline.
+- ORIJIN-3C48 measures 2597.5 mm in the CAD; its design report says 2400 mm.
+- Koçbaşı's CAD has no test stand. The stand in the drawing is from the figures in its
+  design report (frame 500 by 390 mm, motor axis 468 mm above the floor).
+- None of the reports states a flight or hot-fire result.
+
+To confirm with the club president (the list sent to the owner at the checkpoint has the
+detail): the colours of each nose cone and fin set, which of the two forward parachutes is
+the drogue and which the payload's, whether TANK's April 2025 assembly is the rocket that
+launched, the lower-body wrap of ORIJIN-3C48, and the missing ORIJIN-3C273 payload model.
+
+**Done: the mission pages (step 3), first pull request.**
+
+- `apps/web/components/missions/mission-detail.tsx` is the shared page: header (patch,
+  name, year, competition, status), the drawing with the facts ledger, the cutaway with a
+  numbered marker on each part, the mission's own section, its record, the missions on
+  either side. A rocket lies across the page on wide screens and stands nose up on phones.
+- Nothing on a mission page runs in the browser beyond the site shell: the drawings are
+  server-rendered SVG, and the only motion is a CSS hover. The route keeps the default
+  budget (0 KB of deferred animation code); first-load JavaScript measured 143.2 KB
+  against 175 KB.
+- `index.json` gained `accent`, `specs` and `drawing` (`design/content-model.md`). The
+  generator checks every drawn part that names its CAD bodies against the measured file.
+- The unique sections: TANK's planned flight and its reaction wheel, ORIJIN-3C273's six
+  nose profiles, ORIJIN-3C48 as the first rocket, Koçbaşı's feed line from tank to nozzle.
+  Every figure in them is a design or simulation value and says so.
+
+Not checked: a real phone, a screen reader, Lighthouse. The team should read the Turkish.
+
+**Done: the archive and the scroll scene (step 4), second pull request.** Branch
+`redesign/missions-archive`, stacked on `redesign/missions-pages`.
+
+- `apps/web/components/missions/mission-archive.tsx` is the page: the header with the TANK
+  scene, one row per mission led by its patch, and the four at one scale. Koçbaşı is drawn
+  at true size (213 mm against rockets of about three metres) with a five-times inset
+  beside it, and says so.
+- `apps/web/app/[locale]/(missions)/_assembly/assembly-scene.tsx` is the only client code.
+  The server sends the rocket assembled in its wrap; the script takes it apart once, then
+  the scroll puts it together over two pinned screens: internal parts, the body sections
+  and fins, the wrap, the rocket standing up, the motor lighting. When the page moves
+  again the rocket leaves upward as the list arrives.
+- Below 48rem and under reduced motion there is no pin, no scene and no GSAP: the rocket
+  stands assembled beside the three lines.
+- The two section headlines arrive letter by letter (SplitText) while the scene runs, and
+  by the CSS word reveal otherwise. Lenis runs through the home page's module
+  (`components/home/patch-scene/smooth-scroll.ts`), which now has two callers.
+- Deferred animation code measured 53.4 KB; the limit is 55 KB (`apps/web/budgets.json`,
+  `design/motion.md`). First-load JavaScript measured 145.0 KB against 175 KB.
+- `mission-facts.tsx` and `missions.module.css` are gone; the prose styles moved to
+  `mission-page.module.css`.
+
+Not checked: a real phone, a screen reader, Safari and Firefox, Lighthouse. The scene was
+watched in Chrome at 1440 and 768 px wide, and its fallbacks at 375 px with a slowed CPU
+and network and under reduced motion.
+
+**Next:** the club president's answers (above), then results and photographs for each
+mission once the team supplies them.
 
 ## Team and Alumni, 2026-12-24
 

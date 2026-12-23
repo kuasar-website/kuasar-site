@@ -215,7 +215,7 @@ allowed zone follows:
 | --- | --- | --- | --- | --- |
 | `/[locale]` (home) | A black hole becomes a quasar | One hand-written fragment shader on a `<canvas>` | **None** | Built |
 | `/[locale]` (home) | The mission patches arrive and settle into their row as the section is reached | Scroll-linked, one pin (`components/home/patch-scene`) | GSAP + ScrollTrigger + SplitText | Built, with the letter-level headlines. 51.1 KB deferred, measured 2026-12-13 |
-| `/[locale]/missions` (`/gorevler`) | A rocket assembles as the page scrolls, ignites and leaves | Inline SVG, scroll-linked | GSAP + ScrollTrigger | Planned |
+| `/[locale]/missions` (`/gorevler`) | A rocket assembles as the page scrolls, stands up, ignites and leaves as the list arrives | Server-rendered SVG, scroll-linked, one pin (`app/[locale]/(missions)/_assembly`) | GSAP + ScrollTrigger + SplitText | Built, on the archive only. 53.4 KB deferred with Lenis, measured 2026-12-14 |
 | `/[locale]/timeline` (`/zaman-cizelgesi`) | Vertical scroll moves the timeline sideways | Scroll-linked, one pin (`app/[locale]/(timeline)/_signature`) | GSAP + ScrollTrigger | Built. 43.9 KB deferred, measured 2026-12-14 |
 
 Both locales of a route are that route: `/tr/gorevler` has the Missions budget, not the
@@ -234,7 +234,8 @@ readable before the library arrives, and stays one string to a screen reader. A 
 not load GSAP for text alone. On the home page the headline of the mission section, and of
 any section marked `data-split-headline`, arrives letter by letter in place of the CSS word
 reveal; the code is in `components/home/patch-scene` and runs only when the patch scene
-does.
+does. The Missions archive does the same for its two section headlines, from
+`app/[locale]/(missions)/_assembly`, and only when its scene runs.
 
 **What may import what:**
 
@@ -256,14 +257,15 @@ scrolling, under these limits:
 - Only for a mouse or trackpad (`pointer: fine`). Touch scrolling stays native.
 - Not created at all under reduced motion.
 - Anchor links, the keyboard and "find in page" behave as they do without it.
-- One module, one call site, so removing it is deleting that module.
+- One module, called once by each route that has it, so removing it is deleting that
+  module and those calls.
 - **Kept.** Tried on the home page on 2026-12-13
   (`components/home/patch-scene/smooth-scroll.ts`, 6.2 KB deferred) and the owner decided
   the same day to keep it. On a trackpad its effect is small, because the system already
-  smooths scrolling; it shows most with a wheel mouse. Other routes do not have it.
+  smooths scrolling; it shows most with a wheel mouse. The Missions archive has it too,
+  from 2026-12-14, through the same module. Mission pages and every other route do not.
 - **The Timeline route does not have it**, decided when its sequence was built on
-  2026-12-14. The one module belongs to the home page, a second call site would break the
-  rule above, and 6.2 KB would take the route past its limit. The sequence's `scrub`
+  2026-12-14. Its 6.2 KB would take the route past its limit. The sequence's `scrub`
   already eases the list after the wheel.
 - **One thing keeps running once GSAP has loaded**, on the home page and on the Timeline:
   ScrollTrigger schedules an empty callback every frame for as long as it is registered.
@@ -287,7 +289,7 @@ disagree, the JSON is right and this file needs updating.
 | Route | First-load JS (gzipped) | Deferred animation chunk |
 | --- | --- | --- |
 | `/[locale]` (home) | **≤ 160 KB** | ≤ 60 KB (measured 57.3 KB with the Lenis trial, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
-| Missions | ≤ 175 KB | ≤ 50 KB |
+| Missions (the archive) | ≤ 175 KB | ≤ 55 KB (measured 53.4 KB, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out). A mission's own page is "every other route": 0 KB |
 | Timeline | ≤ 175 KB | ≤ 45 KB (measured 43.9 KB, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
 | Every other route | ≤ 175 KB | **0 KB** |
 
@@ -332,12 +334,11 @@ Two things make these numbers work:
     2026-12-14, with 143.6 KB of first-load JavaScript against the 175 KB limit, so the
     limit is the measurement rounded up to the next 5 KB. It was 50 KB while the sequence
     was only planned.
-  - **Missions, 50 KB.** Pull request #37 measured the timeline's draft bundle at
-    46.1 KB: GSAP core is 26.9 KB and ScrollTrigger 17.1 KB, which is 44.0 KB before a line
-    of our own code. The earlier 45 KB figure was an estimate made before anything was
-    built. 50 KB leaves about 6 KB for a sequence's own code, which is tight on purpose.
-    The Missions number is re-measured when that sequence is built; if it needs more, the
-    number changes in the ADR, with the measurement.
+  - **Missions archive, 55 KB.** Measured **53.4 KB** on 2026-12-14 with the assembly
+    scene built: GSAP core 26.8 KB, ScrollTrigger 17.1 KB, SplitText 3.3 KB, Lenis 6.1 KB,
+    and the scene's own code inside those chunks. Rounded up to 55 KB by ADR 0008's rule,
+    which replaced the earlier "the number changes in the ADR". Without Lenis it would be
+    50 KB. First-load JavaScript measured 145.0 KB against the 175 KB limit.
 - **From 2026-12-13 a limit is set by measurement, per route**
   ([ADR 0008](../docs/adr/0008-motion-library-scope.md)): the measured size of the route's
   deferred animation code, rounded up to the next 5 KB, set in the pull request that builds
@@ -380,7 +381,8 @@ a phone gets a complete page.
 For the hero, that is a server-rendered still image with the title and the subtitle. The
 title's letters rise in one after another on load, then the rest of the text follows; this
 entrance is CSS, part of the hero's L1 sequence, and absent under reduced motion.
-For Missions, it is the static layout, complete without JavaScript. For the Timeline, it is
+For Missions, it is the static layout, complete without JavaScript: the assembled rocket in
+its wrap, the three lines and the part labels. For the Timeline, it is
 a horizontally scrollable container with CSS scroll-snap — keyboard accessible, swipeable,
 zero JavaScript, and a correct reduced-motion path by construction.
 
@@ -430,7 +432,8 @@ must stay navigable without it.
 ## Mobile
 
 - **The hero** runs the same shader at a lower resolution with fewer steps.
-- **Missions** is unpinned and shorter.
+- **Missions** has no pin and no scene below `md`: the rocket stands assembled beside the
+  three lines, and GSAP is not loaded.
 - **The Timeline always gets the native version on mobile.** Scroll-linked pinning fights
   address-bar resize and momentum scrolling on mobile browsers, and loses.
 - The breakpoint for this decision is `md` (48rem) from [tokens.md](tokens.md).

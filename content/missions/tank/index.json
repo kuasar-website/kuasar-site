@@ -7,5 +7,105 @@
   "patch": "/missions/tank/patch.webp",
   "gallery": [],
   "links": [],
-  "team": []
+  "team": [],
+  "accent": "#a8a05a",
+  "specs": {
+    "lengthMm": 3059,
+    "diameterMm": 136,
+    "motor": "Aerotech N3300",
+    "noseProfile": "Von Kármán",
+    "finCount": 4,
+    "simApogeeM": 5204,
+    "simMaxSpeedMs": 414,
+    "simStabilityCal": 2.34
+  },
+  "drawing": {
+    "kind": "rocket",
+    "viewBox": [
+      -12,
+      -176,
+      3082.9,
+      352
+    ],
+    "sectionViewBox": [
+      -12,
+      -176,
+      3082.9,
+      352
+    ],
+    "parts": [
+      {
+        "id": "chute-b",
+        "at": 0.124,
+        "depth": 0.347,
+        "en": "Drogue or payload parachute",
+        "tr": "Sürüklenme veya görev yükü paraşütü",
+        "inCad": true
+      },
+      {
+        "id": "chute-a",
+        "at": 0.174,
+        "depth": 0.347,
+        "en": "Drogue or payload parachute",
+        "tr": "Sürüklenme veya görev yükü paraşütü",
+        "inCad": true
+      },
+      {
+        "id": "payload",
+        "at": 0.261,
+        "depth": 0.33,
+        "en": "Payload: reaction wheel",
+        "tr": "Görev yükü: tepki çarkı",
+        "inCad": true
+      },
+      {
+        "id": "gas-upper",
+        "at": 0.317,
+        "depth": 0.386,
+        "en": "Hot gas generator",
+        "tr": "Sıcak gaz üreteci",
+        "inCad": false
+      },
+      {
+        "id": "avionics",
+        "at": 0.374,
+        "depth": 0.324,
+        "en": "Avionics bay",
+        "tr": "Aviyonik",
+        "inCad": true
+      },
+      {
+        "id": "gas-lower",
+        "at": 0.43,
+        "depth": 0.386,
+        "en": "Hot gas generator",
+        "tr": "Sıcak gaz üreteci",
+        "inCad": false
+      },
+      {
+        "id": "main-chute",
+        "at": 0.526,
+        "depth": 0.347,
+        "en": "Main parachute",
+        "tr": "Ana paraşüt",
+        "inCad": true
+      },
+      {
+        "id": "coupler",
+        "at": 0.55,
+        "depth": 0.315,
+        "en": "Integration body",
+        "tr": "Entegrasyon gövdesi",
+        "inCad": true
+      },
+      {
+        "id": "motor",
+        "at": 0.812,
+        "depth": 0.357,
+        "en": "Rocket motor",
+        "tr": "Roket motoru",
+        "inCad": true
+      }
+    ]
+  }
 }

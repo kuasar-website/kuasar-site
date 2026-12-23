@@ -15,6 +15,48 @@ export type MissionLifecycleStatus = "planned" | "active" | "flown" | "retired";
 export type MissionLink = { readonly label: string; readonly url: string };
 export type MissionTeamMember = { readonly name: string; readonly role: string };
 
+/** Numbers and names for the facts ledger. Every key is optional: a fact that is not known is left out. */
+export const SPEC_KEYS = {
+  lengthMm: "number",
+  diameterMm: "number",
+  motor: "string",
+  noseProfile: "string",
+  finCount: "number",
+  designLiftoffMassKg: "number",
+  simApogeeM: "number",
+  simMaxSpeedMs: "number",
+  simStabilityCal: "number",
+  designThrustN: "number",
+  designBurnTimeS: "number",
+  designChamberPressureBar: "number",
+  designTotalImpulseNs: "number",
+} as const;
+
+export type MissionSpecKey = keyof typeof SPEC_KEYS;
+export type MissionSpecs = {
+  readonly [K in MissionSpecKey]?: (typeof SPEC_KEYS)[K] extends "number" ? number : string;
+};
+
+export type MissionDrawingPart = {
+  readonly id: string;
+  /** Where the part's middle sits across the section drawing, 0 (left) to 1 (right). */
+  readonly at: number;
+  /** How far down the drawing the part's surface is, 0 (top edge) to 1: where its marker's line ends. */
+  readonly depth: number;
+  readonly en: string;
+  readonly tr: string;
+  /** False for a part known from a poster or report only; the drawing shows it as an outline. */
+  readonly inCad: boolean;
+};
+
+/** Written by `scripts/missions/draw.mjs`, never by hand. */
+export type MissionDrawing = {
+  readonly kind: "rocket" | "motor";
+  readonly viewBox: readonly [number, number, number, number];
+  readonly sectionViewBox: readonly [number, number, number, number];
+  readonly parts: readonly MissionDrawingPart[];
+};
+
 export type MissionFacts = {
   readonly id: string;
   readonly year: number;
@@ -27,6 +69,9 @@ export type MissionFacts = {
   readonly gallery: readonly string[];
   readonly links: readonly MissionLink[];
   readonly team: readonly MissionTeamMember[];
+  readonly accent: string | null;
+  readonly specs: MissionSpecs;
+  readonly drawing: MissionDrawing | null;
 };
 
 export type Mission = Entry<MissionFacts>;
@@ -48,6 +93,73 @@ function fail(entryId: string, message: string): never {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
+}
+
+const ACCENT = /^#[0-9a-f]{6}$/;
+
+function isViewBox(value: unknown): value is [number, number, number, number] {
+  return (
+    Array.isArray(value) &&
+    value.length === 4 &&
+    value.every((item) => typeof item === "number" && Number.isFinite(item)) &&
+    value[2] > 0 &&
+    value[3] > 0
+  );
+}
+
+function validateDrawing(raw: unknown, entryId: string): MissionDrawing | null {
+  if (raw === undefined || raw === null) return null;
+  if (!isRecord(raw) || (raw.kind !== "rocket" && raw.kind !== "motor")) {
+    fail(entryId, `"drawing.kind" must be rocket | motor`);
+  }
+  if (!isViewBox(raw.viewBox) || !isViewBox(raw.sectionViewBox)) {
+    fail(entryId, `"drawing.viewBox" and "drawing.sectionViewBox" must be four numbers`);
+  }
+  const partsRaw = Array.isArray(raw.parts) ? raw.parts : [];
+  const parts = partsRaw.map((item, index) => {
+    if (
+      !isRecord(item) ||
+      typeof item.id !== "string" ||
+      typeof item.en !== "string" ||
+      typeof item.tr !== "string" ||
+      typeof item.inCad !== "boolean" ||
+      ![item.at, item.depth].every(
+        (value) => typeof value === "number" && value >= 0 && value <= 1,
+      )
+    ) {
+      fail(
+        entryId,
+        `"drawing.parts[${index}]" must be { id, at, depth (both 0 to 1), en, tr, inCad }; run scripts/missions/draw.mjs`,
+      );
+    }
+    return {
+      id: item.id as string,
+      at: item.at as number,
+      depth: item.depth as number,
+      en: item.en as string,
+      tr: item.tr as string,
+      inCad: item.inCad as boolean,
+    };
+  });
+  return {
+    kind: raw.kind as MissionDrawing["kind"],
+    viewBox: raw.viewBox,
+    sectionViewBox: raw.sectionViewBox,
+    parts,
+  };
+}
+
+function validateSpecs(raw: unknown, entryId: string): MissionSpecs {
+  if (raw === undefined || raw === null) return {};
+  if (!isRecord(raw)) fail(entryId, `"specs" must be an object`);
+  for (const [key, value] of Object.entries(raw)) {
+    const expected = (SPEC_KEYS as Record<string, string>)[key];
+    if (!expected) fail(entryId, `"specs.${key}" is not a known fact`);
+    if (typeof value !== expected || (expected === "number" && !Number.isFinite(value))) {
+      fail(entryId, `"specs.${key}" must be a ${expected}`);
+    }
+  }
+  return raw as MissionSpecs;
 }
 
 export function validateMissionFacts(raw: unknown, entryId: string): MissionFacts {
@@ -115,6 +227,10 @@ export function validateMissionFacts(raw: unknown, entryId: string): MissionFact
     return { name: item.name as string, role: item.role as string };
   });
 
+  if (raw.accent !== undefined && (typeof raw.accent !== "string" || !ACCENT.test(raw.accent))) {
+    fail(entryId, `"accent" must be a six-digit lowercase hex colour`);
+  }
+
   return {
     id: entryId,
     year: raw.year as number,
@@ -127,6 +243,9 @@ export function validateMissionFacts(raw: unknown, entryId: string): MissionFact
     gallery: galleryRaw as string[],
     links,
     team,
+    accent: typeof raw.accent === "string" ? raw.accent : null,
+    specs: validateSpecs(raw.specs, entryId),
+    drawing: validateDrawing(raw.drawing, entryId),
   };
 }
 
