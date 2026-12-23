@@ -16,9 +16,8 @@ export type Patch = { readonly id: string; readonly name: string; readonly year:
 
 /** Every mission's patch, oldest first: the order patches are shown in. */
 export function loadPatches(locale: Locale): Patch[] {
-  const when = ({ launchDate, year }: { launchDate: string | null; year: number }) => launchDate ?? String(year);
   return missionViews(locale)
-    .sort((a, b) => when(a.facts).localeCompare(when(b.facts)))
+    .reverse()
     .map(({ id, name, facts }) => ({ id, name, year: facts.year, src: facts.patch }));
 }
 
