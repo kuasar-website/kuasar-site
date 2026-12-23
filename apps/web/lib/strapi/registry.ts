@@ -19,6 +19,7 @@ export const CACHE_TAGS = {
   alumni: "alumni-directory",
   /** One tag for both Project Platform types: one page reads both (project-platform-page D7). */
   projectPlatform: "project-platform",
+  resources: "resources",
 } as const;
 
 export type ContentTypeEntry = { readonly tags: readonly string[]; readonly section: SectionKey | null; readonly preview: boolean };
@@ -34,6 +35,8 @@ export const CONTENT_TYPES: Readonly<Record<string, ContentTypeEntry>> = {
   // Published-only page; preview needs the preview token's scope widened (its own change).
   "api::project-platform.project-platform": { tags: [CACHE_TAGS.projectPlatform], section: "projects", preview: false },
   "api::platform-project.platform-project": { tags: [CACHE_TAGS.projectPlatform], section: "projects", preview: false },
+  // Published-only page, like Project Platform.
+  "api::resource.resource": { tags: [CACHE_TAGS.resources], section: "resources", preview: false },
   // Sponsors showcase is held (trademark permission); nothing public reads sponsors.
   "api::sponsor.sponsor": { tags: [], section: null, preview: false },
 };

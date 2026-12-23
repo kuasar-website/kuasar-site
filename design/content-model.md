@@ -448,8 +448,8 @@ type, never the file itself, so the original must also be kept in the media arch
 
 **Deliberately absent:** a category (no agreed taxonomy yet; an enum is the additive path), a
 cover image, a year or date, a manual order, an external URL, a slug and a body. The page
-sorts by the localized title. **No frontend reads Resource yet**, and the Public role has no
-read permission on it until the page ships.
+sorts by the localized title. The Resources page reads it (`apps/web/components/resources/`);
+the Public role needs `find` on it, granted by a Super Admin.
 
 **Zero, one, many:** the CMS accepts zero, one or many Resources, in either or both locales.
 

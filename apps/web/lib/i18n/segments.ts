@@ -34,7 +34,8 @@ export type SectionKey =
   | "alumni"
   | "join"
   | "timeline"
-  | "news";
+  | "news"
+  | "resources";
 
 type ResolvedSegmentEntry = {
   readonly en: string;
@@ -63,6 +64,7 @@ const SEGMENTS: Readonly<Record<SectionKey, SegmentEntry>> = {
   join: { en: "join", tr: "bize-katil" },
   timeline: { en: "timeline", tr: "zaman-cizelgesi" },
   news: { en: "news", tr: "duyurular" },
+  resources: { en: "resources", tr: "kaynaklar" },
 };
 
 /**

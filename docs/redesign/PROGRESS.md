@@ -25,7 +25,7 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 | 5 | About text in both languages | Done in pull request 66. The Turkish mission text is the team's; the English and every heading were written in the redesign and wait for the team's check (see the note at the top of `apps/web/components/about-and-join/content.ts`) | Phase 3, About and Join |
 | 6 | Missions page animation | Not done | Phase 3, Missions |
 | 7 | Project Platform page | Done on `redesign/project-platform`, waiting for review: the page is in the new design. Its text and projects are still to be entered in the CMS | |
-| 8 | Documents and trainings page | Not done; the CMS type exists | Phase 3, Projects and Resources |
+| 8 | Documents and trainings page | Done on `redesign/resources`, waiting for review: the Resources page lists files from the CMS. The Public role was given `find` on Resource on 2026-12-14; no Resource is published yet | Phase 3, Projects and Resources |
 | 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58); a second Instagram link for Galactic Summit and two account marks added by pull request 60 | |
 | 10 | Summit index and a page per year | Done (pull request 62): an index of every edition and a page per year, and a new year is a CMS entry with no deploy | |
 
@@ -96,6 +96,9 @@ Phase 2, merged into `main` as pull request 58:
   and two empty sections until an editor adds them.
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
+- Resources: the page is linked from the footer and the phone menu. The home page does not
+  link to it yet. The Public role was given `find` on Resource on 2026-12-14, so the live
+  page shows its empty state only until an editor publishes a Resource.
 - Events is redesigned. Its suite passed against the new design without changes. On
   2026-12-13 the real CMS held four Stellar Talks and no
   Nebula Night, so the film nights have only been seen with mock content. The uploaded
