@@ -1,6 +1,6 @@
 /**
  * The request convention every Strapi loader uses (design D4) — the "live fetch function"
- * Dev 3's announcements/alumni loaders adopt (see README.md in this folder).
+ * the CMS loaders use (see README.md in this folder).
  *
  * - Public path (default): `status=published`, optional `STRAPI_API_TOKEN`, force-cache,
  *   the loader's registry tag, `revalidate: false`. Changes only via /api/revalidate.

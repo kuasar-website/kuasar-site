@@ -7,12 +7,13 @@ import { SUMMIT_CACHE_TAG } from '../summit/data.ts';
 import { NEWS_CACHE_TAG } from '../cms/announcements-data.ts';
 import { PROJECT_PLATFORM_CACHE_TAG } from '../cms/project-platform-data.ts';
 import { RESOURCES_CACHE_TAG } from '../cms/resources.ts';
+import { PEOPLE_CACHE_TAG } from '../cms/people.ts';
 import { PREVIEWABLE_UIDS } from '../../../cms/src/preview-url.ts';
 
 test('registry covers exactly the content types a page reads, plus Sponsor', () => {
   assert.deepEqual(Object.keys(CONTENT_TYPES).sort(), [
-    'api::alumnus.alumnus', 'api::announcement.announcement', 'api::galactic-summit.galactic-summit',
-    'api::nebula-night.nebula-night', 'api::platform-project.platform-project', 'api::project-platform.project-platform',
+    'api::announcement.announcement', 'api::galactic-summit.galactic-summit',
+    'api::nebula-night.nebula-night', 'api::person.person', 'api::platform-project.platform-project', 'api::project-platform.project-platform',
     'api::resource.resource', 'api::schedule-event.schedule-event', 'api::sponsor.sponsor', 'api::stellar-talk.stellar-talk',
   ]);
 });
@@ -24,6 +25,7 @@ test('merged loaders use the registry tags (no drift)', () => {
   assert.equal(NEWS_CACHE_TAG, CACHE_TAGS.announcements);
   assert.equal(PROJECT_PLATFORM_CACHE_TAG, CACHE_TAGS.projectPlatform);
   assert.equal(RESOURCES_CACHE_TAG, CACHE_TAGS.resources);
+  assert.equal(PEOPLE_CACHE_TAG, CACHE_TAGS.people);
 });
 
 test('paths cover both locales; Turkish fallback means both are always revalidated', () => {
@@ -31,13 +33,13 @@ test('paths cover both locales; Turkish fallback means both are always revalidat
   assert.deepEqual(pathsFor('api::schedule-event.schedule-event'), ['/en/schedule', '/tr/takvim']);
   assert.deepEqual(pathsFor('api::galactic-summit.galactic-summit'), ['/en/galactic-summit', '/tr/galactic-summit']);
   assert.deepEqual(pathsFor('api::announcement.announcement'), ['/en/news', '/tr/duyurular']);
-  assert.deepEqual(pathsFor('api::alumnus.alumnus'), ['/en/alumni', '/tr/mezunlar']);
+  assert.deepEqual(pathsFor('api::person.person'), ['/en/team', '/tr/ekip', '/en/alumni', '/tr/mezunlar']);
   assert.deepEqual(pathsFor('api::project-platform.project-platform'), ['/en/projects', '/tr/projeler']);
   assert.deepEqual(pathsFor('api::platform-project.platform-project'), ['/en/projects', '/tr/projeler']);
   assert.deepEqual(pathsFor('api::resource.resource'), ['/en/resources', '/tr/kaynaklar']);
   assert.deepEqual(pathsFor('api::sponsor.sponsor'), []);
   assert.deepEqual(pathsFor('api::unknown.unknown'), []);
-  assert.ok(allTags().includes('announcements') && allTags().includes('alumni-directory'), 'Dev 3 tags reserved');
+  assert.ok(allTags().includes('announcements') && allTags().includes('people'));
 });
 
 test('preview targets are derived from the registry only', () => {

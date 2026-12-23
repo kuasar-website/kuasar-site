@@ -2,13 +2,11 @@
 
 The contract is `openspec/changes/publish-integration/` (and `openspec/specs/publish-integration`
 after archive). Events, schedule and Galactic Summit already follow it. This README is the handoff for every
-Strapi loader, including Dev 3's
-`announcements` and `alumni-directory`.
+Strapi loader.
 
-## For a new Strapi loader (Dev 3: announcements 6.2, alumni-directory 6.2)
+## For a new Strapi loader
 
-1. **Tag:** use the reserved tag in `registry.ts` (`CACHE_TAGS.announcements`,
-   `CACHE_TAGS.alumni`). Export it from your loader. `registry.test.ts` asserts your
+1. **Tag:** add one to `CACHE_TAGS` in `registry.ts`. Export it from your loader. `registry.test.ts` asserts your
    constant equals the registry's, so add your import there.
 2. **Base URL:** `STRAPI_URL` (server-only), optional `STRAPI_API_TOKEN`. Production builds
    must fail without `STRAPI_URL` (see `components/events/content.tsx`).

@@ -9,6 +9,7 @@ import { LanguageSwitcher } from "./language-switcher";
 import { LocaleUnavailableNotice } from "./locale-unavailable-notice";
 import { MobileMenu } from "./mobile-menu";
 import {
+  footerNavigationFor,
   headerNavigationFor,
   navigationFor,
   SHELL_COPY,
@@ -43,7 +44,6 @@ function WordmarkLink({ homeLabel, locale }: WordmarkLinkProps) {
 export function SiteShell({ children, locale }: SiteShellProps) {
   const copy = SHELL_COPY[locale];
   const header = headerNavigationFor(locale);
-  const everything = navigationFor(locale);
 
   return (
     <div className={styles.shell} lang={locale}>
@@ -65,9 +65,6 @@ export function SiteShell({ children, locale }: SiteShellProps) {
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
-              <li className={styles.apart}>
-                <Link href={header.alumni.href}>{header.alumni.label}</Link>
-              </li>
             </ul>
           </nav>
 
@@ -78,7 +75,7 @@ export function SiteShell({ children, locale }: SiteShellProps) {
             </Link>
             <MobileMenu closeLabel={copy.closeMenuLabel} label={copy.menuLabel}>
               <ul className={styles["menu-list"]}>
-                {everything.map((item) => (
+                {navigationFor(locale).map((item) => (
                   <li key={item.section}>
                     <a href={item.href}>{item.label}</a>
                   </li>
@@ -109,7 +106,7 @@ export function SiteShell({ children, locale }: SiteShellProps) {
           <nav aria-label={copy.footerNavigationLabel} className={styles["footer-column"]}>
             <h2>{copy.exploreHeading}</h2>
             <ul>
-              {everything.map((item) => (
+              {footerNavigationFor(locale).map((item) => (
                 <li key={item.section}>
                   <Link href={item.href}>{item.label}</Link>
                 </li>

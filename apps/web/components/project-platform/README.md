@@ -46,7 +46,7 @@ than `current`/`past`; an image that `toMediaImage` refuses; and **an `endYear` 
 `startYear`**, which Strapi cannot check. A failed build leaves the previous deployment live,
 and a failed revalidation keeps serving the last generated page.
 
-Hidden, never thrown (like Alumni's LinkedIn link): a `whatsappUrl` that is not an HTTPS
+Hidden, never thrown (like an alumnus's LinkedIn link): a `whatsappUrl` that is not an HTTPS
 WhatsApp link (`chat.whatsapp.com`, `whatsapp.com` or one subdomain, `wa.me`, with a path)
 drops the WhatsApp button; an `applicationUrl` that is not an absolute HTTPS URL drops Apply.
 

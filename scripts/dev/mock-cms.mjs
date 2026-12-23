@@ -14,13 +14,13 @@
  * What it serves, in the Strapi 5 REST shape the loaders in apps/web/lib parse
  * (flattened rows with `documentId` and `locale`, `meta.pagination`), for `en` and `tr`:
  *   /api/stellar-talks  /api/nebula-nights  /api/schedule-events  /api/galactic-summits
- *   /api/announcements  /api/alumni  /api/platform-projects  /api/sponsors  /api/resources
+ *   /api/announcements  /api/people  /api/platform-projects  /api/sponsors  /api/resources
  *   /api/project-platform (single type)  /uploads/<kind>-<name>-<W>x<H>.svg (placeholders)
  * Any other /api path answers with an empty collection; anything else is a Strapi 404.
  *
  * The content: Stellar Talks, the Galactic Summit 2026 edition, the first twelve Schedule
  * Events and the first Announcement mirror what the team published (the `content-snapshots`
- * branch). EVERYTHING ELSE IS FICTIONAL sample data: the Nebula Nights, alumni, Project
+ * branch). EVERYTHING ELSE IS FICTIONAL sample data: the Nebula Nights, people, Project
  * Platform, platform projects, resources, sponsors, the summit's speakers, programme and photos, the
  * whole 2027 summit edition, the second announcement, the two schedule events dated
  * relative to today, and every translation the team has not published (marked "mock
@@ -35,9 +35,9 @@
  * - `populate`, `sort`, `filters` and `status` are ignored: every relation and component is
  *   always populated, rows are always in `documentId` order (the only order the loaders
  *   ask for) and everything is published.
- * - Alumni rows carry no `consentRecordedAt`/`consentSource`, exactly like the real Content
- *   API (they are private; the loader fails if it ever sees them). The loader therefore
- *   never shows an alumni photo, here or in production.
+ * - People have no locale, as in Strapi, and carry no `consentRecordedAt`/`consentSource`
+ *   and no LinkedIn address on a member, exactly like the real Content API (they are
+ *   private; the loader fails if it ever sees them).
  * - `sponsorshipPdf` is null: the loader only accepts a PDF on https://media.kuasar.org.
  * - A resource's `file` is a made-up address on https://media.kuasar.org, the only host the
  *   loader accepts. Nothing is there: the page lists the files, and a download link is a 404.
@@ -231,15 +231,36 @@ function content(origin, now) {
           body: "Bu, yerel sahte CMS'in sunduğu **örnek bir duyurudur**.\n\nİtki, aviyonik, yapısal ve yazılım ekiplerimiz bahar dönemi için yeni üyeler arıyor. Deneyim şart değil; merak ve haftada birkaç boş akşam yeterli.\n\n- Başvurular şubatın ilk pazartesi günü açılıyor\n- Kısa mülakatlar bir sonraki hafta yapılıyor\n- Oryantasyon, model roket yapım günüyle başlıyor" } }),
   ];
 
-  // --- Alumni: fictional. No consent fields, as in the real Content API (see the header). ---
-  const alumnus = (documentId, name, slug, yearJoined, yearLeft, subTeam, roleEn, roleTr) => doc(documentId,
-    { name, yearJoined, yearLeft, subTeam, linkedinUrl: `https://www.linkedin.com/in/mock-${slug}`, photo: portrait(slug, `Portrait of ${name}`, `${name} portresi`) },
-    { en: { roleHeld: roleEn }, tr: { roleHeld: roleTr } });
-  const alumni = [
-    ...alumnus("mockalumnus01aaaaaaaaaaa", "Sample Alumna One", "sample-alumna-one", 2022, 2025, "propulsion", "Propulsion Team Lead", "İtki Ekibi Lideri"),
-    ...alumnus("mockalumnus02aaaaaaaaaaa", "Sample Alumnus Two", "sample-alumnus-two", 2023, 2025, "avionics", "Flight Computer Developer", "Uçuş Bilgisayarı Geliştiricisi"),
-    ...alumnus("mockalumnus03aaaaaaaaaaa", "Sample Alumna Three", "sample-alumna-three", 2021, 2024, "structures", "Team Captain", "Takım Kaptanı"),
-  ];
+  // --- People: fictional, in the numbers and name lengths the real pages have to hold. ---
+  const FIRST = ["Örnek", "Deneme", "Kurgu", "Taklit", "Hayali"];
+  const LAST = ["Işık", "Çağrı Yıldız", "İpek", "Şule Gündoğdu", "Öz", "Ilgaz Uçaroğlu", "Ünal", "Berk Ağaoğlu", "Kaya"];
+  let made = 0;
+  const people = [];
+  const person = (fields, ...missions) => {
+    const n = made++;
+    people.push({
+      id: ++nextId, documentId: `mockperson${String(n).padStart(2, "0")}aaaaaaaaaaaa`, createdAt: STAMP, updatedAt: STAMP, publishedAt: STAMP, locale: null,
+      name: `${FIRST[n % FIRST.length]} ${LAST[(n * 2 + Math.floor(n / 45)) % LAST.length]}${n < 45 ? "" : " (sahte)"}`,
+      branch: null, role: null, missions: items(missions.map((missionId) => ({ missionId }))), ...fields,
+    });
+  };
+  const members = (count, branch, role, ...missions) => {
+    for (let i = 0; i < count; i++) person({ membership: "member", branch, role }, ...missions);
+  };
+  members(1, "rocket", "captain", "orijin-3c48", "orijin-3c273", "tank");
+  members(2, "rocket_mechanical", "co_captain");
+  members(1, "rocket_mechanical", null, "orijin-3c273");
+  members(15, "rocket_mechanical", null);
+  members(2, "rocket_avionics", "co_captain");
+  members(9, "rocket_avionics", null);
+  members(6, "kocbasi_mechanical_propulsion", null, "orijin-3c273", "tank", "kocbasi");
+  members(3, "kocbasi_mechanical_propulsion", null, "kocbasi");
+  members(1, "kocbasi_avionics_communication", null, "orijin-3c273", "kocbasi");
+  members(5, "kocbasi_avionics_communication", null, "kocbasi");
+  const CREWS = [["orijin-3c48"], ["orijin-3c273"], ["orijin-3c273", "tank"], ["orijin-3c48", "orijin-3c273"], ["orijin-3c273"], ["orijin-3c48", "orijin-3c273", "tank"]];
+  for (let i = 0; i < 30; i++) {
+    person({ membership: "alumni", linkedinUrl: i % 11 === 5 ? null : `https://www.linkedin.com/in/mock-cms-placeholder-${i}` }, ...CREWS[i % CREWS.length]);
+  }
 
   // --- Project Platform (single type) and its projects: fictional text on real project themes. ---
   const projectPlatform = doc("mockprojectplatformaaaaa",
@@ -290,7 +311,7 @@ function content(origin, now) {
   return {
     collections: {
       "stellar-talks": stellarTalks, "nebula-nights": nebulaNights, "schedule-events": scheduleEvents,
-      "galactic-summits": [...galacticSummits, ...nextSummit], announcements, alumni, "platform-projects": platformProjects, resources, sponsors,
+      "galactic-summits": [...galacticSummits, ...nextSummit], announcements, people, "platform-projects": platformProjects, resources, sponsors,
     },
     singles: { "project-platform": projectPlatform },
   };
@@ -312,7 +333,7 @@ function respond(url, origin) {
     return row ? [200, { data: row, meta: {} }] : [404, NOT_FOUND];
   }
   // An unknown name is served as an empty collection, never an error.
-  const rows = (collections[name] ?? []).filter((row) => row.locale === locale)
+  const rows = (collections[name] ?? []).filter((row) => row.locale === locale || row.locale === null)
     .sort((a, b) => (a.documentId < b.documentId ? -1 : a.documentId > b.documentId ? 1 : 0));
   const page = positive(url.searchParams.get("pagination[page]"), 1);
   const pageSize = positive(url.searchParams.get("pagination[pageSize]"), 25);

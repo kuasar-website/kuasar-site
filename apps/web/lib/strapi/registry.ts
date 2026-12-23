@@ -6,7 +6,7 @@ import { LOCALES, sectionPath, type Locale, type SectionKey } from "../i18n/segm
  * exported tag constants; registry.test.ts asserts they equal these strings.
  *
  * - `tags`: cache tags the content type's loader puts on its fetches.
- * - `section`: the public route (both locales) showing it; null when nothing shows it.
+ * - `sections`: the public routes (both locales) showing it; the first is the preview target.
  * - `preview`: whether the Strapi admin may preview it. Off until a page exists.
  */
 export const CACHE_TAGS = {
@@ -15,30 +15,31 @@ export const CACHE_TAGS = {
   summit: "galactic-summit",
   /** Reserved for Dev 3's announcements capability. */
   announcements: "announcements",
-  /** Reserved for Dev 3's alumni-directory capability. */
-  alumni: "alumni-directory",
+  /** One tag for the Team and Alumni pages: one request reads both. */
+  people: "people",
   /** One tag for both Project Platform types: one page reads both (project-platform-page D7). */
   projectPlatform: "project-platform",
   resources: "resources",
 } as const;
 
-export type ContentTypeEntry = { readonly tags: readonly string[]; readonly section: SectionKey | null; readonly preview: boolean };
+export type ContentTypeEntry = { readonly tags: readonly string[]; readonly sections: readonly SectionKey[]; readonly preview: boolean };
 
 export const CONTENT_TYPES: Readonly<Record<string, ContentTypeEntry>> = {
-  "api::stellar-talk.stellar-talk": { tags: [CACHE_TAGS.events], section: "events", preview: true },
-  "api::nebula-night.nebula-night": { tags: [CACHE_TAGS.events], section: "events", preview: true },
-  "api::schedule-event.schedule-event": { tags: [CACHE_TAGS.schedule], section: "schedule", preview: true },
-  "api::galactic-summit.galactic-summit": { tags: [CACHE_TAGS.summit], section: "galactic-summit", preview: true },
-  // Dev 3: enable preview when the News / Alumni routes exist (and add slug detail paths).
-  "api::announcement.announcement": { tags: [CACHE_TAGS.announcements], section: "news", preview: false },
-  "api::alumnus.alumnus": { tags: [CACHE_TAGS.alumni], section: "alumni", preview: false },
+  "api::stellar-talk.stellar-talk": { tags: [CACHE_TAGS.events], sections: ["events"], preview: true },
+  "api::nebula-night.nebula-night": { tags: [CACHE_TAGS.events], sections: ["events"], preview: true },
+  "api::schedule-event.schedule-event": { tags: [CACHE_TAGS.schedule], sections: ["schedule"], preview: true },
+  "api::galactic-summit.galactic-summit": { tags: [CACHE_TAGS.summit], sections: ["galactic-summit"], preview: true },
   // Published-only page; preview needs the preview token's scope widened (its own change).
-  "api::project-platform.project-platform": { tags: [CACHE_TAGS.projectPlatform], section: "projects", preview: false },
-  "api::platform-project.platform-project": { tags: [CACHE_TAGS.projectPlatform], section: "projects", preview: false },
+  "api::announcement.announcement": { tags: [CACHE_TAGS.announcements], sections: ["news"], preview: false },
+  // Never previewed: the preview token is never scoped to people (ADR 0002).
+  "api::person.person": { tags: [CACHE_TAGS.people], sections: ["team", "alumni"], preview: false },
+  // Published-only page; preview needs the preview token's scope widened (its own change).
+  "api::project-platform.project-platform": { tags: [CACHE_TAGS.projectPlatform], sections: ["projects"], preview: false },
+  "api::platform-project.platform-project": { tags: [CACHE_TAGS.projectPlatform], sections: ["projects"], preview: false },
   // Published-only page, like Project Platform.
-  "api::resource.resource": { tags: [CACHE_TAGS.resources], section: "resources", preview: false },
+  "api::resource.resource": { tags: [CACHE_TAGS.resources], sections: ["resources"], preview: false },
   // Sponsors showcase is held (trademark permission); nothing public reads sponsors.
-  "api::sponsor.sponsor": { tags: [], section: null, preview: false },
+  "api::sponsor.sponsor": { tags: [], sections: [], preview: false },
 };
 
 /**
@@ -46,8 +47,7 @@ export const CONTENT_TYPES: Readonly<Record<string, ContentTypeEntry>> = {
  * Documentation and preview only — revalidation is tag-only (never revalidatePath).
  */
 export function pathsFor(uid: string): string[] {
-  const section = CONTENT_TYPES[uid]?.section;
-  return section ? LOCALES.map((locale) => sectionPath(section, locale)) : [];
+  return (CONTENT_TYPES[uid]?.sections ?? []).flatMap((section) => LOCALES.map((locale) => sectionPath(section, locale)));
 }
 
 export function allTags(): string[] {
@@ -57,5 +57,6 @@ export function allTags(): string[] {
 /** The preview target, derived only from the registry — never from request input. */
 export function previewPathFor(uid: string, locale: Locale): string | null {
   const entry = CONTENT_TYPES[uid];
-  return entry?.preview && entry.section ? sectionPath(entry.section, locale) : null;
+  const section = entry?.sections[0];
+  return entry?.preview && section ? sectionPath(section, locale) : null;
 }
