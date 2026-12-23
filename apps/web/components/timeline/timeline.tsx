@@ -73,9 +73,10 @@ export function Timeline({ id, locale, entries, viewMoreHref, headingLevel = 2 }
   const ordered = [...entries].sort((a, b) => (parseISO(b.date) ?? 0) - (parseISO(a.date) ?? 0) || a.id.localeCompare(b.id));
 
   return (
-    <section className={styles.timeline} lang={locale} aria-labelledby={`${id}-title`}>
+    <section className={headingLevel === 1 ? `${styles.timeline} ${styles.page}` : styles.timeline} lang={locale} aria-labelledby={`${id}-title`}>
       <header className={styles.header}>
-        <Heading className={styles.title} id={`${id}-title`}>{labels.title}</Heading>
+        {/* A host that passes viewMoreHref (the home page) prints its own section heading above this one. */}
+        <Heading className={headingLevel === 1 ? styles["page-title"] : viewMoreHref ? styles["sr-only"] : styles.title} id={`${id}-title`}>{labels.title}</Heading>
         {viewMoreHref && <a href={viewMoreHref}>{labels.more} <span aria-hidden="true">→</span></a>}
       </header>
       <p className={styles.direction}>{labels.now} · {labels.direction}</p>
@@ -85,7 +86,8 @@ export function Timeline({ id, locale, entries, viewMoreHref, headingLevel = 2 }
         <ol className={styles.entries} role="list">
           {ordered.map((entry) => (
             <li key={entry.id} id={timelineEntryId(id, entry.id)} className={styles.entry} tabIndex={0}>
-              <p className={styles.meta}><time dateTime={entry.date}>{entry.date}</time> · {labels.kinds[entry.kind]}</p>
+              {/* The year only: most days in content/timeline are not on record, and a full date would state them as fact. */}
+              <p className={styles.meta}><time dateTime={entry.date}>{entry.date.slice(0, 4)}</time> <span>{labels.kinds[entry.kind]}</span></p>
               <EntryHeading lang={entry.contentLocale} className={styles["entry-title"]}>{entry.title}</EntryHeading>
               {entry.image && (
                 // Native lazy images keep this presentation independent of routing/image configuration.
