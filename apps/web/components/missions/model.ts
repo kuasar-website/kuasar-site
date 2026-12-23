@@ -63,6 +63,10 @@ export function toMissionView(mission: Mission, locale: Locale): MissionView {
   };
 }
 
+/* A mission without a launch date has not launched yet, so it leads its year. */
+const launched = ({ facts }: Mission) => facts.launchDate ?? "9999";
+
+/** Every mission, newest first: by year, then by launch date within the year. */
 export function missionViews(
   locale: Locale,
   missions: readonly Mission[] = loadMissions(),
@@ -70,7 +74,9 @@ export function missionViews(
   return [...missions]
     .sort(
       (left, right) =>
-        right.facts.year - left.facts.year || left.id.localeCompare(right.id),
+        right.facts.year - left.facts.year ||
+        launched(right).localeCompare(launched(left)) ||
+        left.id.localeCompare(right.id),
     )
     .map((mission) => toMissionView(mission, locale));
 }

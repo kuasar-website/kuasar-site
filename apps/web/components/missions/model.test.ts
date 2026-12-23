@@ -55,6 +55,15 @@ test("missions sort newest-first with stable id tie-breaking", () => {
   assert.deepEqual(views.map(({ id }) => id), ["new", "alpha", "zeta"]);
 });
 
+test("missions of one year sort by launch date, an unlaunched one first", () => {
+  const on = (id: string, launchDate: string | null): Mission => {
+    const base = mission(id, 2025);
+    return { ...base, facts: { ...base.facts, launchDate } };
+  };
+  const views = missionViews("en", [on("june", "2025-06"), on("planned", null), on("september", "2025-09")]);
+  assert.deepEqual(views.map(({ id }) => id), ["planned", "september", "june"]);
+});
+
 test("fifty missions remain present after normalization", () => {
   const input = Array.from({ length: 50 }, (_, index) => mission(`mission-${index}`, 2050 - index));
   assert.equal(missionViews("tr", input).length, 50);
