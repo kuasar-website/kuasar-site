@@ -1,5 +1,7 @@
 import { TimelinePage, timelineMetadata, type TimelinePageProps } from "@/components/timeline/page";
 
+import { TimelineSequence } from "../_signature/timeline-sequence";
+
 export const dynamicParams = false;
 
 export function generateMetadata({ params }: TimelinePageProps) {
@@ -7,5 +9,9 @@ export function generateMetadata({ params }: TimelinePageProps) {
 }
 
 export default function Page({ params }: TimelinePageProps) {
-  return <TimelinePage params={params} locale="en" />;
+  return (
+    <TimelineSequence hint="Scroll down to move into the past. The arrow keys and Tab work too.">
+      <TimelinePage params={params} locale="en" />
+    </TimelineSequence>
+  );
 }

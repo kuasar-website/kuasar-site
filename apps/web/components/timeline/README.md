@@ -105,5 +105,10 @@ hairline axis, a tick and a year per entry, no cards. Things a future editor sho
   differ by language (`/en/missions/…`, `/tr/gorevler/…`).
 - **Mission patches are reused** from `apps/web/public/missions/<id>/patch.webp` and shown
   at badge size. Photographs do not go in git (ADR 0007).
+- **The route has a scroll sequence** on wide screens, in
+  `apps/web/app/[locale]/(timeline)/_signature/`. It wraps this component and finds the
+  strip by the `data-timeline-stage` mark, so keep that mark, the `role="region"` strip and
+  the `ol` inside it. Its browser test is `tests/timeline/sequence.browser.ts`, which
+  `node tests/timeline/check-routes.mjs` runs against a production build.
 - **On the home page** the component's own heading is visually hidden, because the home
   section prints a heading above it. It is still there for assistive technology.
