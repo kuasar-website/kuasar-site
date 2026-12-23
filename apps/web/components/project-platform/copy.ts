@@ -1,11 +1,13 @@
 import type { Locale } from "../../lib/i18n/segments";
 
 /**
- * Every fixed Project Platform string (openspec/changes/project-platform-page). The visible
+ * Every fixed Project Platform string. The visible
  * name is the full product name in both locales, as in the navigation. Editors control the
  * intro, the functions, the projects and the WhatsApp label; nothing else.
  */
 export type ProjectPlatformCopy = {
+  /** The small label above the heading. */
+  readonly kicker: string;
   readonly heading: string;
   /** The WhatsApp button text when the editor left `whatsappLabel` empty. */
   readonly whatsappDefault: string;
@@ -21,6 +23,7 @@ export type ProjectPlatformCopy = {
 
 export const PROJECT_PLATFORM_COPY: Readonly<Record<Locale, ProjectPlatformCopy>> = {
   en: {
+    kicker: "Beyond the rocket",
     heading: "Project Platform",
     whatsappDefault: "Join the Project Platform WhatsApp group",
     newTab: "(opens in a new tab)",
@@ -33,6 +36,7 @@ export const PROJECT_PLATFORM_COPY: Readonly<Record<Locale, ProjectPlatformCopy>
     applyName: (title) => `Apply to ${title} (opens in a new tab)`,
   },
   tr: {
+    kicker: "Roketin ötesinde",
     heading: "Proje Platformu",
     whatsappDefault: "Proje Platformu WhatsApp grubuna katıl",
     newTab: "(yeni sekmede açılır)",

@@ -24,7 +24,7 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 | 4 | Quasar opening animation | Done (pull request 58) | |
 | 5 | About text in both languages | Done in pull request 66. The Turkish mission text is the team's; the English and every heading were written in the redesign and wait for the team's check (see the note at the top of `apps/web/components/about-and-join/content.ts`) | Phase 3, About and Join |
 | 6 | Missions page animation | Not done | Phase 3, Missions |
-| 7 | Project Platform page | Half: the page is live (pull request 56) in the old design | Phase 3, Projects and Resources |
+| 7 | Project Platform page | Done on `redesign/project-platform`, waiting for review: the page is in the new design. Its text and projects are still to be entered in the CMS | |
 | 8 | Documents and trainings page | Not done; the CMS type exists | Phase 3, Projects and Resources |
 | 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58); a second Instagram link for Galactic Summit and two account marks added by pull request 60 | |
 | 10 | Summit index and a page per year | Done (pull request 62): an index of every edition and a page per year, and a new year is a CMS entry with no deploy | |
@@ -91,6 +91,9 @@ Phase 2, merged into `main` as pull request 58:
   permission is recorded; the loader still never requests sponsors.
 - The Summit emblem is the drawing from the official lockup, the same for every year. A
   different emblem per year would need a new CMS field.
+- Project Platform: the page is rows, not cards, with the WhatsApp group as its one primary
+  action. The real CMS has no entry and no projects yet, so the live page shows the heading
+  and two empty sections until an editor adds them.
 - `requiresSansHeading` in the missions code is a leftover of the old display face; remove
   it when the Missions page is rebuilt.
 - Events is redesigned. Its suite passed against the new design without changes. On

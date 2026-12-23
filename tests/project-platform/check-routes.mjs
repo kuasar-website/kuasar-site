@@ -263,12 +263,16 @@ try {
     assert.ok(!(await drafted.text()).includes('DRAFT-ONLY-SECRET'), `${path}: still no draft under Draft Mode`);
   }
   await run(resolve(root, 'scripts/checks/budgets.mjs'), [], root);
-  // No client JS of its own: the route loads exactly the chunks News does (another static,
-  // server-only CMS page using MediaImage). Importing through the components/ui barrel once
-  // pulled the Reveal client component in here; this catches that kind of regression.
+  // No client JS of its own beyond the section reveal: the route loads the chunks News does
+  // (another static, server-only CMS page using MediaImage) plus at most one more, and that
+  // one is the shared Reveal component (about 1 KB).
   const bundles = Object.fromEntries(JSON.parse(await readFile(resolve(webRoot, '.next/diagnostics/route-bundle-stats.json'), 'utf8')).map(r => [r.route, new Set(r.firstLoadChunkPaths)]));
   for (const route of ['/[locale]/projects', '/[locale]/projeler']) {
-    assert.deepEqual([...bundles[route]].sort(), [...bundles['/[locale]/news']].sort(), `${route} ships no client JS beyond what News ships`);
+    const extra = [...bundles[route]].filter(chunk => !bundles['/[locale]/news'].has(chunk));
+    assert.ok(extra.length <= 1, `${route} ships at most one chunk beyond what News ships: ${extra.join(', ')}`);
+    for (const chunk of extra) {
+      assert.ok((await readFile(resolve(webRoot, chunk), 'utf8')).includes('reveal-module'), `${route}: the extra chunk ${chunk} is the section reveal`);
+    }
   }
   await stop();
 
