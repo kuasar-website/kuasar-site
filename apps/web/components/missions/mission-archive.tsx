@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n/segments";
 
 import { MISSION_COPY } from "./content";
 import { MissionFacts } from "./mission-facts";
-import { missionViews, requiresSansHeading, type MissionView } from "./model";
+import { missionViews, type MissionView } from "./model";
 import styles from "./missions.module.css";
 
 function ArchiveList({ missions }: { readonly missions: readonly MissionView[] }) {
@@ -41,13 +41,7 @@ function ArchiveList({ missions }: { readonly missions: readonly MissionView[] }
 
             <div className={styles["archive-copy"]}>
               <p className={styles.year}>{mission.facts.year}</p>
-              <h2
-                className={
-                  requiresSansHeading(mission.name) ? styles["heading-sans"] : undefined
-                }
-              >
-                {mission.name}
-              </h2>
+              <h2>{mission.name}</h2>
               <p className={styles.summary}>{mission.summary}</p>
               <MissionFacts mission={mission} />
             </div>

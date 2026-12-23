@@ -37,7 +37,7 @@ export type MissionCopy = {
 
 export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
   en: {
-    archiveEyebrow: "Flight archive",
+    archiveEyebrow: "Archive",
     archiveTitle: "Missions",
     archiveIntroduction:
       "Explore KUASAR's flight programme through the objectives, engineering work, and recorded results of each mission.",
@@ -78,7 +78,7 @@ export const MISSION_COPY: Readonly<Record<Locale, MissionCopy>> = {
     externalNotice: "External link opens in a new tab.",
   },
   tr: {
-    archiveEyebrow: "Uçuş arşivi",
+    archiveEyebrow: "Arşiv",
     archiveTitle: "Görevler",
     archiveIntroduction:
       "KUASAR'ın uçuş programını her görevin amacı, mühendislik çalışmaları ve kayıt altına alınmış sonuçları üzerinden inceleyin.",

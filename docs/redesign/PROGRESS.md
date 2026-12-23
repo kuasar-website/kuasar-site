@@ -3,7 +3,7 @@
 Read this first when resuming. It says where the work is; [AUDIT.md](AUDIT.md) says why and
 [DIRECTION.md](DIRECTION.md) says what.
 
-- **Last updated:** 2026-12-13
+- **Last updated:** 2026-12-14
 - **Phase:** 3 of 3. Galactic Summit, Events, Schedule, News, and About and Join are merged;
   the remaining pages and home-motion pass continue one pull request at a time
 - **Waiting on:** CAD renders of the rocket, payload and circuit boards from the club
@@ -383,7 +383,8 @@ The first block was approved at Checkpoint 1. The second was decided by the owne
 | Missions stay in git; each mission page is individually designed | They rarely change, and the team wants them to differ |
 | Patches are committed as site artwork | Follows from the above |
 | "Since 2022" | Founded 2022, first competition 2023 |
-| Koçbaşı mark is `kocbası-sticker3.png`; Summit logo is `galactic-summit-logo.png` | Owner |
+| Footer mark is `dila-tasarım2.jpeg`; Summit logo is `galactic-summit-logo.png` | Owner |
+| Koçbaşı is the fourth mission, not a platform project; the ram (`kocbası-sticker3.png`) is its patch, not a KUASAR mark | Club president, 2026-12-14. A rocket or a motor that goes to a competition is a mission |
 | `docs/brief/` and `assets/` stay out of git | Owner |
 | About text is written during the redesign; sponsor logos are placeholders | Owner |
 | Social links supplied | In DIRECTION.md |

@@ -99,7 +99,3 @@ export function formatApogee(
     ? unconfirmed
     : `${new Intl.NumberFormat(locale).format(metres)} m`;
 }
-
-export function requiresSansHeading(value: string): boolean {
-  return /[ğĞşŞİ]/.test(value);
-}

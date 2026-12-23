@@ -265,9 +265,9 @@ function content(origin, now) {
     ...project("mockproject02aaaaaaaaaaa", "high-school-mentoring", 2025, null, "current", "https://example.org/apply/mentoring",
       ["High-school mentoring", "Sample summary. Team members visit high schools to run model rocketry workshops and mentor students preparing for their first competition."],
       ["Lise mentorluğu", "Örnek özet. Takım üyelerimiz liselerde model roket atölyeleri düzenliyor ve ilk yarışmasına hazırlanan öğrencilere mentorluk yapıyor."]),
-    ...project("mockproject03aaaaaaaaaaa", "hybrid-rocket-engine", 2026, null, "current", "https://example.org/apply/hybrid-engine",
-      ["Hybrid rocket engine", "Sample summary. Designing, building and static-firing the team's first hybrid engine, with a test stand and data acquisition built in-house."],
-      ["Hibrit roket motoru", "Örnek özet. Takımın ilk hibrit motorunu tasarlıyor, üretiyor ve statik ateşleme testine hazırlıyoruz; test standı ve veri toplama sistemi de kendi yapımımız."]),
+    ...project("mockproject03aaaaaaaaaaa", "ground-station", 2026, null, "current", "https://example.org/apply/ground-station",
+      ["Satellite ground station", "Sample summary. Building a rooftop antenna and receiver to pick up weather-satellite images and amateur-radio satellites, with the decoding software written by members."],
+      ["Uydu yer istasyonu", "Örnek özet. Hava durumu uydularının görüntülerini ve amatör radyo uydularını almak için çatıya bir anten ve alıcı kuruyoruz; çözümleme yazılımını üyelerimiz yazıyor."]),
   ];
 
   return {

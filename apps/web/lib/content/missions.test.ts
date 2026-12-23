@@ -45,6 +45,11 @@ test("an invalid lifecycle status enum value throws", () => {
   assert.throws(() => validateMissionFacts(raw, "apogee-1"), /"status"/);
 });
 
+test("a launchDate may be a month when the day is not on record", () => {
+  assert.equal(validateMissionFacts({ ...VALID, launchDate: "2024-09" }, "apogee-1").launchDate, "2024-09");
+  assert.throws(() => validateMissionFacts({ ...VALID, launchDate: "2024-13" }, "apogee-1"), /"launchDate"/);
+});
+
 test("an invalid launchDate throws", () => {
   const raw = { ...VALID, launchDate: "not-a-date" };
   assert.throws(() => validateMissionFacts(raw, "apogee-1"), /"launchDate"/);

@@ -97,7 +97,6 @@ table, so the next person can check them.
 | `fire` (state-live, cta) | `oklch(0.659 0.194 37)` | `#f05a2b` | The vermilion of the KUASAR sticker (`#ca3d33`, hue 28) and the TANK patch orange (hue 48), between the two |
 | `fire-hover` | `oklch(0.718 0.163 40)` | `#f77b4f` | |
 | `summit-gold` | `oklch(0.811 0.153 82)` | `#f2b632` | The stars of the Summit emblem. Summit pages only |
-| `koc-burgundy` | `oklch(0.404 0.152 17)` | `#880e29` | The Koçbaşı marks. Only on the ram mark itself |
 
 Contrast on `canvas`, measured: `ink` 17.1, `ink-body` 13.8, `ink-muted` 7.7, `orbit-400` 8.2,
 `nebula-400` 7.4, `fire` 6.0, `ink-faint` 4.1 (below AA for body text, which is why it is
@@ -168,7 +167,8 @@ fixed part of the Summit sub-brand, not as an editor choice.
   page. Phones: wordmark, TR / EN and a menu button; the menu opens as a full-screen sheet.
   The header on a phone goes from about 460 px tall to 56 px.
 - **Footer.** Large: the wordmark, the subtitle, contact, social links (YouTube, Instagram,
-  LinkedIn, Spotify), the full page list, the Koçbaşı mark.
+  LinkedIn, Spotify), the full page list, the KUASAR mark (a team member's drawing; the
+  Koçbaşı ram stood here until it turned out to be the Koçbaşı mission's own logo).
 - **Background.** A static starfield, generated once as a small SVG tile (a few kilobytes),
   fixed behind the page at low opacity. Stars do not twinkle or move.
 
@@ -292,7 +292,7 @@ place; none is rewritten.
 | Reduced-motion path required; GSAP cleanup required | Unchanged. A matching check is added for the canvas hero: it must not start under reduced motion | |
 | Display face Orbitron, with an Inter fallback rule for Turkish | Anton and Michroma; fallback rule deleted | Above |
 | Palette marked `ASSUMPTION:` | Real values; the `ASSUMPTION:` line is removed | Above |
-| Media never in git | Unchanged for CMS content and photographs. A named exception for **site artwork**: files that are part of the design, each under 150 KB, in `apps/web/public/`. Today that is the wordmark; it adds the hero still, the starfield tile, the Summit lockup, the Koçbaşı mark, the social icons, and one patch per mission | They ship with the code and change only when the design changes |
+| Media never in git | Unchanged for CMS content and photographs. A named exception for **site artwork**: files that are part of the design, each under 150 KB, in `apps/web/public/`. Today that is the wordmark; it adds the hero still, the starfield tile, the Summit lockup, the footer's KUASAR mark, the social icons, and one patch per mission | They ship with the code and change only when the design changes |
 | Home section order locked by `tests/home/composition.test.mjs` | Test updated to the new order | |
 | ADR 0004 lists Lighthouse and axe-core as checks | Add both as real Tier B jobs on home and one detail page | They were specified and never built |
 
@@ -373,7 +373,7 @@ Answered by the owner on 2026-12-11.
 | 1 | Type pairing | **Open.** See the note below |
 | 2 | Where missions and their patches live | **In git.** Missions do not change often, and each one should look a little different, so a new mission is expected to need some development each year. Patches are committed as site artwork next to the mission's data |
 | 3 | Founding year | **2022.** The first year was research, preparation, forming the team and gathering materials; the first competition was in 2023. The site says "Since 2022" |
-| 4 | Official marks | Koçbaşı: `kocbası-sticker3.png` (the angular ram with the flame). Galactic Summit: `galactic-summit-logo.png` (the KU Galactic Summit '26 lockup) |
+| 4 | Official marks | Footer mark: `dila-tasarım2.jpeg` (a team member's drawing for KUASAR). Galactic Summit: `galactic-summit-logo.png` (the KU Galactic Summit '26 lockup). `kocbası-sticker3.png` (the angular ram with the flame) was first taken for a KUASAR mark; it is Koçbaşı's logo and is that mission's patch (corrected 2026-12-14) |
 | 5 | The brief PDFs | Stay out of git |
 | 6 | `assets/random.pdf` | A look reference only; nothing from it is shipped |
 | 7 | Galactic Summit 2027 | No date yet. The home banner and Summit page show 2026 as a past event until a 2027 entry exists |
