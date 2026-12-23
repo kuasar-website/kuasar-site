@@ -1,179 +1,231 @@
-/*
- * Project Platform (openspec/changes/project-platform-page, design D8). No motion. Every
- * heading is Inter, CMS titles included, so no Turkish or editor-supplied title can reach
- * Orbitron's missing glyphs (design/brand.md). Orange is only the two primary CTAs.
- */
+/* Project Platform (docs/redesign/DIRECTION.md): a page head, then ledger rows. Tokens only
+   (design/tokens.md). Anton is for the headings written in code. Titles and text from the
+   CMS stay in Inter and are never upper-cased: an English title under lang="tr" would get a
+   dotted İ. Orange is the one WhatsApp button. Nothing here moves except the section reveal
+   (components/ui/reveal) and the buttons' own hover. */
+
 .page {
-  inline-size: min(calc(100% - 3rem), 66rem);
-  margin-inline: auto;
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
   min-inline-size: 0;
+  padding-block-end: var(--space-section);
+  margin-inline: auto;
   overflow-wrap: anywhere;
-  padding-block-end: var(--space-section-tight);
 }
 
-.hero {
-  max-inline-size: var(--container-prose);
-  padding-block-start: calc(var(--spacing) * 16);
+/* ── Page head ──────────────────────────────────────────────────────────── */
+
+.head {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  padding-block-start: var(--space-section-tight);
 }
 
-.heading {
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: var(--text-4xl);
-  font-weight: 600;
-  line-height: var(--text-4xl--line-height); /* stylelint-disable-line custom-property-pattern -- Tailwind v4 compound type token. */
+.kicker {
   margin: 0;
-  text-wrap: balance;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
 }
 
-/* MissionProse's root carries Missions' 4rem section margin; the intro sits under the h1. */
+.h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 12vw, 8.5rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.intro {
+  max-inline-size: 40rem;
+}
+
+/* MissionProse's root carries the 4rem top margin Missions uses between sections. */
 .intro > div {
-  margin-block-start: calc(var(--spacing) * 6);
+  margin-block-start: 0;
 }
 
 .intro p {
   color: var(--color-ink-body);
   font-size: var(--text-lg);
+  line-height: 1.55;
 }
 
-.action {
-  margin-block-start: calc(var(--spacing) * 6);
-}
+/* ── A numbered section ─────────────────────────────────────────────────── */
 
 .section {
-  margin-block-start: var(--space-section-tight);
+  counter-increment: section;
+  padding-block-start: var(--space-section-tight);
 }
 
-.section-heading {
-  border-block-start: 1px solid var(--color-border);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: var(--text-2xl);
-  font-weight: 650;
+.label {
+  display: flex;
+  gap: 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--color-border);
   margin: 0;
-  padding-block-start: calc(var(--spacing) * 5);
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.label > span:first-child {
+  color: var(--color-ink);
+}
+
+.label > span:first-child::before {
+  content: counter(section, decimal-leading-zero);
+}
+
+.heading {
+  margin: 2rem 0 2.5rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  text-transform: uppercase;
 }
 
 .empty {
+  max-inline-size: 36rem;
+  margin: 0;
   color: var(--color-ink-body);
-  font-size: var(--text-lg);
-  margin: calc(var(--spacing) * 6) 0 0;
+  font-size: var(--text-xl);
+  line-height: 1.4;
+}
+
+/* ── Rows: the functions and the projects ───────────────────────────────── */
+
+.features,
+.projects {
+  padding: 0;
+  border-block-start: 1px solid var(--color-border);
+  margin: 0;
+  list-style: none;
 }
 
 .features {
+  counter-reset: feature;
+}
+
+.feature,
+.project {
   display: grid;
-  gap: calc(var(--spacing) * 4);
-  grid-template-columns: minmax(0, 1fr);
-  list-style: none;
-  margin: calc(var(--spacing) * 6) 0 0;
-  padding: 0;
+  gap: 0.75rem 2rem;
+  padding-block: 1.75rem;
+  border-block-end: 1px solid var(--color-border);
 }
 
 .feature {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  padding: calc(var(--spacing) * 5);
+  counter-increment: feature;
 }
 
-.feature h3 {
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: var(--text-lg);
-  font-weight: 650;
+.feature::before,
+.years {
   margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
 }
 
-.feature p {
-  color: var(--color-ink-body);
-  margin: calc(var(--spacing) * 2) 0 0;
+.feature::before {
+  content: counter(feature, decimal-leading-zero);
+}
+
+.feature h3,
+.title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-2xl);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.feature p,
+.summary {
+  max-inline-size: 36rem;
+  margin: 0;
   white-space: pre-line;
-}
-
-.projects {
-  display: grid;
-  gap: calc(var(--spacing) * 6);
-  grid-template-columns: minmax(0, 1fr);
-  list-style: none;
-  margin: calc(var(--spacing) * 6) 0 0;
-  padding: 0;
-}
-
-/*
- * Every project is a bordered surface card, so a card without a cover reads as a deliberate
- * text card rather than one missing its image. There is no empty image slot. The grids use
- * minmax(0, 1fr): an auto track would grow to a cover's intrinsic width on a phone.
- */
-.project {
-  align-items: start;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  display: grid;
-  gap: calc(var(--spacing) * 6);
-  grid-template-columns: minmax(0, 1fr);
-  padding: calc(var(--spacing) * 6);
-}
-
-/* As in News: the cover is shown whole, letterboxed past the height cap, never cropped. */
-.cover {
-  background: var(--color-canvas);
-  border: 1px solid var(--color-border);
-  display: grid;
-}
-
-.cover img {
-  block-size: auto;
-  inline-size: 100%;
-  max-block-size: min(60svh, 24rem);
-  object-fit: contain;
 }
 
 .text {
   display: grid;
-  gap: calc(var(--spacing) * 3);
+  gap: 0.75rem;
   justify-items: start;
-  max-inline-size: var(--container-prose);
   min-inline-size: 0;
 }
 
-.years {
-  color: var(--color-ink-muted);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  margin: 0;
+.action {
+  margin-block-start: 0.5rem;
 }
 
-.title {
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: var(--text-2xl);
-  font-weight: 650;
-  margin: 0;
+/* The cover is shown whole, never cropped: it may be a round patch or a designed poster.
+   It has no frame, so a transparent patch sits straight on the page. */
+.cover {
+  inline-size: 9rem;
 }
 
-.summary {
-  color: var(--color-ink-body);
-  margin: 0;
-  white-space: pre-line;
-}
-
-.text .action {
-  margin-block-start: calc(var(--spacing) * 2);
+.cover img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 12rem;
+  object-fit: contain;
+  object-position: left top;
 }
 
 @media (width >= 48rem) {
-  .features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* One set of columns for every row, so the numbers, names and text line up. */
+  .feature {
+    grid-template-columns: 7rem minmax(0, 2fr) minmax(0, 3fr);
+    align-items: baseline;
+    padding-block: 2.25rem;
   }
 
   .project {
-    padding: calc(var(--spacing) * 8);
+    grid-template-areas: "years text";
+    grid-template-columns: 7rem minmax(0, 1fr);
+    padding-block: 2.5rem;
   }
 
-  /* About 42% cover, 58% text, as in News. */
-  .has-cover {
-    gap: calc(var(--spacing) * 8);
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  .project.has-cover {
+    grid-template-areas: "years text cover";
+    grid-template-columns: 7rem minmax(0, 1fr) 12rem;
+  }
+
+  .years {
+    grid-area: years;
+
+    /* Sits on the title's first line. */
+    padding-block-start: 0.625rem;
+  }
+
+  .text {
+    grid-area: text;
+  }
+
+  .cover {
+    grid-area: cover;
+    inline-size: 100%;
+  }
+
+  .cover img {
+    object-position: right top;
+  }
+
+  .title {
+    font-size: var(--text-3xl);
   }
 }
