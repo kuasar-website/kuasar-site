@@ -1,8 +1,21 @@
+/* The plain Timeline (docs/redesign/DIRECTION.md): one hairline axis that runs rightward
+   from now into the past, a tick and a year per entry. Tokens only (design/tokens.md).
+   Anton is for the years and the page title, which are written in code or are digits;
+   entry titles come from content/timeline and stay in Inter, never upper-cased. No card,
+   no glow, no orange: nothing here is live or upcoming. Nothing moves; the strip scrolls
+   natively, and the scroll sequence in (timeline)/_signature is layered on top. */
+
 .timeline {
   min-width: 0;
   max-width: 100%;
   color: var(--color-ink-body);
   font-family: var(--font-sans);
+}
+
+.page {
+  inline-size: min(100% - 2 * var(--gutter, 1.25rem), 80rem);
+  padding-block: var(--space-section-tight) var(--space-section);
+  margin-inline: auto;
 }
 
 .header {
@@ -14,18 +27,32 @@
 }
 
 .title,
+.page-title,
 .entry-title {
+  margin: 0;
   color: var(--color-ink);
   overflow-wrap: anywhere;
 }
 
 .title {
-  font-size: var(--text-3xl);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 12vw, 8.5rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+  text-transform: uppercase;
 }
 
 .entry-title {
-  margin-block: calc(4 * var(--spacing));
   font-size: var(--text-xl);
+  font-weight: 600;
+  /* stylelint-disable-next-line custom-property-pattern -- Approved Tailwind typography token. */
+  line-height: var(--text-xl--line-height);
 }
 
 .timeline a {
@@ -35,14 +62,23 @@
   overflow-wrap: anywhere;
 }
 
-.direction {
-  margin-block: calc(6 * var(--spacing)) calc(2 * var(--spacing));
-  color: var(--color-ink);
-  font-weight: 600;
+.direction,
+.meta span {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
 }
 
-.instruction,
-.meta {
+.direction {
+  margin-block: calc(8 * var(--spacing)) calc(2 * var(--spacing));
+  color: var(--color-ink);
+}
+
+.instruction {
+  max-inline-size: 40rem;
+  margin: 0;
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
 }
@@ -51,36 +87,68 @@
   overflow-x: auto;
   max-width: 100%;
   padding: calc(2 * var(--spacing));
+  margin-block-start: calc(6 * var(--spacing));
   scroll-snap-type: x proximity;
   scroll-padding-inline: calc(2 * var(--spacing));
   scroll-behavior: auto;
+
+  /* The system's light scrollbar reads as a grey bar across the dark page. A thin thumb in
+     the muted text colour on a clear track keeps it visible without that. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-muted) transparent;
 }
 
 .entries {
   display: flex;
-  gap: calc(6 * var(--spacing));
+  padding: calc(2 * var(--spacing)) 0 calc(4 * var(--spacing));
   margin: 0;
-  padding: calc(4 * var(--spacing)) 0;
   list-style: none;
 }
 
+/* The top borders join into the axis; the square is the entry's tick on it. */
 .entry {
   position: relative;
+  display: grid;
+  flex: 0 0 min(80%, 21rem);
+  gap: calc(3 * var(--spacing));
+  align-content: start;
   box-sizing: border-box;
-  flex: 0 0 min(85%, 26rem);
   min-width: 0;
-  border-block-start: 2px solid var(--color-border-strong);
-  padding: calc(6 * var(--spacing));
-  background: var(--color-surface);
+  padding: calc(7 * var(--spacing)) calc(10 * var(--spacing)) calc(2 * var(--spacing)) 0;
+  border-block-start: 1px solid var(--color-border-strong);
   scroll-snap-align: start;
   overflow-wrap: anywhere;
 }
 
+.entry::before {
+  position: absolute;
+  inset-block-start: -4px;
+  inset-inline-start: 0;
+  inline-size: 7px;
+  block-size: 7px;
+  background: var(--color-ink);
+  content: "";
+}
+
+.meta {
+  display: grid;
+  gap: calc(2 * var(--spacing));
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.meta time {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 4.5rem);
+  line-height: 1;
+}
+
+/* Mission patches are small round artwork, not photographs: shown at badge size. */
 .entry img {
   display: block;
-  width: 100%;
-  height: auto;
-  margin-block: calc(4 * var(--spacing));
+  inline-size: 4.5rem;
+  block-size: auto;
 }
 
 .body,
@@ -89,9 +157,14 @@
   line-height: var(--text-base--line-height);
 }
 
+.body p {
+  margin: 0;
+}
+
 .notice {
-  border-inline-start: 2px solid var(--color-border-strong);
   padding-inline-start: calc(3 * var(--spacing));
+  border-inline-start: 2px solid var(--color-border-strong);
+  margin: 0;
 }
 
 .timeline :focus-visible {

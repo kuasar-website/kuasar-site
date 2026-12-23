@@ -23,9 +23,9 @@ The ten items of `docs/brief/website düzenlenecekler.pdf`, described in
 | 3 | Black background with stars | Done (pull request 58) | |
 | 4 | Quasar opening animation | Done (pull request 58) | |
 | 5 | About text in both languages | Done in pull request 66. The Turkish mission text is the team's; the English and every heading were written in the redesign and wait for the team's check (see the note at the top of `apps/web/components/about-and-join/content.ts`) | Phase 3, About and Join |
-| 6 | Missions page animation | Not done | Phase 3, Missions |
-| 7 | Project Platform page | Half: the page is live (pull request 56) in the old design | Phase 3, Projects and Resources |
-| 8 | Documents and trainings page | Not done; the CMS type exists | Phase 3, Projects and Resources |
+| 6 | Missions page animation | Done on `redesign/missions-archive`, waiting for review: the archive's rocket scene | Phase 3, Missions |
+| 7 | Project Platform page | Done on `redesign/project-platform`, waiting for review: the page is in the new design. Its text and projects are still to be entered in the CMS | |
+| 8 | Documents and trainings page | Done on `redesign/resources`, waiting for review: the Resources page lists files from the CMS. The Public role was given `find` on Resource on 2026-12-14; no Resource is published yet | Phase 3, Projects and Resources |
 | 9 | Social links | Done: footer links to YouTube, Instagram, LinkedIn and Spotify (pull request 58); a second Instagram link for Galactic Summit and two account marks added by pull request 60 | |
 | 10 | Summit index and a page per year | Done (pull request 62): an index of every edition and a page per year, and a new year is a CMS entry with no deploy | |
 
@@ -91,6 +91,12 @@ Phase 2, merged into `main` as pull request 58:
   permission is recorded; the loader still never requests sponsors.
 - The Summit emblem is the drawing from the official lockup, the same for every year. A
   different emblem per year would need a new CMS field.
+- Project Platform: the page is rows, not cards, with the WhatsApp group as its one primary
+  action. The real CMS has no entry and no projects yet, so the live page shows the heading
+  and two empty sections until an editor adds them.
+- Resources: the page is linked from the footer and the phone menu. The home page does not
+  link to it yet. The Public role was given `find` on Resource on 2026-12-14, so the live
+  page shows its empty state only until an editor publishes a Resource.
 - Events is redesigned. Its suite passed against the new design without changes. On
   2026-12-13 the real CMS held four Stellar Talks and no
   Nebula Night, so the film nights have only been seen with mock content. The uploaded
@@ -333,6 +339,29 @@ Order of work, one pull request each:
    **Stop and show the owner a recording before going on.**
 4. Headline text choreography, at most three headlines.
 5. The Lenis trial, with a recording with and without it.
+
+## Timeline, 2026-12-14
+
+- **Content and the plain page are done** on `redesign/timeline-content`, waiting for
+  review. Seven entries are in `content/timeline/`, taken from the all-missions poster and
+  the missions already on the site. The page at `/en/timeline` and `/tr/zaman-cizelgesi`
+  is live for the first time, and the home page's Timeline section now renders.
+- **The team was founded in 2022 and first competed in 2024** (TEKNOFEST, ORIJIN-3C48).
+  There was no competition in 2023; where this file or `DIRECTION.md` says otherwise, it
+  is wrong.
+- **Only the Galactic Summit date is on record to the day.** The other six sort by a
+  guessed day inside the right year or season, and the page prints the year only. The
+  list of guesses is in the pull request.
+- With the strip rendering on home, a horizontal wheel inside it scrolls the strip and a
+  vertical wheel scrolls the page while Lenis runs (checked by script at 1440 px).
+- **The scroll sequence is built** on `redesign/timeline-sequence`, waiting for review, in
+  `apps/web/app/[locale]/(timeline)/_signature/`. On a wide screen with motion allowed the
+  page holds while scrolling down moves the strip into the past. Phones, reduced motion,
+  a link to one entry and a window too short for the strip keep the plain page and
+  download nothing. 43.9 KB deferred; the limit is now 45 KB. No Lenis on this route.
+- The sequence reuses the approach of pull request 37 (check first, then download; move
+  the list by its overflow). The owner closed that pull request on 2026-12-14; its branch is
+  kept.
 
 ## Missions pages, started 2026-12-14
 

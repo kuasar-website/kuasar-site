@@ -210,7 +210,7 @@ allowed zone follows:
 | `/[locale]` (home) | A black hole becomes a quasar | One hand-written fragment shader on a `<canvas>` | **None** | Built |
 | `/[locale]` (home) | The mission patches arrive and settle into their row as the section is reached | Scroll-linked, one pin (`components/home/patch-scene`) | GSAP + ScrollTrigger + SplitText | Built, with the letter-level headlines. 51.1 KB deferred, measured 2026-12-13 |
 | `/[locale]/missions` (`/gorevler`) | A rocket assembles as the page scrolls, stands up, ignites and leaves as the list arrives | Server-rendered SVG, scroll-linked, one pin (`app/[locale]/(missions)/_assembly`) | GSAP + ScrollTrigger + SplitText | Built, on the archive only. 53.4 KB deferred with Lenis, measured 2026-12-14 |
-| `/[locale]/timeline` (`/zaman-cizelgesi`) | Vertical scroll moves the timeline sideways | Scroll-linked pin | GSAP + ScrollTrigger | Planned |
+| `/[locale]/timeline` (`/zaman-cizelgesi`) | Vertical scroll moves the timeline sideways | Scroll-linked, one pin (`app/[locale]/(timeline)/_signature`) | GSAP + ScrollTrigger | Built. 43.9 KB deferred, measured 2026-12-14 |
 
 Both locales of a route are that route: `/tr/gorevler` has the Missions budget, not the
 default one.
@@ -258,6 +258,15 @@ scrolling, under these limits:
   the same day to keep it. On a trackpad its effect is small, because the system already
   smooths scrolling; it shows most with a wheel mouse. The Missions archive has it too,
   from 2026-12-14, through the same module. Mission pages and every other route do not.
+- **The Timeline route does not have it**, decided when its sequence was built on
+  2026-12-14. Its 6.2 KB would take the route past its limit. The sequence's `scrub`
+  already eases the list after the wheel.
+- **One thing keeps running once GSAP has loaded**, on the home page and on the Timeline:
+  ScrollTrigger schedules an empty callback every frame for as long as it is registered.
+  It is the library's own workaround for uneven repaints, it cannot be turned off without
+  removing the triggers, and it does no work. No tween of ours runs while its section is
+  off screen. Measured on 2026-12-14: about 60 callbacks a second on both routes, none on
+  a route without GSAP or under reduced motion.
 
 Note the IA consequence first recorded in [ADR 0003](../docs/adr/0003-motion-stack.md): the
 Timeline has its own route, so it moves from "sections with no detail page" into the
@@ -275,7 +284,7 @@ disagree, the JSON is right and this file needs updating.
 | --- | --- | --- |
 | `/[locale]` (home) | **≤ 160 KB** | ≤ 60 KB (measured 57.3 KB with the Lenis trial, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
 | Missions (the archive) | ≤ 175 KB | ≤ 55 KB (measured 53.4 KB, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out). A mission's own page is "every other route": 0 KB |
-| Timeline | ≤ 175 KB | ≤ 50 KB |
+| Timeline | ≤ 175 KB | ≤ 45 KB (measured 43.9 KB, rounded up as [ADR 0008](../docs/adr/0008-motion-library-scope.md) sets out) |
 | Every other route | ≤ 175 KB | **0 KB** |
 
 The first-load numbers were calibrated on 2026-09-03 against the unmodified Next.js 16.3.1 +
@@ -315,11 +324,10 @@ Two things make these numbers work:
     headlines, added 3.3 KB the same day (51.1 KB) and the Lenis trial 6.2 KB: **57.3 KB**,
     rounded up to 60 KB. If Lenis is ever removed the limit goes back to 55 KB. First-load
     JavaScript measured 145.8 KB against the 160 KB limit.
-  - **Missions and Timeline, 50 KB.** Pull request #37 measured the timeline's bundle at
-    46.1 KB: GSAP core is 26.9 KB and ScrollTrigger 17.1 KB, which is 44.0 KB before a line
-    of our own code. The earlier 45 KB figure was an estimate made before anything was
-    built. 50 KB leaves about 6 KB for a sequence's own code, which is tight on purpose.
-    Timeline stays at 50 KB until its sequence is built.
+  - **Timeline, 45 KB.** The built sequence measured **43.9 KB** of deferred chunks on
+    2026-12-14, with 143.6 KB of first-load JavaScript against the 175 KB limit, so the
+    limit is the measurement rounded up to the next 5 KB. It was 50 KB while the sequence
+    was only planned.
   - **Missions archive, 55 KB.** Measured **53.4 KB** on 2026-12-14 with the assembly
     scene built: GSAP core 26.8 KB, ScrollTrigger 17.1 KB, SplitText 3.3 KB, Lenis 6.1 KB,
     and the scene's own code inside those chunks. Rounded up to 55 KB by ADR 0008's rule,

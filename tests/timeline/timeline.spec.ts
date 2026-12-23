@@ -12,7 +12,7 @@ for (const locale of ["en", "tr"] as const) {
     await expect(page.getByRole('listitem')).toHaveCount(1);
     await expect(page.getByText(locale === 'tr' ? 'Şimdi · Bugünden → Geçmişe' : 'Now · Present → Past')).toBeVisible();
     await expect(page.locator('time')).toHaveAttribute('datetime', '2022-01-01');
-    await expect(page.locator('time')).toHaveText('2022-01-01');
+    await expect(page.locator('time')).toHaveText('2022');
     await expect(page.locator('img, script, [data-state]')).toHaveCount(0);
     const link = page.getByRole('link', { name: locale === 'tr' ? 'Zaman çizelgesini keşfet' : 'Explore the timeline' });
     await expect(link).toHaveAttribute('href', locale === 'tr' ? '/tr/zaman-cizelgesi' : '/en/timeline');
