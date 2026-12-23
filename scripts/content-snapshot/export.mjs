@@ -3,7 +3,7 @@
  * Content-backup export entrypoint.
  *
  * Fetches every published entry, in both locales, for exactly the nine
- * content types in content-types.mjs (`alumnus` is never in that list),
+ * content types in content-types.mjs (`person` is never in that list),
  * and writes one deterministic JSON file per content type to
  * `content/_snapshots/`.
  *

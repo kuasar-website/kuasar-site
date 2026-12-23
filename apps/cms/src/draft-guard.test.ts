@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { assertDraftReadAllowed, draftReadAllowed, READ_ACTIONS } from "./draft-guard.ts";
 
-const base = { apiPrefix: "/api", path: "/api/alumni", status: "draft" as unknown };
+const base = { apiPrefix: "/api", path: "/api/people", status: "draft" as unknown };
 
 test("public and end-user draft reads on the Content API are refused, for every read action", () => {
   for (const action of READ_ACTIONS) {
@@ -10,7 +10,7 @@ test("public and end-user draft reads on the Content API are refused, for every 
       assert.equal(draftReadAllowed({ ...base, action, strategy }), false, `${action} ${strategy}`);
     }
   }
-  assert.equal(draftReadAllowed({ ...base, action: "findOne", path: "/api/alumni/abc123", strategy: "users-permissions" }), false);
+  assert.equal(draftReadAllowed({ ...base, action: "findOne", path: "/api/people/abc123", strategy: "users-permissions" }), false);
   assert.equal(draftReadAllowed({ ...base, action: "findMany", path: "/api", strategy: undefined }), false);
 });
 
@@ -25,21 +25,21 @@ test("published or absent status is unaffected", () => {
 });
 
 test("admin panel, non-REST paths, writes and server-side code are unaffected", () => {
-  assert.equal(draftReadAllowed({ ...base, action: "findMany", path: "/content-manager/collection-types/api::alumnus.alumnus", strategy: "admin" }), true);
+  assert.equal(draftReadAllowed({ ...base, action: "findMany", path: "/content-manager/collection-types/api::person.person", strategy: "admin" }), true);
   assert.equal(draftReadAllowed({ ...base, action: "findMany", path: "/apiary", strategy: "users-permissions" }), true, "prefix must match a whole segment");
   assert.equal(draftReadAllowed({ ...base, action: "update", strategy: "users-permissions" }), true);
   assert.equal(draftReadAllowed({ ...base, action: "findMany", path: undefined, strategy: undefined }), true);
 });
 
 test("a custom REST prefix is honoured", () => {
-  assert.equal(draftReadAllowed({ ...base, apiPrefix: "/rest", path: "/rest/alumni", action: "findMany", strategy: "users-permissions" }), false);
-  assert.equal(draftReadAllowed({ ...base, apiPrefix: "/rest/", path: "/rest/alumni", action: "findMany", strategy: "users-permissions" }), false);
-  assert.equal(draftReadAllowed({ ...base, apiPrefix: "/rest", path: "/api/alumni", action: "findMany", strategy: "users-permissions" }), true);
+  assert.equal(draftReadAllowed({ ...base, apiPrefix: "/rest", path: "/rest/people", action: "findMany", strategy: "users-permissions" }), false);
+  assert.equal(draftReadAllowed({ ...base, apiPrefix: "/rest/", path: "/rest/people", action: "findMany", strategy: "users-permissions" }), false);
+  assert.equal(draftReadAllowed({ ...base, apiPrefix: "/rest", path: "/api/people", action: "findMany", strategy: "users-permissions" }), true);
 });
 
 test("assertDraftReadAllowed throws 403 through the request, or returns", () => {
   const request = (strategy?: string) => ({
-    path: "/api/alumni",
+    path: "/api/people",
     state: { auth: { strategy: { name: strategy } } },
     throw: (status: number, message: string): never => { throw Object.assign(new Error(message), { status }); },
   });

@@ -4,10 +4,10 @@
  *
  * Every `pick*` function below names every field it copies, explicitly —
  * nothing is spread from the raw entry. This is what "export code must
- * reject/guard against unexpected Alumni relations" means in practice:
+ * reject/guard against unexpected Person relations" means in practice:
  * since a pick function can only ever produce the fields it names, a
  * relation, field, or component this file was never told about — whether
- * that's a future accidental relation to Alumni, or anything else no
+ * that's a future accidental relation to Person, or anything else no
  * schema audit anticipated — cannot reach a snapshot file no matter what
  * the API returns. `warnUnexpectedKeys` additionally surfaces (to the job's
  * own log, never to the snapshot) any such surprise, so it is noticed
@@ -81,8 +81,8 @@ export function reduceRelation(relation) {
 
 /**
  * Logs (never throws) a warning naming any key on `raw` that isn't in
- * `expectedKeys` — the generic form of the Alumni-relation guard: this
- * project's schemas today have no relation to Alumni, so this can only
+ * `expectedKeys` — the generic form of the Person-relation guard: this
+ * project's schemas today have no relation to Person, so this can only
  * fire if a schema changes without this file being updated to match, or
  * if the API ever returns something this design did not anticipate.
  * @param {object} raw

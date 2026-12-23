@@ -7,10 +7,10 @@ import { CONTENT_TYPES, LOCALES } from "./content-types.mjs";
 const API_DIR = new URL("../../apps/cms/src/api/", import.meta.url);
 const schemaOf = (uid) => JSON.parse(readFileSync(new URL(`${uid}/content-types/${uid}/schema.json`, API_DIR), "utf8"));
 
-test("the content-type allowlist excludes alumnus", () => {
+test("the content-type allowlist excludes person", () => {
   const uids = CONTENT_TYPES.map((c) => c.uid);
-  assert.ok(!uids.includes("alumnus"), "alumnus must never appear in the allowlist");
-  assert.ok(!uids.includes("alumni"), "neither singular nor plural form of Alumni may appear");
+  assert.ok(!uids.includes("person"), "person must never appear in the allowlist");
+  assert.ok(!uids.includes("people"), "neither singular nor plural form may appear");
 });
 
 test("the content-type allowlist is exactly the nine approved types", () => {
@@ -28,8 +28,8 @@ test("the content-type allowlist is exactly the nine approved types", () => {
   ]);
 });
 
-test("every CMS content type except Alumni is backed up, so a new one cannot be silently left out", () => {
-  const schemas = readdirSync(API_DIR).filter((uid) => uid !== "alumnus").sort();
+test("every CMS content type except Person is backed up, so a new one cannot be silently left out", () => {
+  const schemas = readdirSync(API_DIR).filter((uid) => uid !== "person").sort();
   assert.deepEqual(
     CONTENT_TYPES.map((c) => c.uid).sort(),
     schemas,

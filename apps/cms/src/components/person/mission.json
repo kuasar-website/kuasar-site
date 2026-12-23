@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_person_missions",
+  "info": {
+    "displayName": "Mission",
+    "description": "One mission a person worked on, by its id: the mission's folder name in content/missions/ in the repository, for example orijin-3c48. The site ignores an id it does not know and says so in its build log."
+  },
+  "options": {},
+  "attributes": {
+    "missionId": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    }
+  }
+}

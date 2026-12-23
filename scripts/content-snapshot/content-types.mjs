@@ -5,9 +5,9 @@
  * openspec/changes/content-backup/design.md, "Completeness," which this
  * list was built against field-by-field,
  * openspec/changes/project-platform-cms/design.md for the two Project
- * Platform types, and openspec/changes/resources-cms/design.md for Resource. `alumnus` is the one schema under apps/cms/src/api/ that
+ * Platform types, and openspec/changes/resources-cms/design.md for Resource. `person` is the one schema under apps/cms/src/api/ that
  * is deliberately absent: this is the
- * structural half of Alumni's exclusion (the other half is that the API
+ * structural half of People's exclusion (the other half is that the API
  * token this script authenticates with is never granted permission on it
  * either — see design.md, "Mechanism").
  *
