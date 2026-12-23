@@ -123,10 +123,7 @@ export async function SummitBanner({ locale }: SectionProps) {
 }
 
 export function MissionsSection({ locale }: SectionProps) {
-  const missions = missionViews(locale)
-    .slice()
-    .sort((a, b) => b.facts.year - a.facts.year || a.name.localeCompare(b.name))
-    .slice(0, 4);
+  const missions = missionViews(locale).slice(0, 4);
   if (missions.length === 0) return null;
   const copy = HOME_COPY[locale].missions;
   return (
